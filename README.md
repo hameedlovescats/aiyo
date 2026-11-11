@@ -1,4 +1,4 @@
-# IO / aiyo!
+aiyo!
 
 Sri Lankan citizen-service guidance and public complaints website, currently in local preview.
 
