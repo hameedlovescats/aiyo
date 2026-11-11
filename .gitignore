@@ -1,0 +1,20 @@
+# Machine-local and private files
+_chat/
+_build/node_modules/
+node_modules/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets*.json
+credentials*.json
+*.log
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

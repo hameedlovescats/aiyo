@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Uncollected garbage bags beside a wall">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9A58E"/><stop offset="1" stop-color="#9C8872"/></linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E655C"/><stop offset="1" stop-color="#4E4740"/></linearGradient>
+    <radialGradient id="bag" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#3A3A3C"/><stop offset="1" stop-color="#121214"/></radialGradient>
+    <radialGradient id="bag2" cx="40%" cy="25%" r="80%"><stop offset="0" stop-color="#2E3032"/><stop offset="1" stop-color="#0E0F10"/></radialGradient>
+  </defs>
+  <rect width="400" height="175" fill="url(#wall)"/>
+  <rect y="175" width="400" height="125" fill="url(#road)"/>
+  <g stroke="#8E7B66" stroke-width="1.5" opacity=".5">
+    <line x1="0" y1="60" x2="400" y2="60"/><line x1="0" y1="118" x2="400" y2="118"/>
+    <line x1="90" y1="60" x2="90" y2="118"/><line x1="230" y1="60" x2="230" y2="118"/><line x1="330" y1="118" x2="330" y2="175"/><line x1="160" y1="118" x2="160" y2="175"/>
+  </g>
+  <rect y="170" width="400" height="10" fill="#A49482"/>
+  <ellipse cx="300" cy="222" rx="62" ry="40" fill="url(#bag2)"/>
+  <path d="M300 182 l10 -18 l8 10 l-6 12z" fill="#1A1A1C"/>
+  <ellipse cx="128" cy="230" rx="78" ry="46" fill="url(#bag)"/>
+  <path d="M120 186 l12 -22 l10 14 l-8 12z" fill="#222224"/>
+  <ellipse cx="222" cy="244" rx="70" ry="42" fill="url(#bag2)"/>
+  <path d="M214 204 l14 -20 l8 14 l-10 10z" fill="#1A1A1C"/>
+  <path d="M80 258 q-30 6 -46 18 q22 -4 48 -2z" fill="#B59A6E" opacity=".9"/>
+  <circle cx="60" cy="268" r="5" fill="#C9B27D"/><circle cx="42" cy="276" r="4" fill="#DAD3C4"/>
+  <ellipse cx="100" cy="212" rx="22" ry="10" fill="#fff" opacity=".07"/>
+  <ellipse cx="205" cy="228" rx="18" ry="8" fill="#fff" opacity=".06"/>
+  <ellipse cx="285" cy="206" rx="16" ry="7" fill="#fff" opacity=".06"/>
+  <g fill="#1C1C1E"><circle cx="150" cy="170" r="2"/><circle cx="168" cy="158" r="1.6"/><circle cx="262" cy="166" r="1.8"/></g>
+</svg>

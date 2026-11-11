@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aiyo! — Come back tomorrow? Not anymore.</title>
+<meta name="description" content="Told to come back tomorrow? Complain to aiyo. We post it on Instagram, TikTok, Facebook and Reddit, tag the office, and keep posting until it’s fixed.">
+<meta name="theme-color" content="#141012">
+<link rel="preload" href="fonts/gemunu-libre-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/gemunu-libre-sinhala-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/anek-latin-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>
+  // Animated mode only when motion is allowed. Without JS or with reduced motion, the page renders as a static story.
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim', 'loading');
+</script>
+</head>
+<body>
+
+<!-- Ink filters for rubber stamps -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="4" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="9" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.6 0 0 0 2.05" result="speck"/>
+      <feComposite in="rough" in2="speck" operator="in"/>
+    </filter>
+    <filter id="ink-light" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="2" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr" data-hdr>
+  <a class="logo" href="#top" aria-label="aiyo! — back to top">
+    <span class="logo-word">aiyo</span><span class="logo-bang" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#file">The problem</a>
+    <a href="#how">How it works</a>
+    <a href="#wall">The wall</a>
+    <a href="#guides">Guides</a>
+  </nav>
+  <div class="hdr-right">
+    <a class="btn btn-amber hdr-cta" href="#send">Complain now</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="sheet" id="sheet" hidden>
+  <nav aria-label="Sections">
+    <a href="#file">The problem</a>
+    <a href="#how">How it works</a>
+    <a href="#wall">The wall</a>
+    <a href="#guides">Guides</a>
+    <a class="btn btn-amber" href="#send">Complain now</a>
+  </nav>
+</div>
+
+<main id="main">
+
+<!-- =========================================================
+     1. HERO — the bus LED board
+     ========================================================= -->
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <div class="bus" data-bus>
+    <div class="bus-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="bus-board">
+      <div class="route" aria-hidden="true"><span class="route-l">DAY</span><canvas data-led="route"></canvas></div>
+      <div class="dest"><canvas data-led="hero" aria-hidden="true"></canvas></div>
+    </div>
+    <canvas class="bus-reflect" data-reflect="hero" aria-hidden="true"></canvas>
+  </div>
+
+  <div class="hero-copy">
+    <h1 id="hero-h">
+      <span class="h1-a"><span>They told you to come back tomorrow.</span></span>
+      <span class="h1-b"><span>We make it today’s news.</span></span>
+    </h1>
+    <div class="hero-side">
+      <p>Complain to aiyo. We post it on Instagram, TikTok, Facebook and Reddit, tag the office, and keep posting until it’s fixed.</p>
+      <div class="hero-actions">
+        <a class="btn btn-amber" href="#send">Make a complaint</a>
+        <a class="btn btn-line" href="#wall">See the wall</a>
+      </div>
+    </div>
+  </div>
+  <p class="sr-only">The sign above reads “come back tomorrow” in Sinhala, Tamil and English, then “aiyo!”.</p>
+</section>
+
+<!-- =========================================================
+     2. THE FILE — red tape and rubber stamps
+     ========================================================= -->
+<section class="file-scene" id="file" aria-labelledby="file-h">
+  <div class="file-pin">
+    <div class="file-copy">
+      <h2 id="file-h">Should take an hour.</h2>
+      <div class="clock">
+        <div class="clock-row"><span>Should take</span><b>1 hour</b></div>
+        <div class="clock-row clock-bad"><span>Taken so far</span><b data-taken>0 hours</b></div>
+      </div>
+      <ol class="days">
+        <li><b>Day 1.</b> Fill the form, wait in the queue, hand it over.</li>
+        <li><b>Day 2.</b> “The officer isn’t in. Come back tomorrow.”</li>
+        <li><b>Day 3.</b> “It’s with the other section.” You complain. Your complaint gets a file too.</li>
+      </ol>
+      <p class="file-end">And this is where most complaints end up.</p>
+    </div>
+
+    <div class="desk" aria-hidden="true">
+      <div class="pile" data-pile></div>
+      <div class="file" data-file>
+        <div class="file-cover">
+          <div class="fc-top"><span>FILE No.</span><b>2026/DS/0471</b></div>
+          <div class="fc-line"><span>Subject</span><b>Copy of birth certificate</b></div>
+          <div class="fc-line"><span>Applicant</span><b class="redact">██████████</b></div>
+          <div class="fc-line"><span>Date in</span><b>03.11.2026</b></div>
+          <div class="fc-line"><span>Section</span><b>—</b></div>
+          <div class="fc-rule"></div><div class="fc-rule"></div><div class="fc-rule"></div>
+        </div>
+        <div class="tape tape-v"></div>
+        <div class="tape tape-h"></div>
+        <div class="tape-knot"><i></i><i></i></div>
+        <div class="stamps">
+          <div class="stamp st-rect" style="--x:8%;--y:26%;--r:-9deg"><span>RECEIVED</span><small>03 NOV 2026</small></div>
+          <div class="stamp st-rect" style="--x:46%;--y:12%;--r:7deg"><span>PENDING</span></div>
+          <div class="stamp st-round" style="--x:18%;--y:50%;--r:-14deg">
+            <svg viewBox="0 0 200 200">
+              <defs><path id="circ" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+              <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="6"/>
+              <circle cx="100" cy="100" r="58" fill="none" stroke="currentColor" stroke-width="3"/>
+              <text class="st-ring"><textPath href="#circ">COME BACK TOMORROW ★ COME BACK TOMORROW ★</textPath></text>
+              <text class="st-si" x="100" y="112" text-anchor="middle" lang="si">හෙට එන්න</text>
+            </svg>
+          </div>
+          <div class="stamp st-rect" style="--x:52%;--y:44%;--r:-4deg"><span>REFERRED</span><small>TO SECTION B</small></div>
+          <div class="stamp st-rect" style="--x:10%;--y:74%;--r:5deg"><span>COME TOMORROW</span><small>05 NOV 2026</small></div>
+          <div class="stamp st-rect st-red" style="--x:48%;--y:70%;--r:-11deg"><span>PENDING</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     3. THE SNAP — tape breaks, it goes public
+     ========================================================= -->
+<section class="snap" id="snap" aria-labelledby="snap-h">
+  <div class="snap-pin">
+    <div class="snap-grid" data-grid aria-hidden="true"></div>
+
+    <div class="tape-band" aria-hidden="true">
+      <div class="tb tb-l"><span>RED TAPE · හෙට එන්න · நாளைக்கு வாங்க · COME BACK TOMORROW · RED TAPE · හෙට එන්න · நாளைக்கு வாங்க ·</span></div>
+      <div class="tb tb-r"><span>COME BACK TOMORROW · RED TAPE · හෙට එන්න · நாளைக்கு வாங்க · COME BACK TOMORROW · RED TAPE ·</span></div>
+    </div>
+
+    <h2 id="snap-h" class="snap-h">Unless everyone sees it.</h2>
+
+    <article class="post" aria-label="Example of a post">
+      <header class="post-h">
+        <span class="av" aria-hidden="true">!</span>
+        <span class="post-who"><b>aiyo.lk</b><small>Kaduwela · 2 hours ago</small></span>
+        <span class="post-tag">Example</span>
+      </header>
+      <div class="post-media">
+        <p class="pm-big">1 hour job.<br>3 days.</p>
+        <p class="pm-small">Copy of a birth certificate · Divisional Secretariat</p>
+      </div>
+      <div class="post-stats">
+        <span><b data-count="312480">0</b> views</span>
+        <span><b data-count="48213">0</b> shares</span>
+        <span><b data-count="6904">0</b> comments</span>
+      </div>
+    </article>
+
+    <div class="comments" aria-hidden="true">
+      <p class="cm" style="--x:-118%;--y:-30%" lang="si">මටත් මෙහෙම වුණා.</p>
+      <p class="cm" style="--x:112%;--y:-58%">aiyo machan, same at my office</p>
+      <p class="cm" style="--x:-132%;--y:40%" lang="ta">எனக்கும் இப்படித்தான் நடந்தது.</p>
+      <p class="cm" style="--x:118%;--y:8%">3 days?? I waited two weeks</p>
+      <p class="cm" style="--x:-104%;--y:110%" lang="si">මේක share කරන්න!</p>
+      <p class="cm" style="--x:108%;--y:82%">tag the office 👇</p>
+      <p class="cm" style="--x:-28%;--y:-128%">Shared to 14 groups</p>
+    </div>
+
+    <p class="snap-line"><span>One complaint is easy to ignore.</span><span>Fifty thousand shares are not.</span></p>
+
+    <div class="fixed" aria-hidden="true">
+      <div class="fixed-in"><span>FIXED</span><small>26 HOURS AFTER THE POST</small></div>
+    </div>
+    <p class="sr-only">In this example the post was shared 48,213 times, and the office fixed it 26 hours later.</p>
+  </div>
+</section>
+
+<!-- =========================================================
+     4. HOW IT WORKS — the backs of three-wheelers in traffic
+     ========================================================= -->
+<section class="how" id="how" aria-labelledby="how-h">
+  <div class="how-pin">
+  <div class="skyline" aria-hidden="true">
+    <svg viewBox="0 0 1600 240" preserveAspectRatio="xMidYMax slice" fill="currentColor">
+      <!-- Colombo: low roofs, a few towers, and the Lotus Tower -->
+      <path d="M0 240V170h40v-22h36v22h30v-40h52v40h24v-58h60v58h18v-30h44v30h30v-84h56v84h22v-50h40v50h26V120h14v-14h30v14h14v120Z"/>
+      <path d="M520 240v-96h40v-30h50v30h28v96Z"/>
+      <path d="M660 240v-66h46v-34h38v34h26v66Z"/>
+      <g transform="translate(860 0)">
+        <rect x="-5" y="26" width="10" height="214"/>
+        <rect x="-14" y="120" width="28" height="120"/>
+        <path d="M-34 70 C-34 44 -14 36 0 34 C14 36 34 44 34 70 C34 92 18 102 0 104 C-18 102 -34 92 -34 70Z"/>
+        <path d="M-40 60 C-30 50 -18 56 -14 66 M40 60 C30 50 18 56 14 66" stroke="currentColor" stroke-width="5" fill="none"/>
+        <rect x="-2" y="0" width="4" height="30"/>
+      </g>
+      <path d="M940 240v-120h60v-24h34v24h20v120Z"/>
+      <path d="M1080 240v-60h40v-28h60v28h30v60Z"/>
+      <path d="M1230 240v-140h22v-18h44v18h22v140Z"/>
+      <path d="M1340 240v-70h50v-24h40v24h36v70Z"/>
+      <path d="M1480 240v-46h40v-30h80v76Z"/>
+      <rect x="0" y="228" width="1600" height="12"/>
+    </svg>
+  </div>
+    <div class="how-head">
+      <h2 id="how-h">How it works</h2>
+      <p>Three steps. Less time than the queue.</p>
+    </div>
+    <div class="road">
+      <div class="road-track" data-track>
+
+        <article class="tuk tuk-1">
+          <div class="tuk-art" aria-hidden="true">
+            <svg viewBox="0 0 440 470"><use href="#tuk-shape"/></svg>
+            <span class="tuk-band" lang="si">අම්මා</span>
+            <span class="tuk-sticker">No form.<br>No queue.</span>
+            <span class="tuk-paint">1</span>
+            <span class="tuk-plate">WP AIY-0001</span>
+            <i class="puff"></i><i class="puff"></i><i class="puff"></i>
+          </div>
+          <div class="tuk-text">
+            <h3><span class="sr-only">Step 1: </span>Tell us</h3>
+            <p>Send it on WhatsApp: what happened, which office or street, and a photo if you have one.</p>
+          </div>
+        </article>
+
+        <article class="tuk tuk-2">
+          <div class="tuk-art" aria-hidden="true">
+            <svg viewBox="0 0 440 470"><use href="#tuk-shape"/></svg>
+            <span class="tuk-band" lang="ta">அம்மா</span>
+            <span class="tuk-sticker">Office named.<br>You’re not.</span>
+            <span class="tuk-paint">2</span>
+            <span class="tuk-plate">WP AIY-0002</span>
+            <i class="puff"></i><i class="puff"></i><i class="puff"></i>
+          </div>
+          <div class="tuk-text">
+            <h3><span class="sr-only">Step 2: </span>We post it</h3>
+            <p>On Instagram, TikTok, Facebook and Reddit, with the office tagged. We name the office, never you.</p>
+          </div>
+        </article>
+
+        <article class="tuk tuk-3">
+          <div class="tuk-art" aria-hidden="true">
+            <svg viewBox="0 0 440 470"><use href="#tuk-shape"/></svg>
+            <span class="tuk-band">aiyo!</span>
+            <span class="tuk-sticker">Slow, but<br>I get there.</span>
+            <span class="tuk-paint">3</span>
+            <span class="tuk-plate">WP AIY-0003</span>
+            <i class="puff"></i><i class="puff"></i><i class="puff"></i>
+          </div>
+          <div class="tuk-text">
+            <h3><span class="sr-only">Step 3: </span>We don’t let go</h3>
+            <p>We repost, count every share and keep tagging. It’s fixed when you tell us it’s fixed.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- shared three-wheeler drawing (rear view) -->
+  <svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#F4F4F2"/><stop offset=".45" stop-color="#9A9C9E"/><stop offset=".55" stop-color="#5E6062"/><stop offset="1" stop-color="#D8DADC"/>
+      </linearGradient>
+      <linearGradient id="canopy" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3A3A3C"/><stop offset="1" stop-color="#121214"/>
+      </linearGradient>
+      <radialGradient id="tail" cx=".5" cy=".4" r=".7">
+        <stop offset="0" stop-color="#FF8A70"/><stop offset=".45" stop-color="#E11B12"/><stop offset="1" stop-color="#7A0805"/>
+      </radialGradient>
+      <g id="tuk-shape">
+        <ellipse cx="220" cy="452" rx="196" ry="14" fill="rgba(0,0,0,.35)"/>
+        <rect x="34" y="350" width="62" height="96" rx="20" fill="#0E0E0F"/>
+        <rect x="344" y="350" width="62" height="96" rx="20" fill="#0E0E0F"/>
+        <path d="M58 214 C56 96 112 28 220 28 C328 28 384 96 382 214 Z" fill="url(#canopy)"/>
+        <path d="M86 120 C110 62 160 44 220 44 C280 44 330 62 354 120" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="4"/>
+        <rect x="148" y="66" width="144" height="84" rx="20" fill="#0A0B0C" stroke="url(#chrome)" stroke-width="5"/>
+        <rect x="58" y="168" width="324" height="46" style="fill:var(--band)"/>
+        <path d="M48 212 H392 V350 Q392 376 366 376 H74 Q48 376 48 350 Z" style="fill:var(--body)"/>
+        <path d="M48 212 H392 V232 H48 Z" fill="rgba(255,255,255,.12)"/>
+        <rect class="tl" x="60" y="236" width="38" height="70" rx="12" fill="url(#tail)"/>
+        <rect class="tl" x="342" y="236" width="38" height="70" rx="12" fill="url(#tail)"/>
+        <rect x="64" y="314" width="30" height="14" rx="4" fill="#FFB547"/>
+        <rect x="346" y="314" width="30" height="14" rx="4" fill="#FFB547"/>
+        <rect x="160" y="326" width="120" height="36" rx="5" fill="#F4F1E8" stroke="#1A1A1A" stroke-width="2"/>
+        <rect x="36" y="376" width="368" height="20" rx="10" fill="url(#chrome)"/>
+        <path d="M108 396 h40 v46 l-20 8 l-20 -8 Z" fill="#141414"/>
+        <path d="M292 396 h40 v46 l-20 8 l-20 -8 Z" fill="#141414"/>
+        <circle cx="128" cy="420" r="6" style="fill:var(--band)"/><circle cx="312" cy="420" r="6" style="fill:var(--band)"/>
+      </g>
+    </defs>
+  </svg>
+</section>
+
+<!-- =========================================================
+     5. THE WALL — pasted posters
+     ========================================================= -->
+<section class="wall" id="wall" aria-labelledby="wall-h">
+  <div class="wall-head">
+    <h2 id="wall-h">The wall</h2>
+    <p>Every complaint we post goes up here, with what happened next. Fixed means the person who complained says it’s fixed.</p>
+    <p class="note">These are examples. Real complaints go up when aiyo launches.</p>
+  </div>
+  <div class="posters">
+    <article class="poster pp-yellow" style="--r:-3deg">
+      <p class="po-big">Garbage not collected for 9 days</p>
+      <p class="po-meta">Dehiwala · 2,140 shares</p>
+      <span class="po-stamp ok">FIXED · 2 DAYS</span>
+    </article>
+    <article class="poster pp-white pp-tall" style="--r:2deg">
+      <p class="po-big">Licence renewal. One-day job. Three visits.</p>
+      <p class="po-meta">Werahera · 8,902 shares</p>
+      <span class="po-stamp wait">WAITING · DAY 11</span>
+    </article>
+    <article class="poster pp-red" style="--r:-1.5deg">
+      <p class="po-big" lang="si">පාර කැඩිලා මාස තුනයි</p>
+      <p class="po-meta">The road’s been broken for three months · Matara · 15,330 shares</p>
+      <span class="po-stamp wait">WAITING · DAY 21</span>
+    </article>
+    <article class="poster pp-black" style="--r:3deg">
+      <p class="po-big">Street lights out for six weeks</p>
+      <p class="po-meta">Kurunegala · 3,075 shares</p>
+      <span class="po-stamp ok">FIXED · 4 DAYS</span>
+    </article>
+    <article class="poster pp-green pp-wide" style="--r:-2deg">
+      <p class="po-big" lang="ta">குப்பை பத்து நாட்களாக அள்ளப்படவில்லை</p>
+      <p class="po-meta">Garbage not picked up for ten days · Batticaloa · 4,410 shares</p>
+      <span class="po-stamp ok">FIXED · 3 DAYS</span>
+    </article>
+    <article class="poster pp-yellow" style="--r:1.5deg">
+      <p class="po-big">Water cut. No notice. Five days.</p>
+      <p class="po-meta">Kandy · 6,218 shares</p>
+      <span class="po-stamp ok">FIXED · 1 DAY</span>
+    </article>
+    <article class="poster pp-white" style="--r:-2.5deg">
+      <p class="po-big">1 hour job. 3 days.</p>
+      <p class="po-meta">Kaduwela · 48,213 shares</p>
+      <span class="po-stamp ok">FIXED · 26 HOURS</span>
+    </article>
+    <article class="poster pp-red pp-tall" style="--r:2.5deg">
+      <p class="po-big">Pothole big enough to swallow a three-wheeler</p>
+      <p class="po-meta">Galle Road, Panadura · 21,870 shares</p>
+      <span class="po-stamp wait">WAITING · DAY 6</span>
+    </article>
+  </div>
+</section>
+
+<!-- =========================================================
+     6. GUIDES — queue token displays
+     ========================================================= -->
+<section class="guides" id="guides" aria-labelledby="guides-h">
+  <div class="guides-head">
+    <h2 id="guides-h">Before you go, know the rule.</h2>
+    <p>Short guides to the offices everyone ends up at: what the official rule says, and what people say really happened. If yours took longer, that’s a complaint.</p>
+    <p class="note">Example figures.</p>
+  </div>
+  <div class="tokens">
+    <article class="token">
+      <h3>Copy of a birth certificate</h3>
+      <div class="tk-row"><span>The rule</span><canvas data-led="token" data-text="1 HOUR" data-color="amber" aria-hidden="true"></canvas><b class="sr-only">1 hour</b></div>
+      <div class="tk-row"><span>People say</span><canvas data-led="token" data-text="3 DAYS" data-color="red" aria-hidden="true"></canvas><b class="sr-only">3 days</b></div>
+      <a href="#send">Took longer? Complain</a>
+    </article>
+    <article class="token">
+      <h3>Driving licence renewal</h3>
+      <div class="tk-row"><span>The rule</span><canvas data-led="token" data-text="1 DAY" data-color="amber" aria-hidden="true"></canvas><b class="sr-only">1 day</b></div>
+      <div class="tk-row"><span>People say</span><canvas data-led="token" data-text="3 VISITS" data-color="red" aria-hidden="true"></canvas><b class="sr-only">3 visits</b></div>
+      <a href="#send">Took longer? Complain</a>
+    </article>
+    <article class="token">
+      <h3>Replacing a lost NIC</h3>
+      <div class="tk-row"><span>The rule</span><canvas data-led="token" data-text="1 VISIT" data-color="amber" aria-hidden="true"></canvas><b class="sr-only">1 visit</b></div>
+      <div class="tk-row"><span>People say</span><canvas data-led="token" data-text="4 WEEKS" data-color="red" aria-hidden="true"></canvas><b class="sr-only">4 weeks</b></div>
+      <a href="#send">Took longer? Complain</a>
+    </article>
+    <article class="token">
+      <h3>Police report for work</h3>
+      <div class="tk-row"><span>The rule</span><canvas data-led="token" data-text="2 WEEKS" data-color="amber" aria-hidden="true"></canvas><b class="sr-only">2 weeks</b></div>
+      <div class="tk-row"><span>People say</span><canvas data-led="token" data-text="2 MONTHS" data-color="red" aria-hidden="true"></canvas><b class="sr-only">2 months</b></div>
+      <a href="#send">Took longer? Complain</a>
+    </article>
+  </div>
+</section>
+
+<!-- =========================================================
+     7. SEND — the board turns green
+     ========================================================= -->
+<section class="send" id="send" aria-labelledby="send-h">
+  <div class="bus bus-green">
+    <div class="bus-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="bus-board">
+      <div class="dest"><canvas data-led="cta" aria-hidden="true"></canvas></div>
+    </div>
+    <canvas class="bus-reflect" data-reflect="cta" aria-hidden="true"></canvas>
+  </div>
+  <div class="send-grid">
+    <h2 id="send-h">Heard “come back tomorrow” lately? Send it to us.</h2>
+    <div class="send-card">
+      <a class="btn btn-amber btn-big" href="https://wa.me/[WHATSAPP]" data-wa>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-1 2.3 5.3 5.3 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4.1c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+        Send on WhatsApp
+      </a>
+      <p class="send-num"><span class="placeholder">[WHATSAPP NUMBER]</span></p>
+      <div class="hear">
+        <span class="hear-av" aria-hidden="true">!</span>
+        <p><b>You’ll hear from <span class="placeholder">[NAME]</span></b><span>Usually the same day. <span class="placeholder">[EMAIL]</span></span></p>
+      </div>
+      <ul class="send-points">
+        <li>Sinhala, Tamil or English. Whatever you type in.</li>
+        <li>Your name and number are never posted.</li>
+        <li>We name the office, never a person.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-word" aria-hidden="true" data-word>
+    <span class="fw is-on">aiyo!</span>
+    <span class="fw" lang="si">අයියෝ!</span>
+    <span class="fw" lang="ta">ஐயோ!</span>
+  </div>
+  <div class="foot-row">
+    <p>aiyo is independent. It isn’t a government service and doesn’t replace an official complaint. We check what we post, name offices rather than people, and never post who complained.</p>
+    <p class="foot-small">Sinhala and Tamil versions of this site are coming. © 2026 aiyo.</p>
+  </div>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

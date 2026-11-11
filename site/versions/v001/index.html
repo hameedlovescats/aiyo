@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aiyo! — Send the photo. We make it loud.</title>
+<meta name="description" content="Saw a problem in your area? Send a photo on WhatsApp. aiyo checks it, adds it to your council's public scoreboard, and asks you when it's fixed. Sri Lanka. Independent. Free.">
+<meta name="theme-color" content="#7A2E18" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C110C" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Noto+Sans+Sinhala:wght@400..900&family=Noto+Sans+Tamil:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+  // Theme before paint: saved choice wins, else system.
+  try { var t = localStorage.getItem('aiyo-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <a class="brand" href="#top" aria-label="aiyo — home">
+    <svg class="mark" viewBox="0 0 120 56" aria-hidden="true" focusable="false">
+      <text class="mark-word" x="0" y="44">aiyo</text>
+      <g class="mark-bang">
+        <rect class="bang-stem" x="98" y="6" width="14" height="27" rx="7"/>
+        <path class="bang-tail" d="M98 28 L92 36 L104 32 Z"/>
+        <circle class="bang-dot" cx="105" cy="45" r="7"/>
+      </g>
+    </svg>
+    <span class="brand-scripts" lang="si">අයියෝ <span lang="ta">ஐயோ</span></span>
+  </a>
+
+  <nav class="nav" aria-label="Sections">
+    <a href="#problem">The problem</a>
+    <a href="#how">How it works</a>
+    <a href="#board">Scoreboard</a>
+    <a href="#guides">Guides</a>
+    <a href="#councils">For councils</a>
+  </nav>
+
+  <div class="top-actions">
+    <button class="theme" type="button" aria-label="Switch to dark mode" data-theme-toggle>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="sun" d="M12 4V2m0 20v-2m8-8h2M2 12h2m13.66-5.66 1.41-1.41M4.93 19.07l1.41-1.41m0-11.32L4.93 4.93m14.14 14.14-1.41-1.41M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    </button>
+    <a class="btn btn-primary top-cta" href="#join">Send a photo</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="sheet" id="sheet" hidden>
+  <nav aria-label="Sections">
+    <a href="#problem">The problem</a>
+    <a href="#how">How it works</a>
+    <a href="#board">Scoreboard</a>
+    <a href="#guides">Guides</a>
+    <a href="#councils">For councils</a>
+    <a class="btn btn-primary" href="#join">Send a photo</a>
+  </nav>
+</div>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" aria-labelledby="hero-h">
+  <div class="hero-copy">
+    <h1 id="hero-h">Something’s not right?<br>Say <span class="say">aiyo<em>!</em></span></h1>
+    <p class="lede">Send a photo on WhatsApp. We check it, add it to your area’s count, and post it where the council can’t miss it. When it’s fixed, you’re the one who tells us.</p>
+    <div class="hero-actions">
+      <a class="btn btn-light" href="#join">Send a photo on WhatsApp</a>
+      <a class="btn btn-ghost" href="#board">See the scoreboard</a>
+    </div>
+    <p class="hero-note">Independent. Free. Your name is never posted.</p>
+  </div>
+
+  <div class="hero-demo" aria-label="Example of how a report moves from WhatsApp to the scoreboard">
+    <div class="phone" data-demo>
+      <div class="phone-top">
+        <span class="avatar" aria-hidden="true">!</span>
+        <span class="phone-name">aiyo<small>WhatsApp · online</small></span>
+      </div>
+      <div class="chat" aria-live="polite">
+        <!-- bubbles are injected by app.js; static fallback below for no-JS -->
+        <noscript>
+          <div class="bubble out photo">A photo of uncollected garbage bags on Galle Road, Dehiwala</div>
+          <div class="bubble in">Got it. Galle Road, Dehiwala. 14 others sent this street this week.</div>
+          <div class="bubble in">Posted on the Dehiwala–Mt Lavinia board.</div>
+          <div class="bubble in">14 days later — is it fixed?</div>
+          <div class="bubble out">Yes</div>
+          <div class="bubble in done">Fixed · 16 days. Thank you.</div>
+        </noscript>
+      </div>
+      <div class="phone-bar" aria-hidden="true"><span>Type a message</span><i></i></div>
+    </div>
+    <div class="count-card" aria-hidden="true">
+      <span class="count-label">Galle Road, Dehiwala</span>
+      <span class="count-num" data-count>14</span>
+      <span class="count-sub">reports this week</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker" aria-label="Example scoreboard figures">
+  <div class="ticker-track" data-ticker>
+    <span>Dehiwala–Mt Lavinia <b>212</b> reports <b class="ok">31</b> fixed</span>
+    <span>Moratuwa <b>180</b> reports <b class="ok">140</b> fixed</span>
+    <span>Kolonnawa <b>96</b> reports <b class="ok">12</b> fixed</span>
+    <span>Colombo MC <b>640</b> reports <b class="ok">388</b> fixed</span>
+    <span>Sri Jayawardenepura Kotte <b>131</b> reports <b class="ok">77</b> fixed</span>
+    <span>Kaduwela <b>88</b> reports <b class="ok">41</b> fixed</span>
+  </div>
+  <span class="ticker-note">Example figures. The pilot hasn’t started yet.</span>
+</div>
+
+<!-- ============ PROBLEM ============ -->
+<section class="problem" id="problem" aria-labelledby="problem-h">
+  <div class="problem-text">
+    <h2 id="problem-h">You pay. They don’t come. You complain. Nothing.</h2>
+    <p>Ask anyone in Kolonnawa or Moratuwa what happens after they report the garbage that wasn’t collected. A visit to the council. A number that nobody answers. A form that goes into a drawer. Weeks pass. The pile grows.</p>
+    <p>One complaint is easy to lose. Four hundred photos of the same street, in public, with a count next to the council’s name, are not.</p>
+  </div>
+  <figure class="dots" aria-label="One complaint compared with hundreds of reports from the same street">
+    <div class="dots-one"><span class="dot"></span><figcaption>One complaint, in a drawer</figcaption></div>
+    <div class="dots-many" data-dots><figcaption>Four hundred, in public</figcaption></div>
+  </figure>
+</section>
+
+<!-- ============ HOW IT WORKS (scroll-locked on desktop) ============ -->
+<section class="how" id="how" aria-labelledby="how-h">
+  <div class="how-sticky">
+    <div class="how-steps">
+      <h2 id="how-h">How it works</h2>
+      <ol class="steps" data-steps>
+        <li class="step is-active" data-step="0">
+          <button type="button" class="step-btn" aria-current="step">
+            <strong>Send a photo</strong>
+            <span>WhatsApp a photo of the problem. No app, no account, no form. Add the street if the photo doesn’t show it.</span>
+          </button>
+        </li>
+        <li class="step" data-step="1">
+          <button type="button" class="step-btn">
+            <strong>We check it</strong>
+            <span>A person looks at it. We confirm the place, match it with other reports from the same street, and work out which council it belongs to.</span>
+          </button>
+        </li>
+        <li class="step" data-step="2">
+          <button type="button" class="step-btn">
+            <strong>It goes public</strong>
+            <span>The problem joins your area’s count and gets posted — the photo, the place, and how long it’s been waiting. Never your name.</span>
+          </button>
+        </li>
+        <li class="step" data-step="3">
+          <button type="button" class="step-btn">
+            <strong>You say when it’s fixed</strong>
+            <span>Two weeks later we ask you: fixed or not? Only your answer moves it to the fixed column. Not the council’s.</span>
+          </button>
+        </li>
+      </ol>
+      <div class="how-progress" aria-hidden="true"><i data-progress></i></div>
+    </div>
+
+    <div class="how-screens" aria-hidden="true">
+      <!-- Screen 0: send -->
+      <div class="screen is-active" data-screen="0">
+        <div class="mini-phone">
+          <div class="mini-head">aiyo</div>
+          <div class="mini-chat">
+            <div class="bubble out photo small">Galle Road, near the junction</div>
+            <div class="bubble in">Got it. Checking now.</div>
+          </div>
+        </div>
+      </div>
+      <!-- Screen 1: check -->
+      <div class="screen" data-screen="1">
+        <div class="check-card">
+          <div class="check-row"><span>Place</span><b>Galle Road, Dehiwala</b><i class="tick"></i></div>
+          <div class="check-row"><span>Council</span><b>Dehiwala–Mt Lavinia MC</b><i class="tick"></i></div>
+          <div class="check-row"><span>Same street</span><b>14 reports this week</b><i class="tick"></i></div>
+          <div class="check-row"><span>Your name</span><b>Not stored</b><i class="tick"></i></div>
+        </div>
+      </div>
+      <!-- Screen 2: public -->
+      <div class="screen" data-screen="2">
+        <div class="post">
+          <div class="post-head"><span class="avatar" aria-hidden="true">!</span><b>aiyo</b><small>Dehiwala–Mt Lavinia</small></div>
+          <div class="post-photo"></div>
+          <p class="post-text">Galle Road, Dehiwala. Garbage not collected for <b>9 days</b>. 15 people sent this street. <span class="tag">#aiyo</span> <span class="tag">#Dehiwala</span></p>
+          <div class="post-count"><b>15</b> reports · waiting <b>9 days</b></div>
+        </div>
+      </div>
+      <!-- Screen 3: fixed -->
+      <div class="screen" data-screen="3">
+        <div class="mini-phone">
+          <div class="mini-head">aiyo</div>
+          <div class="mini-chat">
+            <div class="bubble in">It’s been 14 days. Is Galle Road fixed?</div>
+            <div class="bubble choice"><span>Yes</span><span>No</span></div>
+            <div class="bubble out">Yes</div>
+            <div class="bubble in done">Fixed in 16 days. Counted.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCOREBOARD ============ -->
+<section class="board" id="board" aria-labelledby="board-h">
+  <div class="board-intro">
+    <h2 id="board-h">The scoreboard</h2>
+    <p>Every council, every month: how many problems people sent, how many they said were fixed, and how long it took. Same rules for everyone. Fixed means a resident said so — not the council.</p>
+    <p class="example">Example figures for the pilot area. The pilot hasn’t started yet.</p>
+  </div>
+  <div class="board-table" role="table" aria-label="Example council scoreboard, October">
+    <div class="board-row board-head" role="row">
+      <span role="columnheader">Council</span>
+      <span role="columnheader">Fixed, of reports</span>
+      <span role="columnheader" class="num">Typical wait</span>
+    </div>
+    <div class="board-row" role="row" data-bar="78">
+      <span role="cell">Moratuwa</span>
+      <span role="cell" class="bar"><i></i><b>140 of 180</b></span>
+      <span role="cell" class="num">6 days</span>
+    </div>
+    <div class="board-row" role="row" data-bar="61">
+      <span role="cell">Colombo MC</span>
+      <span role="cell" class="bar"><i></i><b>388 of 640</b></span>
+      <span role="cell" class="num">9 days</span>
+    </div>
+    <div class="board-row" role="row" data-bar="59">
+      <span role="cell">Sri Jayawardenepura Kotte</span>
+      <span role="cell" class="bar"><i></i><b>77 of 131</b></span>
+      <span role="cell" class="num">11 days</span>
+    </div>
+    <div class="board-row" role="row" data-bar="47">
+      <span role="cell">Kaduwela</span>
+      <span role="cell" class="bar"><i></i><b>41 of 88</b></span>
+      <span role="cell" class="num">12 days</span>
+    </div>
+    <div class="board-row" role="row" data-bar="15">
+      <span role="cell">Dehiwala–Mt Lavinia</span>
+      <span role="cell" class="bar"><i></i><b>31 of 212</b></span>
+      <span role="cell" class="num">23 days</span>
+    </div>
+    <div class="board-row" role="row" data-bar="13">
+      <span role="cell">Kolonnawa</span>
+      <span role="cell" class="bar"><i></i><b>12 of 96</b></span>
+      <span role="cell" class="num">31 days</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GUIDES ============ -->
+<section class="guides" id="guides" aria-labelledby="guides-h">
+  <div class="guides-intro">
+    <h2 id="guides-h">How do I…?</h2>
+    <p>Before you go to the office, know what the rule says — and what actually happened to the last hundred people who went. If the two don’t match, that’s a report too.</p>
+  </div>
+  <ul class="guide-list">
+    <li><a href="#join">Get a copy of a birth certificate</a></li>
+    <li><a href="#join">Replace a lost NIC</a></li>
+    <li><a href="#join">Renew a driving licence</a></li>
+    <li><a href="#join">Get a police report</a></li>
+    <li><a href="#join">Renew a passport</a></li>
+    <li><a href="#join">Find my garbage collection day</a></li>
+  </ul>
+  <div class="guide-card" aria-label="Example guide: birth certificate copy">
+    <div class="guide-card-head"><b>Copy of a birth certificate</b><span class="example">Example</span></div>
+    <dl>
+      <div><dt>What the rule says</dt><dd>One visit. Fixed fee. Same-day if the record is found.</dd></div>
+      <div><dt>What people got</dt><dd><b>6 in 10</b> got it in one visit. <b>3 in 10</b> were sent back for a document that isn’t on the list.</dd></div>
+      <div><dt>Bring</dt><dd>Your NIC, and the parent’s NIC if you’re not the person named.</dd></div>
+    </dl>
+    <p class="guide-foot">Asked to pay more, or come back again without a reason? <a href="#join">Tell us.</a></p>
+  </div>
+</section>
+
+<!-- ============ COUNCILS ============ -->
+<section class="councils" id="councils" aria-labelledby="councils-h">
+  <h2 id="councils-h">For councils: answer in public, get credit in public.</h2>
+  <div class="councils-grid">
+    <p>Every fix a resident confirms moves your number up. Nothing else does — so the number can’t be gamed, by anyone.</p>
+    <p>Your reply is posted next to the complaint. The street that’s fixed shows as fixed, with the date.</p>
+    <p>The scoreboard is free. We’ll show you exactly how it’s counted before it goes live in your area.</p>
+  </div>
+</section>
+
+<!-- ============ JOIN / CONTACT ============ -->
+<section class="join" id="join" aria-labelledby="join-h">
+  <div class="join-copy">
+    <h2 id="join-h">The pilot starts in Dehiwala–Mt Lavinia, Moratuwa and Kolonnawa.</h2>
+    <p>Garbage first — it’s the problem everyone has and the one a photo proves. Other problems follow once the first three councils are on the board.</p>
+    <p>Send a photo to start. No account. We’ll reply within a day.</p>
+  </div>
+  <div class="join-card">
+    <a class="btn btn-primary btn-big" href="https://wa.me/[WHATSAPP]" data-wa>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-1 2.3 5.3 5.3 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4.1c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+      Send a photo on WhatsApp
+    </a>
+    <p class="join-num"><span class="placeholder">[WHATSAPP NUMBER]</span></p>
+    <div class="hear">
+      <span class="hear-avatar" aria-hidden="true"></span>
+      <div><b>You’ll hear from <span class="placeholder">[NAME]</span></b><small>Usually the same day. <span class="placeholder">[EMAIL]</span></small></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-brand">
+    <svg class="mark small" viewBox="0 0 120 56" aria-hidden="true" focusable="false">
+      <text class="mark-word" x="0" y="44">aiyo</text>
+      <g class="mark-bang"><rect class="bang-stem" x="98" y="6" width="14" height="27" rx="7"/><path class="bang-tail" d="M98 28 L92 36 L104 32 Z"/><circle class="bang-dot" cx="105" cy="45" r="7"/></g>
+    </svg>
+    <p class="foot-scripts"><span lang="si">අයියෝ</span> · <span lang="ta">ஐயோ</span> · aiyo</p>
+  </div>
+  <p class="foot-text">aiyo is independent. It is not a government service and does not replace an official complaint. We check what we post, we never post your name, and anyone can see how the scoreboard is counted.</p>
+  <p class="foot-text small">Sinhala and Tamil versions of this page are coming. © 2026 aiyo.</p>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

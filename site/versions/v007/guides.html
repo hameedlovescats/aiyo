@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guides — aiyo!</title>
+<meta name="description" content="Before you go to a government office in Sri Lanka: what to bring, what it costs, how long it should take, and what people say really happened.">
+<meta name="theme-color" content="#141012">
+<link rel="preload" href="fonts/gemunu-libre-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/anek-latin-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=007">
+<script>
+  // Animated mode only when motion is allowed. Without JS or with reduced motion, the page renders as a static story.
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim', 'loading');
+</script>
+</head>
+<body>
+
+<!-- Ink filters for rubber stamps -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="4" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="9" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.6 0 0 0 2.05" result="speck"/>
+      <feComposite in="rough" in2="speck" operator="in"/>
+    </filter>
+    <filter id="ink-light" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="2" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr is-solid" data-hdr>
+  <a class="logo" href="index.html" aria-label="aiyo! — home"><span class="logo-word">aiyo<span class="logo-bang">!</span></span></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="index.html#story">The story</a>
+    <a href="index.html#why">Why nothing changes</a>
+    <a href="index.html#how">How it works</a>
+    <a class="nav-page is-here" href="guides.html" aria-current="page">Guides<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></a>
+  </nav>
+  <div class="hdr-right">
+    <a class="btn btn-amber hdr-cta" href="index.html#send">Send a complaint</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="sheet" id="sheet" hidden>
+  <nav aria-label="Sections">
+    <a href="index.html#story">The story</a>
+    <a href="index.html#why">Why nothing changes</a>
+    <a href="index.html#how">How it works</a>
+    <a href="guides.html" aria-current="page">Guides</a>
+    <a class="btn btn-amber" href="index.html#send">Send a complaint</a>
+  </nav>
+</div>
+
+<main id="main" class="gpage">
+  <section class="g-hero" aria-labelledby="g-h">
+    <h1 id="g-h">Before you go, know the rule.</h1>
+    <p>What to bring, where to go, what it costs and how long it should take. Next to each official rule, what people say really happened. If your visit went differently, that’s a complaint. When an office gets it right, we say that too.</p>
+    <p class="note">Preview with example figures. Every guide will be checked against the official source before launch, with the steps and documents you need.</p>
+  </section>
+
+  <div class="g-tools">
+    <label class="g-search">
+      <span class="sr-only">Search guides</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input type="search" placeholder="Search: NIC, water, licence…" data-gq>
+    </label>
+    <div class="g-chips" role="group" aria-label="Filter guides">
+      <button type="button" data-gf="all" aria-pressed="true">All</button>
+      <button type="button" data-gf="docs" aria-pressed="false">Documents</button>
+      <button type="button" data-gf="licences" aria-pressed="false">Licences</button>
+      <button type="button" data-gf="police" aria-pressed="false">Police</button>
+      <button type="button" data-gf="council" aria-pressed="false">Local council</button>
+      <button type="button" data-gf="utilities" aria-pressed="false">Water and power</button>
+    </div>
+    <p class="g-count" data-gcount aria-live="polite"></p>
+  </div>
+
+  <div class="tokens gcards" data-guides>
+    <article class="token gcard" data-cat="docs">
+      <p class="g-office">Divisional Secretariat</p>
+      <h2>Copy of a birth certificate</h2>
+      <div class="tk-row"><span>Should take</span><canvas data-led="token" data-text="1 HOUR" data-color="amber" aria-hidden="true"></canvas><b class="sr-only">1 hour</b></div>
+      <div class="tk-row"><span>People say it took</span><canvas data-led="token" data-text="3 DAYS" data-color="red" aria-hidden="true"></canvas><b class="sr-only">3 days</b></div>
+      <a href="index.html#send">Different for you? Tell us</a>
+    </article>
+    <article class="token gcard token-ok" data-cat="licences">
+      <p class="g-office">Department of Motor Traffic</p>
+      <h2>Driving licence renewal</h2>
+      <div class="tk-row"><span>Should take</span><canvas data-led="token" data-text="1 DAY" data-color="amber" aria-hidden="true"></canvas><b class="sr-only">1 day</b></div>
+      <div class="tk-row"><span>People say it took</span><canvas data-led="token" data-text="1 DAY" data-color="green" aria-hidden="true"></canvas><b class="sr-only">1 day</b></div>
+      <p class="tk-ok">Matches the rule</p>
+    </article>
+    <article class="token gcard" data-cat="docs">
+      <p class="g-office">Department for Registration of Persons</p>
+      <h2>Replacing a lost NIC</h2>
+      <div class="tk-row"><span>You should need</span><canvas data-led="token" data-text="3 PAPERS" data-color="amber" aria-hidden="true"></canvas><b class="sr-only">3 documents</b></div>
+      <div class="tk-row"><span>People were asked for</span><canvas data-led="token" data-text="6 PAPERS" data-color="red" aria-hidden="true"></canvas><b class="sr-only">6 documents</b></div>
+      <a href="index.html#send">Different for you? Tell us</a>
+    </article>
+    <article class="token gcard" data-cat="police">
+      <p class="g-office">Police station</p>
+      <h2>Police report for work</h2>
+      <div class="tk-row"><span>Should take</span><canvas data-led="token" data-text="1 VISIT" data-color="amber" aria-hidden="true"></canvas><b class="sr-only">1 visit</b></div>
+      <div class="tk-row"><span>People made</span><canvas data-led="token" data-text="3 VISITS" data-color="red" aria-hidden="true"></canvas><b class="sr-only">3 visits</b></div>
+      <a href="index.html#send">Different for you? Tell us</a>
+    </article>
+    <article class="token gcard token-ok" data-cat="docs">
+      <p class="g-office">Grama Niladhari and Divisional Secretariat</p>
+      <h2>Income certificate</h2>
+      <div class="tk-row"><span>Should take</span><canvas data-led="token" data-text="1 DAY" data-color="amber" aria-hidden="true"></canvas><b class="sr-only">1 day</b></div>
+      <div class="tk-row"><span>People say it took</span><canvas data-led="token" data-text="1 DAY" data-color="green" aria-hidden="true"></canvas><b class="sr-only">1 day</b></div>
+      <p class="tk-ok">Matches the rule</p>
+    </article>
+    <article class="token gcard" data-cat="council">
+      <p class="g-office">Local council</p>
+      <h2>Missed garbage collection</h2>
+      <div class="tk-row"><span>Should take</span><canvas data-led="token" data-text="NEXT DAY" data-color="amber" aria-hidden="true"></canvas><b class="sr-only">next day</b></div>
+      <div class="tk-row"><span>People say it took</span><canvas data-led="token" data-text="10 DAYS" data-color="red" aria-hidden="true"></canvas><b class="sr-only">10 days</b></div>
+      <a href="index.html#send">Different for you? Tell us</a>
+    </article>
+    <article class="token gcard" data-cat="council">
+      <p class="g-office">Local council</p>
+      <h2>Street light repair</h2>
+      <div class="tk-row"><span>Should take</span><canvas data-led="token" data-text="3 DAYS" data-color="amber" aria-hidden="true"></canvas><b class="sr-only">3 days</b></div>
+      <div class="tk-row"><span>People say it took</span><canvas data-led="token" data-text="1 MONTH" data-color="red" aria-hidden="true"></canvas><b class="sr-only">1 month</b></div>
+      <a href="index.html#send">Different for you? Tell us</a>
+    </article>
+    <article class="token gcard" data-cat="utilities">
+      <p class="g-office">National Water Supply and Drainage Board</p>
+      <h2>New water connection</h2>
+      <div class="tk-row"><span>Should cost</span><canvas data-led="token" data-text="RS 18,000" data-color="amber" aria-hidden="true"></canvas><b class="sr-only">18,000 rupees</b></div>
+      <div class="tk-row"><span>People paid</span><canvas data-led="token" data-text="RS 26,000" data-color="red" aria-hidden="true"></canvas><b class="sr-only">26,000 rupees</b></div>
+      <a href="index.html#send">Different for you? Tell us</a>
+    </article>
+    <article class="token gcard" data-cat="utilities">
+      <p class="g-office">CEB or LECO</p>
+      <h2>Electricity bill dispute</h2>
+      <div class="tk-row"><span>Should take</span><canvas data-led="token" data-text="1 WEEK" data-color="amber" aria-hidden="true"></canvas><b class="sr-only">1 week</b></div>
+      <div class="tk-row"><span>People say it took</span><canvas data-led="token" data-text="3 WEEKS" data-color="red" aria-hidden="true"></canvas><b class="sr-only">3 weeks</b></div>
+      <a href="index.html#send">Different for you? Tell us</a>
+    </article>
+    <article class="token gcard" data-cat="council">
+      <p class="g-office">Local council</p>
+      <h2>Building plan approval</h2>
+      <div class="tk-row"><span>You should need</span><canvas data-led="token" data-text="5 PAPERS" data-color="amber" aria-hidden="true"></canvas><b class="sr-only">5 documents</b></div>
+      <div class="tk-row"><span>People were asked for</span><canvas data-led="token" data-text="9 PAPERS" data-color="red" aria-hidden="true"></canvas><b class="sr-only">9 documents</b></div>
+      <a href="index.html#send">Different for you? Tell us</a>
+    </article>
+  </div>
+  <p class="g-empty" data-gempty hidden>No guide for that yet. <a href="index.html#send">Tell us which office you need</a> and we’ll add it.</p>
+
+  <a class="guides-more g-back" href="index.html#send">
+    <span><b>Didn’t go the way the rule says?</b><small>Send it to us. We post it, tag the office and stay on it until it’s fixed.</small></span>
+    <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i>
+  </a>
+</main>
+
+<footer class="foot foot-slim">
+  <div class="foot-row">
+    <p>aiyo is independent. It isn’t a government service and doesn’t replace an official complaint. We check what we post, name offices rather than people, and never post who complained.</p>
+    <p class="foot-small">Sinhala and Tamil versions of this site are coming. © 2026 aiyo.</p>
+  </div>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="app.js?v=007"></script>
+</body>
+</html>
