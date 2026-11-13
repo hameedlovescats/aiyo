@@ -253,3 +253,10 @@ Meta Pixel 1160409472991011 switched on in consent.js (loads only after Accept, 
 - Cookie notice: the Privacy link goes to the cookies paragraph.
 - Notes: _build\v025-notes.md
 
+
+## v026 - 2026-11-13  Footer links, button animation, logo trial
+- Home page: the footer links work again (hidden copies of the big footer word were covering them on wide screens).
+- Floating button: a spark circles the ring all the time and the ! beats once a lap.
+- Trial, off by default: add ?logo=1 to an address and the ! flies out of the logo to become the button.
+- Notes: _build\v026-notes.md
+

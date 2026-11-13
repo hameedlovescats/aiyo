@@ -1,4 +1,4 @@
-/* aiyo! v025: the floating "Send a complaint" button (the "!" from the logo) and the quick complaint slip.
+/* aiyo! v026 (first built in v025): the floating "Send a complaint" button (the "!" from the logo) and the quick complaint slip.
    On every website page (not the app). The button sits bottom right; tapping it opens a short form that
    sends to the same place as the full form (/api/complaint), with the same bot check. */
 (() => {
@@ -7,6 +7,11 @@
   const TS_KEY = '0x4AAAAAAF8cNb5vQs59N7nf'; // Cloudflare Turnstile site key (public, same as the full form)
   const LOCAL = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
   const HOME = !!document.querySelector('.story');
+  const ANIM = document.documentElement.classList.contains('anim');
+  // Trial (v026): with ?logo=1 in the address, the "!" flies out of the logo to become the button, and the two beat together.
+  const logoBang = document.querySelector('.logo .logo-bang');
+  const FLY = ANIM && !!logoBang && /[?&]logo=1(&|$)/.test(location.search);
+  let live = false, flying = false;
   const guide = (location.pathname.match(/\/guides\/(g\d{1,3})(?:\.html)?$/) || [])[1] || '';
   const fullForm = HOME ? '#send' : '/#send';
 
@@ -103,7 +108,7 @@
   // The button never sits on top of the page's own buttons and links: it waits while the opening screen of the home page,
   // the full form, the footer or the phone menu is on screen.
   const away = { top: false, form: false, foot: false, menu: false };
-  const setAway = () => fab.classList.toggle('is-away', (away.top || away.form || away.foot || away.menu) && !isOpen());
+  const setAway = () => { fab.classList.toggle('is-away', (away.top || away.form || away.foot || away.menu) && !isOpen()); arrive(); };
   if (HOME) {
     const onTop = () => { const t = window.scrollY < window.innerHeight * 0.6; if (t !== away.top) { away.top = t; setAway(); } };
     window.addEventListener('scroll', onTop, { passive: true });
@@ -119,6 +124,48 @@
   if (sheet && 'MutationObserver' in window) {
     new MutationObserver(() => { away.menu = !sheet.hidden; if (away.menu && isOpen()) close(false); setAway(); }).observe(sheet, { attributes: true, attributeFilter: ['hidden'] });
   }
+
+  /* ---------- switching on: straight away, or (trial) when the "!" lands from the logo ---------- */
+  function goLive() {
+    if (live) return;
+    live = true;
+    fab.classList.remove('is-wait');
+    fab.classList.add('is-live');
+    if (FLY) logoBang.classList.add('is-sync');
+  }
+  function launch() {
+    flying = true;
+    const from = logoBang.getBoundingClientRect(), to = fab.getBoundingClientRect();
+    const fly = document.createElement('span');
+    fly.className = 'fab-fly';
+    fly.textContent = '!';
+    fly.setAttribute('aria-hidden', 'true');
+    fly.style.fontSize = getComputedStyle(logoBang).fontSize;
+    fly.style.left = from.left + 'px';
+    fly.style.top = from.top + 'px';
+    document.body.appendChild(fly);
+    const r = fly.getBoundingClientRect();
+    const dx = to.left + to.width / 2 - (r.left + r.width / 2), dy = to.top + to.height / 2 - (r.top + r.height / 2);
+    const end = parseFloat(getComputedStyle(fab.querySelector('.fab-core i')).fontSize) / parseFloat(fly.style.fontSize);
+    // a curve: across the page first, then down into the corner
+    const cx = dx * 0.8, cy = -Math.min(70, Math.abs(dy) * 0.12), frames = [];
+    for (let k = 0; k <= 14; k++) {
+      const t = k / 14, u = 1 - t;
+      const x = 2 * u * t * cx + t * t * dx, y = 2 * u * t * cy + t * t * dy;
+      const sc = 1 + Math.sin(Math.PI * t) * 0.9 + (end - 1) * t;
+      frames.push({ transform: 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')' });
+    }
+    const an = fly.animate(frames, { duration: 1050, easing: 'cubic-bezier(.5, 0, .3, 1)', fill: 'forwards' });
+    an.onfinish = an.oncancel = () => { fly.remove(); goLive(); };
+  }
+  function arrive() {
+    if (live || flying || fab.classList.contains('is-away')) return;
+    if (!FLY) { goLive(); return; }
+    // on a phone, wait until the cookie notice has been answered (the button is hidden until then)
+    if (window.innerWidth < 600 && document.querySelector('.cc:not([hidden])')) { setTimeout(arrive, 800); return; }
+    launch();
+  }
+  if (FLY) { fab.classList.add('is-wait'); setTimeout(arrive, 1900); } else goLive();
 
   /* ---------- files ---------- */
   fileInput.addEventListener('change', () => {
