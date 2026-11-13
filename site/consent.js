@@ -65,7 +65,7 @@
       bar.setAttribute('role', 'region');
       bar.setAttribute('aria-label', 'Cookie choice');
       bar.innerHTML = '<p><b>Cookies?</b> With your OK, we use ' + names.join(' and ') + ' to count visits and see which pages help. '
-        + 'Nothing you write or upload in a complaint is shared. <a href="/privacy.html">Privacy</a></p>'
+        + 'Nothing you write or upload in a complaint is shared. <a href="' + (/\/privacy(\.html)?$/.test(location.pathname) ? '#cookies' : '/privacy.html#cookies') + '">Privacy</a></p>'
         + '<div class="cc-btns"><button type="button" class="btn btn-line" data-cc="no">No thanks</button>'
         + '<button type="button" class="btn btn-amber" data-cc="yes">Accept</button></div>';
       bar.addEventListener('click', function (e) {

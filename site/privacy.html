@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/gemunu-libre-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/anek-latin-trim.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=023">
+<link rel="stylesheet" href="styles.css?v=025">
 <script>
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim', 'loading');
 </script>
@@ -39,10 +39,9 @@
     <a href="index.html#why">Why nothing changes</a>
     <a href="index.html#how">How it works</a>
     <a href="guides.html">Guides</a>
-    <a class="nav-app" href="/app/">Open the app<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></a>
   </nav>
   <div class="hdr-right">
-    <a class="btn btn-amber hdr-cta" href="index.html#send">Send a complaint</a>
+    <a class="hdr-app" href="/app/">Open the app<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></a>
     <button class="menu" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><span></span><span></span></button>
   </div>
 </header>
@@ -53,8 +52,7 @@
     <a href="index.html#why">Why nothing changes</a>
     <a href="index.html#how">How it works</a>
     <a href="guides.html">Guides</a>
-    <a class="sheet-app" href="/app/">Open the app →</a>
-    <a class="btn btn-amber" href="index.html#send">Send a complaint</a>
+    <a class="btn btn-amber sheet-app" href="/app/">Open the app</a>
   </nav>
 </div>
 
@@ -93,7 +91,7 @@
         <li><b>A private code on your phone.</b> When you send a complaint from the app without signing in, the app keeps a private code on your phone so it can show you that complaint’s progress. We keep only a scrambled copy of it, which can’t be turned back into the code.</li>
         <li><b>A quick bot check.</b> Before you send, Cloudflare Turnstile looks at your browser to tell people from bots.</li>
         <li><b>Basic records.</b> Our host, Cloudflare, keeps standard security records such as the time and your internet address.</li>
-        <li><b>Cookies, only if you say yes.</b> If you tap Accept on the cookie notice, we use Google Analytics and the Meta Pixel to count visits and see which pages help people. They set cookies, and Google and Meta receive details such as the pages you open, your device and your rough location. They never receive what you write or upload in a complaint. If you tap No thanks, they don’t load at all. You can change your choice any time with “Cookie settings” at the bottom of every page.</li>
+        <li id="cookies"><b>Cookies, only if you say yes.</b> If you tap Accept on the cookie notice, we use Google Analytics and the Meta Pixel to count visits and see which pages help people. They set cookies, and Google and Meta receive details such as the pages you open, your device and your rough location. They never receive what you write or upload in a complaint. If you tap No thanks, they don’t load at all. You can change your choice any time with “Cookie settings” at the bottom of every page.</li>
       </ul>
       <p>Phones often record the exact spot where a photo or video was taken. We remove that location data from photos and videos as soon as they arrive, before they’re stored.</p>
     </section>
@@ -145,6 +143,39 @@
       <p>If we change this page, we’ll update the date at the top. If a change affects complaints you’ve already sent, we’ll tell you, as long as you left a way to reach you.</p>
     </section>
   </div>
+
+  <aside class="spec s1 s2 s3 s4 s5 s6 s7" data-spec data-pre="s" data-steps="p-what,p-use,p-public,p-share,p-keep,p-rights,p-safe" aria-hidden="true">
+    <div class="spec-stick">
+      <p class="spec-cap"><b>One made-up complaint.</b> Scroll the page and watch what we do with it.</p>
+      <div class="spec-file" data-tab="COMPLAINT">
+        <div class="spec-top"><span>Ref.</span><b>7C41F0A2</b></div>
+        <dl class="spec-rows">
+          <div class="sr"><dt>What</dt><dd>Street light outside the school, off for a month.</dd><span class="sr-tag pub">Public</span></div>
+          <div class="sr"><dt>Where</dt><dd>School Lane, Kaduwela</dd><span class="sr-tag pub">Public</span></div>
+          <div class="sr"><dt>Office</dt><dd>Kaduwela Municipal Council</dd><span class="sr-tag pub">Public</span></div>
+          <div class="sr"><dt>Photo</dt><dd>IMG_2041.jpg <span class="strike">GPS 6.9357, 79.9841</span><small>Location removed on arrival</small></dd><span></span></div>
+          <div class="sr" data-r="phone"><dt>Phone</dt><dd><span class="redact-live">077 555 0142</span></dd><span class="sr-tag priv">Private</span></div>
+          <div class="sr"><dt>Name</dt><dd>Not asked</dd><span></span></div>
+        </dl>
+        <div class="spec-foot"><p><b>Stored by:</b> Cloudflare and Supabase</p><p><b>Sold, or given to the office:</b> never</p></div>
+        <div class="spec-chips"><span>See it</span><span>Fix it</span><span>Delete it</span></div>
+        <div class="spec-stamp checked" style="left:92px;top:10px;--r:-5deg"><span>CHECKED</span><small>BY A PERSON</small></div>
+        <div class="spec-stamp red gone" style="right:18px;top:250px;--r:-6deg"><span>DELETED</span><small>12 MONTHS AFTER CLOSING</small></div>
+        <div class="spec-seal"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+      </div>
+      <ol class="spec-caps">
+        <li class="on">This is how a complaint arrives.</li>
+        <li>The moment it arrives, the photo’s location is removed.</li>
+        <li>A person on the team checks it before anything is posted.</li>
+        <li>The problem, the place and the office go public. The phone number never does.</li>
+        <li>Two companies store it for us. Nobody else gets it.</li>
+        <li>Twelve months after it’s closed, the phone number is deleted.</li>
+        <li>Ask, and we’ll show you what we hold, correct it or delete it.</li>
+        <li>It’s kept in private storage and sent over an encrypted connection.</li>
+      </ol>
+      <div class="spec-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </aside>
 </main>
 
 <footer class="foot foot-slim">
@@ -157,7 +188,9 @@
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
-<script src="app.js?v=019" defer></script>
-<script src="consent.js?v=019" defer></script>
+<script src="app.js?v=025" defer></script>
+<script src="consent.js?v=025" defer></script>
+<script src="fab.js?v=025" defer></script>
+<script src="legal.js?v=025" defer></script>
 </body>
 </html>

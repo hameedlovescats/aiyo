@@ -245,3 +245,11 @@ Meta Pixel 1160409472991011 switched on in consent.js (loads only after Accept, 
 - App: main landmark, bigger tap targets, welcome goes to Home with a small install card, Delete my account. Privacy page covers accounts.
 - Supabase: buildsbyhameed+aiyo@gmail.com invited as Owner. Audit: _build\audit-2026-11-12.md
 
+
+## v025 - 2026-11-13  Header, floating complaint button, Privacy and Terms specimen
+- Header: Open the app replaces the Send a complaint button on every page.
+- New floating button (the ! from the logo, small and dark, with a current running round it) that opens a quick complaint form on every website page. It hides wherever it would cover buttons or links.
+- Privacy and Terms: a specimen beside the text that changes as you read (wide screens).
+- Cookie notice: the Privacy link goes to the cookies paragraph.
+- Notes: _build\v025-notes.md
+

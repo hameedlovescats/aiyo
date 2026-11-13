@@ -29,7 +29,7 @@
 <link rel="preload" href="fonts/gemunu-libre-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/gemunu-sinhala-sub.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/anek-latin-trim.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=023">
+<link rel="stylesheet" href="styles.css?v=025">
 <script>
   // Animated mode only when motion is allowed. Without JS or with reduced motion, the page renders as a static story.
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim', 'loading');
@@ -63,10 +63,9 @@
     <a href="#why">Why nothing changes</a>
     <a href="#how">How it works</a>
     <a href="guides.html">Guides</a>
-    <a class="nav-app" href="/app/">Open the app<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></a>
   </nav>
   <div class="hdr-right">
-    <a class="btn btn-amber hdr-cta" href="#send">Send a complaint</a>
+    <a class="hdr-app" href="/app/">Open the app<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></a>
     <button class="menu" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><span></span><span></span></button>
   </div>
 </header>
@@ -76,9 +75,8 @@
     <a href="#story">The story</a>
     <a href="#why">Why nothing changes</a>
     <a href="#how">How it works</a>
-    <a href="guides.html">Guides →</a>
-    <a class="sheet-app" href="/app/">Open the app →</a>
-    <a class="btn btn-amber" href="#send">Send a complaint</a>
+    <a href="guides.html">Guides</a>
+    <a class="btn btn-amber sheet-app" href="/app/">Open the app</a>
   </nav>
 </div>
 
@@ -449,9 +447,10 @@
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
-<script src="map.js?v=019" defer></script>
+<script src="map.js?v=025" defer></script>
 <script>window.AIYO_TURNSTILE_KEY = "0x4AAAAAAF8cNb5vQs59N7nf";</script>
-<script src="app.js?v=019" defer></script>
-<script src="consent.js?v=019" defer></script>
+<script src="app.js?v=025" defer></script>
+<script src="consent.js?v=025" defer></script>
+<script src="fab.js?v=025" defer></script>
 </body>
 </html>
