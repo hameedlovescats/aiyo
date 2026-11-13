@@ -1,4 +1,5 @@
-// POST /api/complaint   (v022: accounts, claim tokens, category, district, channel)
+// POST /api/complaint   (v022: accounts, claim tokens, category, district, channel;
+//                        v030: files checked by their content, photo location kept privately for the team)
 // Receives the complaint form, checks it isn't a bot (Cloudflare Turnstile), saves the complaint in
 // Supabase (private tables) and the photos / videos / voice notes / documents in Cloudflare R2
 // (private bucket aiyo-complaints). Replies with a short reference the person can quote.
@@ -9,7 +10,8 @@
 //   binding  COMPLAINTS -> R2 bucket aiyo-complaints      (wrangler.toml)
 
 import { stripLocation } from '../../lib/strip.js';
-import { ready, currentUser, randomToken, sha256, rateLimit, clientIp } from '../../lib/auth.js';
+import { sniff } from '../../lib/files.js';
+import { ready, currentUser, randomToken, sha256, rateLimit, clientIp, sameOrigin, turnstileHostOk } from '../../lib/auth.js';
 
 const CATEGORIES = ['water', 'road', 'garbage', 'power', 'office', 'other'];
 const DISTRICTS = ['Colombo', 'Gampaha', 'Kalutara', 'Kandy', 'Matale', 'Nuwara Eliya', 'Galle', 'Matara', 'Hambantota', 'Jaffna', 'Kilinochchi',
@@ -19,31 +21,15 @@ const DISTRICTS = ['Colombo', 'Gampaha', 'Kalutara', 'Kandy', 'Matale', 'Nuwara 
 const MAX_FILES = 6;
 const MAX_FILE = 50 * 1024 * 1024;   // 50 MB per file (same limit as the database)
 const MAX_TOTAL = 90 * 1024 * 1024;  // Cloudflare accepts up to 100 MB per request on the free plan
-const KINDS = [
-  [/^image\//, 'photo'], [/^video\//, 'video'], [/^audio\//, 'audio'],
-  [/^application\/(pdf|msword|vnd\.openxmlformats-officedocument\.wordprocessingml\.document)$/, 'document'],
-];
-const EXT = { photo: 'jpg', video: 'mp4', audio: 'm4a', voice: 'webm', document: 'pdf' };
 
 const reply = (body, status = 200) => new Response(JSON.stringify(body), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
 });
-const kindOf = (f) => {
-  const t = (f.type || '').toLowerCase();
-  if (/svg|xml|html/.test(t)) return null;   // v024: pictures that can carry code are refused
-  for (const [re, k] of KINDS) if (re.test(t)) return k;
-  return null;
-};
-const extOf = (f, kind) => {
-  const m = /\.([a-z0-9]{1,5})$/i.exec(f.name || '');
-  return (m ? m[1] : EXT[kind]).toLowerCase();
-};
 
 export async function onRequestPost({ request, env }) {
   // only accept the form from this site
-  const host = new URL(request.url).host;
-  const origin = request.headers.get('origin');
-  if (origin && new URL(origin).host !== host) return reply({ error: 'This form only works on the aiyo website.' }, 403);
+  // (v030: a browser always says where a form comes from; no origin, or another site, is refused)
+  if (!sameOrigin(request)) return reply({ error: 'This form only works on the aiyo website.' }, 403);
   if ((+request.headers.get('content-length') || 0) > MAX_TOTAL + 2e6) {
     return reply({ error: 'That’s too much to send at once. Keep attachments under 90 MB in total.' }, 413);
   }
@@ -61,7 +47,7 @@ export async function onRequestPost({ request, env }) {
     method: 'POST',
     body: new URLSearchParams({ secret: env.TURNSTILE_SECRET_KEY, response: String(token), remoteip: request.headers.get('cf-connecting-ip') || '' }),
   }).then((r) => r.json()).catch(() => ({ success: false }));
-  if (!check.success || (check.hostname && check.hostname !== new URL(request.url).hostname && check.hostname !== 'example.com')) {
+  if (!check.success || !turnstileHostOk(check.hostname, request)) {
     return reply({ error: 'The bot check didn’t pass. Refresh the page and try again.' }, 403);
   }
   // v024: at most 15 complaints an hour from one connection
@@ -83,10 +69,20 @@ export async function onRequestPost({ request, env }) {
   if (!saysTrue) return reply({ error: 'Please tick the box to confirm it’s true.' }, 400);
   if (files.length > MAX_FILES) return reply({ error: `Please attach up to ${MAX_FILES} files.` }, 400);
   let total = hasVoice ? voice.size : 0;
+  const nameOf = (f) => String(f.name || 'file').replace(/[\u0000-\u001f<>]/g, '').slice(0, 60);
+  const real = [];
   for (const f of files) {
-    if (!kindOf(f)) return reply({ error: `“${f.name}” isn’t a photo, video, audio, PDF or Word file.` }, 415);
-    if (f.size > MAX_FILE) return reply({ error: `“${f.name}” is over 50 MB.` }, 413);
+    if (f.size > MAX_FILE) return reply({ error: `“${nameOf(f)}” is over 50 MB.` }, 413);
+    // v030: check what the file really is from its first bytes, not from what the browser claims
+    const s = await sniff(f);
+    if (!s || /svg|xml|html/i.test(f.type || '')) return reply({ error: `“${nameOf(f)}” isn’t a photo, video, audio, PDF or Word file.` }, 415);
+    real.push({ f, kind: s.kind, mime: s.mime, ext: s.ext });
     total += f.size;
+  }
+  let voiceInfo = null;
+  if (hasVoice) {
+    voiceInfo = await sniff(voice);
+    if (!voiceInfo || (voiceInfo.kind !== 'audio' && voiceInfo.mime !== 'video/webm' && voiceInfo.mime !== 'video/mp4')) return reply({ error: 'The voice note didn’t record properly. Please record it again.' }, 415);
   }
   if (hasVoice && voice.size > MAX_FILE) return reply({ error: 'The voice note is too long. Keep it under about 20 minutes.' }, 413);
   if (total > MAX_TOTAL) return reply({ error: 'That’s too much to send at once. Keep attachments under 90 MB in total.' }, 413);
@@ -130,17 +126,20 @@ export async function onRequestPost({ request, env }) {
   // 4. files -> R2, one row each in complaint_media
   const now = new Date();
   const folder = `complaints/${now.getUTCFullYear()}/${String(now.getUTCMonth() + 1).padStart(2, '0')}/${id}`;
-  const items = files.map((f) => ({ f, kind: kindOf(f) }));
-  if (hasVoice) items.push({ f: voice, kind: 'voice' });
+  const items = real.slice();
+  if (hasVoice) items.push({ f: voice, kind: 'voice', mime: voiceInfo.mime === 'video/webm' ? 'audio/webm' : voiceInfo.mime === 'video/mp4' ? 'audio/mp4' : voiceInfo.mime, ext: voiceInfo.ext === 'mp4' ? 'm4a' : voiceInfo.ext });
   let failed = 0;
   for (let n = 0; n < items.length; n++) {
-    const { f, kind } = items[n];
-    const key = `${folder}/${n + 1}-${kind}.${extOf(f, kind)}`;
+    const { f, kind, mime, ext } = items[n];
+    const key = `${folder}/${n + 1}-${kind}.${ext}`;
     try {
-      // photos and videos: take out the GPS location before storing (lib/strip.js)
-      const body = kind === 'photo' || kind === 'video' ? (await stripLocation(f)).blob : f;
-      await env.COMPLAINTS.put(key, body, { httpMetadata: { contentType: f.type || 'application/octet-stream' } });
-      const m = await sb('complaint_media', { complaint_id: id, kind, r2_key: key, mime_type: f.type || null, size_bytes: body.size, uploaded: true });
+      // photos and videos: read the GPS location (kept privately for the team) and take it out of the file (lib/strip.js)
+      const loc = kind === 'photo' || kind === 'video' ? await stripLocation(f) : { blob: f, gps: null };
+      const body = loc.blob;
+      await env.COMPLAINTS.put(key, body, { httpMetadata: { contentType: mime } });
+      const row = { complaint_id: id, kind, r2_key: key, mime_type: mime, size_bytes: body.size, uploaded: true };
+      if (loc.gps) { row.gps_lat = loc.gps.lat; row.gps_lng = loc.gps.lng; }
+      const m = await sb('complaint_media', row);
       if (!m.ok) { failed++; console.log('media row failed', m.status); }
     } catch (e) {
       failed++;

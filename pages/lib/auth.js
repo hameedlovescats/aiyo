@@ -6,6 +6,7 @@
 // Roles come from public.profiles: 'public' (default), 'team' (reviews complaints) and 'admin' (also manages the team).
 // Nothing here runs until AUTH_READY = "1" in wrangler.toml (set after migration 003 is in Supabase).
 // v024: rate limits (public.rate_hits), bot-check hostname check, client IP helper.
+// v030: safe cookie reading, strict bot-check hostname, safe origin check.
 
 export const STATUSES = ['new', 'reviewing', 'approved', 'posted', 'fixed', 'rejected', 'duplicate'];
 const REFRESH_DAYS = 60;
@@ -22,14 +23,14 @@ export function json(body, status = 200, cookies = []) {
 export function sameOrigin(request) {
   const o = request.headers.get('origin');
   if (!o) return request.method === 'GET';
-  try { return new URL(o).host === new URL(request.url).host; } catch (e) { return false; }
+  try { return o !== 'null' && new URL(o).host === new URL(request.url).host; } catch (e) { return false; }
 }
 
 export function readCookies(request) {
   const out = {};
   (request.headers.get('cookie') || '').split(/;\s*/).forEach((p) => {
     const i = p.indexOf('=');
-    if (i > 0) out[p.slice(0, i)] = decodeURIComponent(p.slice(i + 1));
+    if (i > 0) { try { out[p.slice(0, i)] = decodeURIComponent(p.slice(i + 1)); } catch (e) { /* malformed cookie: ignore it */ } }
   });
   return out;
 }
@@ -98,8 +99,14 @@ export async function botCheck(env, token, request) {
     body: new URLSearchParams({ secret: env.TURNSTILE_SECRET_KEY, response: String(token), remoteip: clientIp(request) }),
   }).then((x) => x.json()).catch(() => ({ success: false }));
   if (!r.success) return false;
+  return turnstileHostOk(r.hostname, request);
+}
+// v030: the bot check must have been solved on this site. ("example.com" is what Cloudflare's test keys report;
+// it is only accepted when the site itself runs on this computer.)
+export function turnstileHostOk(name, request) {
   const host = new URL(request.url).hostname;
-  return !r.hostname || r.hostname === host || host === 'localhost' || r.hostname === 'example.com';
+  const local = host === 'localhost' || host === '127.0.0.1';
+  return name === host || (local && (!name || name === 'example.com'));
 }
 
 // Rate limit: at most `max` hits for `key` in the last `windowSec` seconds. Counts live in public.rate_hits

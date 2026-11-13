@@ -5,6 +5,7 @@ const step = async (n, f) => { try { const x = await f(); console.log('ok  ', n,
 const dbget = async (port) => (await fetch(`http://localhost:${port}/__db`)).json();
 async function ctxFor(b, dev, port) {
   const ctx = await b.newContext(dev);
+  await ctx.addInitScript(() => { try { if (!sessionStorage.getItem('fresh')) { localStorage.setItem('aiyo.onboarded', 'true'); } } catch (e) {} });   // v030: skip the first-run welcome
   await ctx.route('https://challenges.cloudflare.com/**', (r) => r.fulfill({ contentType: 'text/javascript', body: TS }));
   const p = await ctx.newPage(); const errs = [];
   p.on('pageerror', (e) => errs.push(e.message));

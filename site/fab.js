@@ -1,4 +1,4 @@
-/* aiyo! v028 (first built in v027): the logo is the button.
+/* aiyo! v030 (first built in v027): the logo is the button. v030: voice notes in the slip.
    The logo stays where it always is, in the header, which stays at the top of the screen as you scroll.
    "aiyo" still takes you to the home page (or back to the top on the home page). Its "!" is now a button:
    a line runs round the logo's outline and the "!" gives a small shout once a lap. Tapping it opens the quick
@@ -63,6 +63,12 @@
       <div class="f-block">
         <label class="f-label" for="q-what">What happened?</label>
         <textarea id="q-what" name="what" rows="3" placeholder="For example: No water on our street for five days. Nobody answers the phone."></textarea>
+        <div class="voice" data-q-voice>
+          <button class="voice-btn voice-mic" type="button" data-q-rec aria-pressed="false" title="Record a voice note"><svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg><span class="voice-stop" aria-hidden="true"></span><span class="sr-only" data-q-rec-label>Record a voice note</span></button>
+          <span class="voice-time" data-q-rec-time aria-live="polite"></span>
+          <audio class="voice-audio" data-q-rec-audio controls hidden></audio>
+          <button class="voice-del" type="button" data-q-rec-del hidden>Delete</button>
+        </div>
       </div>
       <div class="f-block">
         <label class="f-label" for="q-where">Where?</label>
@@ -81,7 +87,7 @@
       <div class="f-bot" data-q-bot role="group" aria-label="Quick check that you're not a bot"></div>
       <p class="f-error" data-q-error role="alert" hidden></p>
       <button class="btn btn-amber slip-send" type="submit">Send complaint</button>
-      <p class="f-legal">By sending, you agree to our <a href="/terms.html">terms</a> and <a href="/privacy.html">privacy page</a>. For a voice note, use the <a href="${fullForm}" data-slip-full>full form</a>.</p>
+      <p class="f-legal">By sending, you agree to our <a href="/terms.html">terms</a> and <a href="/privacy.html">privacy page</a>. Have documents too? Use the <a href="${fullForm}" data-slip-full>full form</a>.</p>
     </form>
     <div class="slip-done" data-q-done tabindex="-1" hidden>
       <div class="slip-stamp" aria-hidden="true"><span>RECEIVED</span><small data-q-date></small></div>
@@ -120,6 +126,7 @@
   }
   function close(refocus) {
     if (!isOpen()) return;
+    if (rec && rec.state === 'recording') rec.stop();   // never leave the microphone on
     slip.hidden = true;
     back.hidden = true;
     lw.classList.remove('is-open');
@@ -164,6 +171,51 @@
     }
   } catch (e) { /* private mode */ }
 
+  /* ---------- voice note (v030): recorded in the browser, sent with the slip ---------- */
+  const recBtn = $('[data-q-rec]'), recLabel = $('[data-q-rec-label]'), recTime = $('[data-q-rec-time]');
+  const recAudio = $('[data-q-rec-audio]'), recDel = $('[data-q-rec-del]');
+  let rec = null, chunks = [], voice = null, t0 = 0, tick = null;
+  const fmtT = (ms) => { const s2 = Math.floor(ms / 1000); return Math.floor(s2 / 60) + ':' + String(s2 % 60).padStart(2, '0'); };
+  const MAX_MS = 10 * 60 * 1000;   // ten minutes
+  recBtn.addEventListener('click', async () => {
+    if (rec && rec.state === 'recording') { rec.stop(); return; }
+    if (!navigator.mediaDevices || !window.MediaRecorder) { recTime.textContent = 'Voice notes need a newer browser.'; return; }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      chunks = [];
+      rec = new MediaRecorder(stream);
+      rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+      rec.onstop = () => {
+        stream.getTracks().forEach((x) => x.stop());
+        clearInterval(tick);
+        voice = new Blob(chunks, { type: rec.mimeType || 'audio/webm' });
+        recAudio.src = URL.createObjectURL(voice);
+        recAudio.hidden = false; recDel.hidden = false;
+        recBtn.setAttribute('aria-pressed', 'false');
+        recBtn.title = 'Record again'; recLabel.textContent = 'Record again';
+        recTime.textContent = fmtT(performance.now() - t0);
+      };
+      rec.start();
+      t0 = performance.now();
+      recBtn.setAttribute('aria-pressed', 'true');
+      recBtn.title = 'Stop recording'; recLabel.textContent = 'Stop recording';
+      recAudio.hidden = true; recDel.hidden = true;
+      tick = setInterval(() => {
+        const ms = performance.now() - t0;
+        recTime.textContent = 'Recording ' + fmtT(ms);
+        if (ms > MAX_MS && rec.state === 'recording') rec.stop();
+      }, 250);
+    } catch (ex) {
+      recTime.textContent = 'Microphone not allowed. You can type instead.';
+    }
+  });
+  const clearVoice = () => {
+    if (rec && rec.state === 'recording') rec.stop();
+    voice = null; recAudio.removeAttribute('src'); recAudio.hidden = true; recDel.hidden = true;
+    recBtn.title = 'Record a voice note'; recLabel.textContent = 'Record a voice note'; recTime.textContent = '';
+  };
+  recDel.addEventListener('click', clearVoice);
+
   /* ---------- files ---------- */
   fileInput.addEventListener('change', () => {
     files = files.concat(Array.from(fileInput.files)).slice(0, 6);
@@ -198,8 +250,9 @@
     const text = what.value.trim();
     const ok = $('[data-q-true]');
     err.hidden = true;
-    if (!text) return fail('Tell us what happened.', what);
-    if (text.length < 10) return fail('Tell us a little more: at least a sentence.', what);
+    if (rec && rec.state === 'recording') return fail('Stop the recording first (tap the red button).');
+    if (!text && !voice) return fail('Tell us what happened, or record a voice note.', what);
+    if (text && text.length < 10 && !voice) return fail('Tell us a little more: at least a sentence.', what);
     if (!ok.checked) return fail('Please tick the box to confirm it’s true.', ok);
     if (files.reduce((a, f) => a + f.size, 0) > 90 * 1048576) return fail('That’s too much to send at once. Keep attachments under 90 MB in total.');
     const token = window.turnstile && tsId !== null ? window.turnstile.getResponse(tsId) : '';
@@ -213,6 +266,7 @@
     fd.append('cf-turnstile-response', token);
     if (guide) fd.append('guide', guide);
     files.forEach((f) => fd.append('proof', f, f.name));
+    if (voice) fd.append('voice', voice, 'voice-note.' + ((voice.type.split('/')[1] || 'webm').split(';')[0]));
 
     sending = true;
     sendBtn.disabled = true;
@@ -239,6 +293,7 @@
       + 'Our team checks every complaint before anything is posted. If you left a phone number or email, we’ll tell you when it’s live.';
     form.reset();
     files = [];
+    clearVoice();
     count.textContent = 'Add photos or videos';
     form.hidden = true;
     done.hidden = false;

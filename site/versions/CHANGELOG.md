@@ -277,3 +277,11 @@ Meta Pixel 1160409472991011 switched on in consent.js (loads only after Accept, 
 - The outline and the line running round the logo are gone; the logo looks as it did in v027. The ! still shouts and opens the slip in the middle of the screen.
 - Notes: _build\v029-notes.md
 
+
+## v030 - 2026-11-13  Security audit, photo location for the team, voice notes, corrections
+- Security: files checked by their content, voice notes checked, a safety layer in front of every API call, stricter bot check and form origin. 55 attack tests and 19 live probes pass.
+- Photo and video location is read and kept for the team only (never posted), and removed from the stored file. Shown on the team screen with a map link.
+- Voice notes: microphone icon on the home form and in the logo pop-up.
+- New corrections page (correct, reply, take down; urgent), linked from every footer and guide. Privacy and terms wording updated.
+- Notes: _build\v030-notes.md
+

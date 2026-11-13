@@ -97,7 +97,7 @@ window.AIYO_TEXT = {
     st_rejected: 'The team couldn’t post this one.', st_duplicate: 'Someone already reported this. It’s grouped with theirs.',
     st_teamnote: 'Note from the aiyo team', st_updated: 'Last update {d}.', st_waiting: 'The aiyo team will check it soon. This page updates by itself.',
     nav_team: 'Team', team_search: 'Search text, place or ref', team_empty: 'Nothing here.', team_pick: 'Pick a complaint to see it here.',
-    team_contact: 'Contact', team_none: 'None given', team_signed: 'sender is signed in', team_files: 'Files', team_history: 'History',
+    team_contact: 'Contact', team_none: 'None given', team_signed: 'sender is signed in', team_files: 'Files', team_loc: 'Where the photo was taken', team_loc_open: 'Open map', team_loc_note: 'Read from the photo itself. For the team only; never posted.', team_history: 'History',
     team_status: 'Status', team_public: 'Note for the sender (shows in their app)', team_internal: 'Internal note (team only)', team_save: 'Save',
     team_saved: 'Saved', team_members: 'Team members', team_add: 'Give someone a role', team_email: 'Their email', team_role: 'Role',
     team_members_hint: 'They need to sign in to aiyo! once before you can add them.', team_only: 'Only the aiyo team can see this.',

@@ -7,12 +7,13 @@ import { randomUUID } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const SITE = path.join(HERE, '..', 'site');
+const SITE = process.env.AIYO_SITE || path.join(HERE, '..', 'site');
 const PORT = +(process.argv[2] || 8022);
 const SB = 'https://sb.test';
 
 /* ---------------- fake database ---------------- */
-const db = { users: [], profiles: [], complaints: [], complaint_contacts: [], complaint_media: [], complaint_events: [] };
+const db = { users: [], profiles: [], complaints: [], complaint_contacts: [], complaint_media: [], complaint_events: [], rate_hits: [] };
+const sim = { tsHost: null, sbDown: false };   // v030: test switches (/__sim)
 const tokens = new Map();   // access token -> user id
 const refresh = new Map();  // refresh token -> user id
 const codes = new Map();    // email -> code
@@ -110,6 +111,7 @@ const realFetch = globalThis.fetch;
 globalThis.fetch = async (input, init = {}) => {
   const req = input instanceof Request ? input : null;
   const url = new URL(req ? req.url : String(input));
+  if (url.origin === SB && sim.sbDown) return new Response('{"message":"down"}', { status: 503 });
   if (url.origin === SB) {
     const method = (init.method || (req && req.method) || 'GET').toUpperCase();
     const headers = Object.fromEntries(Object.entries(init.headers || {}).map(([k, v]) => [k.toLowerCase(), v]));
@@ -121,7 +123,7 @@ globalThis.fetch = async (input, init = {}) => {
     const [status, data, extra] = kind === 'auth' ? await auth(method, p, new URLSearchParams(url.search), body, headers) : await rest(method, p, params, body, headers);
     return new Response(data == null || method === 'HEAD' ? null : JSON.stringify(data), { status, headers: { 'content-type': 'application/json', ...(extra || {}) } });
   }
-  if (url.hostname === 'challenges.cloudflare.com') return new Response(JSON.stringify({ success: true }), { headers: { 'content-type': 'application/json' } });
+  if (url.hostname === 'challenges.cloudflare.com') return new Response(JSON.stringify({ success: true, ...(sim.tsHost ? { hostname: sim.tsHost } : {}) }), { headers: { 'content-type': 'application/json' } });
   return realFetch(input, init);
 };
 
@@ -134,7 +136,7 @@ const COMPLAINTS = {
 const env = { SUPABASE_URL: SB, SUPABASE_SECRET_KEY: 'test-key', TURNSTILE_SECRET_KEY: 'x', COMPLAINTS, AUTH_READY: process.argv[3] === '0' ? '0' : '1', AUTH_GOOGLE: '1' };
 
 /* ---------------- routing like Cloudflare Pages ---------------- */
-const FN = path.join(HERE, 'functions');
+const FN = process.env.AIYO_FN || path.join(HERE, 'functions');
 function findRoute(p) {
   const parts = p.split('/').filter(Boolean);
   const walk = (dir, i, params) => {
@@ -157,6 +159,8 @@ http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
   try {
     if (url.pathname === '/__db') { res.setHeader('content-type', 'application/json'); return res.end(JSON.stringify(db)); }
+    if (url.pathname === '/__sim') { sim.tsHost = url.searchParams.get('ts') || null; sim.sbDown = url.searchParams.get('down') === '1'; if (url.searchParams.get('reset') === '1') db.rate_hits.length = 0; return res.end('ok'); }
+    if (url.pathname === '/__r2') { const o = r2.get(url.searchParams.get('key')); res.setHeader('content-type', 'application/octet-stream'); return res.end(o ? o.buf : ''); }
     if (url.pathname === '/__role') { const p = db.profiles.find((x) => x.email === url.searchParams.get('email')); if (p) p.role = url.searchParams.get('role'); return res.end(p ? 'ok' : 'none'); }
     if (url.pathname.startsWith('/api/')) {
       const r = findRoute(url.pathname);
@@ -167,7 +171,10 @@ http.createServer(async (req, res) => {
       const name = 'onRequest' + req.method[0] + req.method.slice(1).toLowerCase();
       const h = mod[name] || mod.onRequest;
       if (!h) { res.statusCode = 405; return res.end('{}'); }
-      const out = await h({ request, env, params: r.params });
+      // v030: run functions/api/_middleware.js in front, like Cloudflare Pages does
+      const mwFile = path.join(FN, 'api', '_middleware.js');
+      const run = () => h({ request, env, params: r.params });
+      const out = fs.existsSync(mwFile) ? await (await import(pathToFileURL(mwFile).href)).onRequest({ request, env, params: r.params, next: run }) : await run();
       res.statusCode = out.status;
       out.headers.forEach((v, k) => { if (k !== 'set-cookie') res.setHeader(k, v); });
       const sc = out.headers.getSetCookie ? out.headers.getSetCookie() : [];

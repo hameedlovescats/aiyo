@@ -2,7 +2,7 @@
    No framework: one small router, screens drawn from templates, everything personal kept on the phone. */
 (() => {
   'use strict';
-  const VER = '024';
+  const VER = '030';
   const TURNSTILE_KEY = '0x4AAAAAAF8cNb5vQs59N7nf';
   const LOCAL = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
   const TXT = window.AIYO_TEXT;
@@ -633,6 +633,10 @@
       if (/^audio\//.test(m.mime_type || '') || m.kind === 'voice') return `<audio src="${u}" controls preload="none" style="width:100%"></audio>`;
       return `<a class="btn" href="${u}">${ico('ext', 18)}${esc(m.kind)} · ${kb(m.size_bytes || 0)}</a>`;
     }).join('');
+    // v030: where the photo or video was taken (read from the file on arrival; team only, never posted)
+    const spots = (d.media || []).filter((m) => typeof m.gps_lat === 'number' && typeof m.gps_lng === 'number');
+    const spot = spots[0];
+    const mapUrl = (m) => `https://www.openstreetmap.org/?mlat=${m.gps_lat}&mlon=${m.gps_lng}#map=17/${m.gps_lat}/${m.gps_lng}`;
     const g = d.guide_id && G && G.by[d.guide_id];
     return `<section class="box tm-detail">
       <div class="track-top"><div><h2 class="h" style="font-size:26px">${esc(t('t_' + (d.category || 'other')))}${d.district ? ' · ' + esc(d.district) : ''}</h2>
@@ -643,6 +647,7 @@
         <dt>${esc(t('sum_where'))}</dt><dd>${esc(d.place || t('not_said'))}</dd>
         <dt>${esc(t('team_contact'))}</dt><dd>${esc(d.contact || t('team_none'))}${d.signed_in_sender ? ` · ${esc(t('team_signed'))}` : ''}</dd>
         ${g ? `<dt>${esc(t('team_guide'))}</dt><dd>${esc(g.name)}</dd>` : ''}
+        ${spot ? `<dt>${esc(t('team_loc'))}</dt><dd>${esc(spot.gps_lat.toFixed(5) + ', ' + spot.gps_lng.toFixed(5))} · <a href="${esc(mapUrl(spot))}" target="_blank" rel="noopener noreferrer">${esc(t('team_loc_open'))}</a>${spots.length > 1 ? ` <small class="muted">(${spots.length} ${esc(t('team_files').toLowerCase())})</small>` : ''}<br><small class="muted">${esc(t('team_loc_note'))}</small></dd>` : ''}
       </dl>
       ${media ? `<div class="label">${esc(t('team_files'))}</div><div class="tm-grid">${media}</div>` : ''}
       ${d.events && d.events.length ? `<div class="label">${esc(t('team_history'))}</div><ul class="tm-hist">${d.events.map((e) => `<li><b>${esc(t('ts_' + e.status))}</b> · ${esc(fmtDate(e.at))}${e.by ? ' · ' + esc(e.by) : ''}${e.note ? `<br><span class="muted">${esc(e.note)}</span>` : ''}</li>`).join('')}</ul>` : ''}

@@ -4,7 +4,7 @@ import { json, sameOrigin, currentUser, isTeam, rest, restJson, STATUSES, validR
 
 async function load(env, ref) {
   const [c] = await restJson(env, `complaints?ref=eq.${ref}&select=id,ref,status,created_at,updated_at,channel,category,district,place,what,has_voice,guide_id,confirmed_true,review_note,public_note,user_id,`
-    + 'complaint_contacts(contact),complaint_media(kind,r2_key,mime_type,size_bytes),complaint_events(status,note,created_at,by_user)');
+    + 'complaint_contacts(contact),complaint_media(kind,r2_key,mime_type,size_bytes,gps_lat,gps_lng),complaint_events(status,note,created_at,by_user)');
   return c || null;
 }
 
