@@ -260,3 +260,9 @@ Meta Pixel 1160409472991011 switched on in consent.js (loads only after Accept, 
 - Trial, off by default: add ?logo=1 to an address and the ! flies out of the logo to become the button.
 - Notes: _build\v026-notes.md
 
+
+## v027 - 2026-11-13  The logo is the button
+- The logo stays in the header. aiyo still goes home; its ! is now the Send a complaint button. It shouts every few seconds and drops the quick form down from the header.
+- The separate corner button and the ?logo=1 trial are gone.
+- Notes: _build\v027-notes.md
+

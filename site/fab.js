@@ -1,19 +1,35 @@
-/* aiyo! v026 (first built in v025): the floating "Send a complaint" button (the "!" from the logo) and the quick complaint slip.
-   On every website page (not the app). The button sits bottom right; tapping it opens a short form that
-   sends to the same place as the full form (/api/complaint), with the same bot check. */
+/* aiyo! v027: the logo is the button.
+   The logo stays where it always is, in the header, which stays at the top of the screen as you scroll.
+   "aiyo" still takes you to the home page (or back to the top on the home page). Its "!" is now a button:
+   it gives a small shout every few seconds, and tapping it drops the quick complaint slip down from the header.
+   The slip sends to the same place as the full form (/api/complaint), with the same bot check. */
 (() => {
   'use strict';
-  if (document.querySelector('.fab')) return;
+  if (document.querySelector('.logo-fab')) return;
   const TS_KEY = '0x4AAAAAAF8cNb5vQs59N7nf'; // Cloudflare Turnstile site key (public, same as the full form)
   const LOCAL = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
   const HOME = !!document.querySelector('.story');
-  const ANIM = document.documentElement.classList.contains('anim');
-  // Trial (v026): with ?logo=1 in the address, the "!" flies out of the logo to become the button, and the two beat together.
-  const logoBang = document.querySelector('.logo .logo-bang');
-  const FLY = ANIM && !!logoBang && /[?&]logo=1(&|$)/.test(location.search);
-  let live = false, flying = false;
+  const logo = document.querySelector('.hdr .logo');
+  const logoBang = logo && logo.querySelector('.logo-bang');
+  if (!logo || !logoBang) return;
   const guide = (location.pathname.match(/\/guides\/(g\d{1,3})(?:\.html)?$/) || [])[1] || '';
   const fullForm = HOME ? '#send' : '/#send';
+
+  // the "!" leaves the home link and becomes its own button, right where it was
+  const lw = document.createElement('span');
+  lw.className = 'logo-wrap';
+  logo.before(lw);
+  lw.appendChild(logo);
+  logoBang.remove();
+  const fab = document.createElement('button');
+  fab.type = 'button';
+  fab.className = 'logo-fab logo-word';
+  fab.setAttribute('aria-expanded', 'false');
+  fab.setAttribute('aria-controls', 'slip');
+  fab.setAttribute('aria-label', 'Send a complaint');
+  fab.innerHTML = '<i class="fab-bang" aria-hidden="true">!</i><span class="shout" aria-hidden="true"><b></b><b></b><b></b></span><span class="logo-tip" aria-hidden="true">Send a complaint</span>';
+  lw.appendChild(fab);
+  // the home link keeps its name ("aiyo! — home"), so screen readers hear the same logo as before
 
   const wrap = document.createElement('div');
   wrap.className = 'fab-wrap';
@@ -57,27 +73,22 @@
       <a href="/app/#/mine">Follow a complaint</a>
     </nav>
   </div>
-</section>
-<button class="fab" type="button" aria-expanded="false" aria-controls="slip" aria-label="Send a complaint">
-  <svg class="fab-ring" viewBox="0 0 56 56" aria-hidden="true" focusable="false"><circle class="fr-base" cx="28" cy="28" r="27"/><circle class="fr-run" cx="28" cy="28" r="27"/></svg>
-  <span class="fab-ink" aria-hidden="true"></span>
-  <span class="fab-core" aria-hidden="true"><i>!</i></span>
-  <span class="fab-label" aria-hidden="true">Send a complaint</span>
-</button>`;
+</section>`;
   document.body.appendChild(wrap);
 
   const $ = (s) => wrap.querySelector(s);
-  const fab = $('.fab'), slip = $('.slip'), form = $('.slip-form'), bang = $('.fab-core i');
+  const slip = $('.slip'), form = $('.slip-form'), bang = fab.querySelector('.fab-bang');
   const what = $('#q-what'), err = $('[data-q-error]'), done = $('[data-q-done]'), sendBtn = $('.slip-send');
   const fileInput = $('[data-q-files]'), count = $('[data-q-count]'), botBox = $('[data-q-bot]');
   let files = [];
 
-  /* ---------- open / close ---------- */
+  /* ---------- the slip: open / close ---------- */
   const isOpen = () => !slip.hidden;
   function open() {
+    setMenuClosed();
     slip.hidden = false;
-    fab.classList.add('is-open');
-    fab.classList.remove('is-hint');
+    lw.classList.add('is-open');
+    lw.classList.remove('is-hint');
     fab.setAttribute('aria-expanded', 'true');
     fab.setAttribute('aria-label', 'Close');
     bang.textContent = '×';
@@ -85,8 +96,9 @@
     if (!done.hidden) done.focus({ preventScroll: true }); else what.focus({ preventScroll: true });
   }
   function close(refocus) {
+    if (!isOpen()) return;
     slip.hidden = true;
-    fab.classList.remove('is-open');
+    lw.classList.remove('is-open');
     fab.setAttribute('aria-expanded', 'false');
     fab.setAttribute('aria-label', 'Send a complaint');
     bang.textContent = '!';
@@ -94,78 +106,26 @@
   }
   fab.addEventListener('click', () => (isOpen() ? close(false) : open()));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) close(true); });
-  document.addEventListener('pointerdown', (e) => { if (isOpen() && !wrap.contains(e.target) && !e.target.closest('.cc')) close(false); });
+  document.addEventListener('pointerdown', (e) => { if (isOpen() && !wrap.contains(e.target) && !lw.contains(e.target) && !e.target.closest('.cc')) close(false); });
   $('[data-slip-full]').addEventListener('click', () => close(false));
+  logo.addEventListener('click', () => close(false));
 
-  // a short hint the first time on each visit, and shown once per visit
+  // the phone menu and the slip never show at the same time
+  const sheet = document.getElementById('sheet');
+  const menuBtn = document.querySelector('.hdr .menu');
+  function setMenuClosed() { if (sheet && !sheet.hidden && menuBtn) menuBtn.click(); }
+  if (sheet && 'MutationObserver' in window) {
+    new MutationObserver(() => { if (!sheet.hidden) close(false); }).observe(sheet, { attributes: true, attributeFilter: ['hidden'] });
+  }
+
+  // once per visit, a short "Send a complaint" note under the "!"
   try {
     if (!sessionStorage.getItem('aiyo-fab-hint')) {
       sessionStorage.setItem('aiyo-fab-hint', '1');
-      setTimeout(() => { if (!isOpen()) fab.classList.add('is-hint'); }, 2600);
-      setTimeout(() => fab.classList.remove('is-hint'), 6600);
+      setTimeout(() => { if (!isOpen()) lw.classList.add('is-hint'); }, 2400);
+      setTimeout(() => lw.classList.remove('is-hint'), 6400);
     }
   } catch (e) { /* private mode */ }
-  // The button never sits on top of the page's own buttons and links: it waits while the opening screen of the home page,
-  // the full form, the footer or the phone menu is on screen.
-  const away = { top: false, form: false, foot: false, menu: false };
-  const setAway = () => { fab.classList.toggle('is-away', (away.top || away.form || away.foot || away.menu) && !isOpen()); arrive(); };
-  if (HOME) {
-    const onTop = () => { const t = window.scrollY < window.innerHeight * 0.6; if (t !== away.top) { away.top = t; setAway(); } };
-    window.addEventListener('scroll', onTop, { passive: true });
-    onTop();
-  }
-  if ('IntersectionObserver' in window) {
-    const big = document.querySelector('[data-cform]');
-    if (big) new IntersectionObserver((en) => { away.form = en.some((x) => x.isIntersecting); setAway(); }, { rootMargin: '-25% 0px -25% 0px' }).observe(big);
-    const foot = document.querySelector('.foot-row');
-    if (foot) new IntersectionObserver((en) => { away.foot = en.some((x) => x.isIntersecting); setAway(); }).observe(foot);
-  }
-  const sheet = document.getElementById('sheet');
-  if (sheet && 'MutationObserver' in window) {
-    new MutationObserver(() => { away.menu = !sheet.hidden; if (away.menu && isOpen()) close(false); setAway(); }).observe(sheet, { attributes: true, attributeFilter: ['hidden'] });
-  }
-
-  /* ---------- switching on: straight away, or (trial) when the "!" lands from the logo ---------- */
-  function goLive() {
-    if (live) return;
-    live = true;
-    fab.classList.remove('is-wait');
-    fab.classList.add('is-live');
-    if (FLY) logoBang.classList.add('is-sync');
-  }
-  function launch() {
-    flying = true;
-    const from = logoBang.getBoundingClientRect(), to = fab.getBoundingClientRect();
-    const fly = document.createElement('span');
-    fly.className = 'fab-fly';
-    fly.textContent = '!';
-    fly.setAttribute('aria-hidden', 'true');
-    fly.style.fontSize = getComputedStyle(logoBang).fontSize;
-    fly.style.left = from.left + 'px';
-    fly.style.top = from.top + 'px';
-    document.body.appendChild(fly);
-    const r = fly.getBoundingClientRect();
-    const dx = to.left + to.width / 2 - (r.left + r.width / 2), dy = to.top + to.height / 2 - (r.top + r.height / 2);
-    const end = parseFloat(getComputedStyle(fab.querySelector('.fab-core i')).fontSize) / parseFloat(fly.style.fontSize);
-    // a curve: across the page first, then down into the corner
-    const cx = dx * 0.8, cy = -Math.min(70, Math.abs(dy) * 0.12), frames = [];
-    for (let k = 0; k <= 14; k++) {
-      const t = k / 14, u = 1 - t;
-      const x = 2 * u * t * cx + t * t * dx, y = 2 * u * t * cy + t * t * dy;
-      const sc = 1 + Math.sin(Math.PI * t) * 0.9 + (end - 1) * t;
-      frames.push({ transform: 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')' });
-    }
-    const an = fly.animate(frames, { duration: 1050, easing: 'cubic-bezier(.5, 0, .3, 1)', fill: 'forwards' });
-    an.onfinish = an.oncancel = () => { fly.remove(); goLive(); };
-  }
-  function arrive() {
-    if (live || flying || fab.classList.contains('is-away')) return;
-    if (!FLY) { goLive(); return; }
-    // on a phone, wait until the cookie notice has been answered (the button is hidden until then)
-    if (window.innerWidth < 600 && document.querySelector('.cc:not([hidden])')) { setTimeout(arrive, 800); return; }
-    launch();
-  }
-  if (FLY) { fab.classList.add('is-wait'); setTimeout(arrive, 1900); } else goLive();
 
   /* ---------- files ---------- */
   fileInput.addEventListener('change', () => {

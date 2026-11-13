@@ -1,0 +1,57 @@
+
+
+/* =========================================================
+   v027: the logo is the button
+   The logo stays in the header. "aiyo" goes home; its "!" is a button that shouts every few seconds
+   and drops the quick complaint slip down from the header. (The round v025/v026 corner button is gone.)
+   ========================================================= */
+.logo-wrap { justify-self: start; position: relative; display: inline-flex; align-items: flex-end; }
+.logo-wrap .logo { padding-right: 0; }
+.logo-fab { position: relative; margin: 0; padding: 6px 2px 6px 0; border: 0; background: none; color: var(--amber); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.logo-fab::before { content: ""; position: absolute; inset: -8px -12px -10px -6px; border-radius: 12px; }
+.logo-fab:focus-visible { outline: none; }
+.logo-fab:focus-visible::before { box-shadow: 0 0 0 2px var(--paper); }
+.fab-bang { display: inline-block; min-width: .32em; text-align: center; font-style: normal; transform-origin: 50% 90%; transition: text-shadow .2s; }
+.logo-fab:hover .fab-bang { text-shadow: 0 0 14px rgba(255, 190, 80, .95); }
+
+/* the shout: three short strokes flick out from the "!" every few seconds, like someone saying "aiyo!" */
+.shout { position: absolute; left: 55%; top: 22%; width: 0; height: 0; pointer-events: none; }
+.shout b { position: absolute; left: -1.25px; bottom: 0; width: 2.5px; height: 8px; border-radius: 2px; background: var(--amber); opacity: 0;
+  transform-origin: 50% 100%; transform: rotate(var(--a)) translateY(-11px) scaleY(0); box-shadow: 0 0 6px rgba(255, 174, 43, .8); }
+.shout b:nth-child(1) { --a: 18deg; }
+.shout b:nth-child(2) { --a: 52deg; }
+.shout b:nth-child(3) { --a: 86deg; }
+.anim .logo-wrap:not(.is-open) .shout b { animation: shout 2.6s cubic-bezier(.2, .8, .2, 1) infinite 1.2s; }
+.anim .logo-wrap:not(.is-open) .shout b:nth-child(2) { animation-delay: 1.24s; }
+.anim .logo-wrap:not(.is-open) .shout b:nth-child(3) { animation-delay: 1.28s; }
+.anim .logo-wrap:not(.is-open) .fab-bang { animation: bang 2.6s cubic-bezier(.2, .8, .2, 1) infinite 1.2s; }
+@keyframes shout {
+  0% { opacity: 0; transform: rotate(var(--a)) translateY(-10px) scaleY(0); }
+  6% { opacity: 1; transform: rotate(var(--a)) translateY(-13px) scaleY(1); }
+  22% { opacity: 0; transform: rotate(var(--a)) translateY(-22px) scaleY(.3); }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(-22px) scaleY(0); }
+}
+@keyframes bang {
+  0%, 24%, 100% { transform: none; }
+  5% { transform: rotate(10deg) scale(1.14); }
+  12% { transform: rotate(-4deg) scale(.97); }
+}
+
+/* "Send a complaint" note under the "!" (on hover, keyboard focus, and once per visit) */
+.logo-tip { position: absolute; left: -10px; top: calc(100% + 14px); padding: 7px 12px; border-radius: 999px; background: var(--night-2); color: var(--paper);
+  font: 600 .9rem/1.2 var(--body); letter-spacing: 0; white-space: nowrap; pointer-events: none; opacity: 0; transform: translateY(-6px);
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .85), inset 0 0 0 1px rgba(255, 174, 43, .35); transition: opacity .2s, transform .25s var(--ease); }
+.logo-tip::before { content: ""; position: absolute; left: 14px; top: -5px; width: 9px; height: 9px; background: var(--night-2); transform: rotate(45deg);
+  box-shadow: -1px -1px 0 0 rgba(255, 174, 43, .35); }
+.logo-fab:hover .logo-tip, .logo-fab:focus-visible .logo-tip, .logo-wrap.is-hint .logo-tip { opacity: 1; transform: none; }
+.logo-wrap.is-open .logo-tip { opacity: 0; }
+
+/* the slip drops down from the header, under the logo */
+.slip { top: calc(var(--hdr) + 10px); bottom: auto; left: var(--g); right: auto; width: min(380px, calc(100vw - 2 * var(--g)));
+  max-height: calc(100svh - var(--hdr) - 24px); transform-origin: 30px 0; }
+.anim .slip { animation: slip-drop .32s var(--ease); }
+@keyframes slip-drop { from { opacity: 0; transform: translateY(-10px) scale(.96); } }
+@media (max-width: 599px) {
+  .slip { left: 10px; right: 10px; width: auto; bottom: auto; top: calc(var(--hdr) + 8px); max-height: calc(100svh - var(--hdr) - 18px); }
+  .logo-tip { display: none; }
+}
