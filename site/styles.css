@@ -4,17 +4,17 @@
    ========================================================= */
 
 /* ---------- fonts (local) ---------- */
-@font-face { font-family: "Gemunu"; src: url(fonts/gemunu-libre-sinhala-wght-normal.woff2) format("woff2"); font-weight: 200 800; font-display: swap;
+@font-face { font-family: "Gemunu"; src: url(fonts/gemunu-sinhala-sub.woff2) format("woff2"); font-weight: 200 800; font-display: swap;
   unicode-range: U+0964-0965, U+0D81-0DF4, U+1CF2, U+200C-200D, U+25CC, U+111E1-111F4; }
 @font-face { font-family: "Gemunu"; src: url(fonts/gemunu-libre-latin-wght-normal.woff2) format("woff2"); font-weight: 200 800; font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Gemunu"; src: url(fonts/gemunu-libre-latin-ext-wght-normal.woff2) format("woff2"); font-weight: 200 800; font-display: swap;
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: "Anek"; src: url(fonts/anek-latin-latin-standard-normal.woff2) format("woff2"); font-weight: 100 800; font-stretch: 75% 125%; font-display: swap;
+@font-face { font-family: "Anek"; src: url(fonts/anek-latin-trim.woff2) format("woff2"); font-weight: 400 800; font-stretch: 100% 105%; font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Anek"; src: url(fonts/anek-latin-latin-ext-standard-normal.woff2) format("woff2"); font-weight: 100 800; font-stretch: 75% 125%; font-display: swap;
+@font-face { font-family: "Anek"; src: url(fonts/anek-latin-ext-trim.woff2) format("woff2"); font-weight: 400 800; font-stretch: 100% 105%; font-display: swap;
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: "Anek Tamil"; src: url(fonts/anek-tamil-tamil-standard-normal.woff2) format("woff2"); font-weight: 100 800; font-stretch: 75% 125%; font-display: swap;
+@font-face { font-family: "Anek Tamil"; src: url(fonts/anek-tamil-sub.woff2) format("woff2"); font-weight: 400 800; font-stretch: 80% 100%; font-display: swap;
   unicode-range: U+0964-0965, U+0B82-0BFA, U+200C-200D, U+20B9, U+25CC; }
 
 /* ---------- tokens ---------- */
@@ -167,7 +167,9 @@ body::after {
 .story-text { position: relative; z-index: 2; height: 100%; }
 .st { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: grid; gap: 22px; opacity: 0; visibility: hidden; }
 .st.is-on { opacity: 1; visibility: visible; }
-.loading .st-0 > *, .loading .story-map { opacity: 0; }
+.loading .st-0 > :not(h1), .loading .story-map { opacity: 0; }
+.anim .st-0 h1 { animation: h1-rise .9s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes h1-rise { from { transform: translateY(22px); } }
 .story h1 { font-size: clamp(3rem, 1rem + 4.4vw, 6.4rem); line-height: .94; max-width: 13ch; }
 .story-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
 .story-cue { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: .95rem; margin-top: 10px; }
@@ -798,3 +800,153 @@ html.lite .bus-reflect { opacity: .4; }
 @media (max-width: 899px) { .gx-row { grid-template-columns: 5.6rem minmax(0, 1fr); } }
 .tk-stamp { white-space: nowrap; max-width: 100%; }
 @media (max-width: 599px) { .tk-stamp { font-size: 1.3rem; padding: 3px 8px 1px; } }
+
+/* v012 — bot check above the Send button */
+.f-bot { min-height: 65px; margin: 6px 0 2px; }
+.f-bot:empty { min-height: 0; margin: 0; }
+[data-send][disabled] { opacity: .7; cursor: progress; }
+
+/* ---------- v013: footer links, form note, privacy + terms pages ---------- */
+.foot-links { margin-top: 12px; }
+.foot-links a { display: inline-block; margin-left: 20px; padding: 6px 0; color: var(--paper-2); text-underline-offset: 4px; }
+.foot-links a:first-child { margin-left: 0; }
+.foot-links a:hover { color: var(--amber); }
+.f-legal { color: var(--muted); font-size: .9rem; line-height: 1.45; }
+.f-legal a { color: var(--paper-2); text-underline-offset: 3px; }
+.f-legal a:hover { color: var(--amber); }
+.legal .gd-head { max-width: 48rem; }
+.legal-lead { max-width: 46ch; color: var(--paper-2); font-size: clamp(1.15rem, 1rem + .5vw, 1.4rem); line-height: 1.45; }
+.legal-body { display: grid; gap: clamp(28px, 4vh, 40px); max-width: 46rem; margin-top: clamp(32px, 6vh, 56px); }
+.legal-body > section > h2 { font-size: clamp(1.7rem, 1.3rem + 1.2vw, 2.3rem); margin-bottom: 12px; }
+.legal-body p, .legal-body li { color: var(--paper-2); line-height: 1.55; }
+.legal-body p + p { margin-top: 12px; }
+.legal-body > section > ul { list-style: disc; margin: 12px 0 0; padding-left: 1.2em; display: grid; gap: 8px; }
+.legal-body b { color: var(--paper); }
+.legal-body a { color: var(--amber); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.legal-sum h2 { margin-bottom: 14px; }
+.legal-body > section.legal-sum > ul { padding-left: 1.1em; gap: 10px; }
+.legal-sum li { padding-left: 4px; }
+
+/* =========================================================
+   v015: responsiveness clean-up
+   ========================================================= */
+/* bigger tap targets (44px is the comfortable size for a finger) */
+.f-check { min-height: 44px; }
+.f-check input { width: 24px; height: 24px; }
+.g-search input { align-self: stretch; }
+.gd-src { padding: 10px 0; }
+.gd-from a { display: inline-block; padding: 6px 0; }
+.foot-links a { padding: 10px 0; }
+.post-tag { font-size: .75rem; }
+
+/* phones: less empty space above page headings */
+@media (max-width: 599px) {
+  .gpage { padding-top: calc(var(--hdr) + 28px); }
+}
+
+/* phones held sideways (and other short, wide screens): the stacked phone layout cuts the story off,
+   so put the words beside the map again and size everything to the screen's height */
+@media (orientation: landscape) and (max-height: 540px) {
+  :root { --hdr: 56px; }
+  .hdr { grid-template-columns: 1fr auto; }
+  .nav, .hdr-cta { display: none; }
+  .menu { display: grid; }
+  .logo-word { font-size: 1.8rem; }
+  .sheet { max-height: calc(100svh - var(--hdr)); overflow-y: auto; padding-bottom: 14px; }
+  .sheet a { padding: 10px 0; font-size: 1.35rem; }
+  .sheet a.btn { margin-top: 10px; min-height: 44px; }
+
+  .story-pin, .green-pin { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); grid-template-rows: none; gap: 20px;
+    padding: calc(var(--hdr) + 4px) var(--g) 8px; }
+  .story-map, .green-map { order: 0; height: calc(100svh - var(--hdr) - 16px); }
+  .st { gap: 8px; }
+  .story h1 { font-size: clamp(1.5rem, 7.2svh, 2.4rem); max-width: 20ch; }
+  .hero-list { font-size: .95rem; max-width: 40ch; }
+  .story-actions { display: flex; margin-top: 2px; }
+  .story-actions .btn { min-height: 44px; padding: 0 16px; font-size: .95rem; }
+  .story-cue { display: none; }
+  .fact b { font-size: clamp(1.5rem, 9svh, 2.4rem); }
+  .fact-note { font-size: .95rem; }
+  .moment { gap: 8px; }
+  .m-place { font-size: 1.1rem; }
+  .m-local, .m-big { font-size: clamp(1.5rem, 9svh, 2.4rem); max-width: 18ch; }
+  .m-local[lang="ta"] { font-size: clamp(1.25rem, 7svh, 1.9rem); }
+  .m-line { font-size: 1rem; max-width: 34ch; }
+  .big-line { font-size: clamp(1.5rem, 9svh, 2.4rem); }
+  .green-text { gap: 8px; align-self: center; }
+  .g-a { font-size: 1.1rem; }
+  .g-b { font-size: clamp(2rem, 11svh, 3rem); }
+  .green-text > p { font-size: .9rem; }
+  .tally { gap: 24px; }
+  .tally b { font-size: 2rem; }
+  .note { font-size: .85rem; }
+
+  .file-pin { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); grid-template-rows: none; gap: 16px; align-items: center; align-content: center;
+    padding: calc(var(--hdr) + 6px) var(--g) 8px; min-height: 100svh; }
+  .file-copy { gap: 8px; }
+  .file-copy h2 { font-size: 1.8rem; }
+  .clock-row { padding: 6px 12px; }
+  .clock-row b { font-size: 1.2rem; }
+  .days { gap: 4px; }
+  .days li { font-size: .85rem; }
+  .file-end { font-size: 1.1rem; }
+  .desk { height: calc(100svh - var(--hdr) - 24px); min-height: 0; }
+  .file { width: auto; height: 88%; }
+
+  .snap-h { font-size: 1.7rem; top: calc(var(--hdr) + 8px); }
+  .post { width: min(210px, 32vw); margin-top: 110px; border-radius: 14px; }
+  .post-media { aspect-ratio: 16 / 10; padding: 7%; }
+  .post-h { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .post-who small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .post-tag { padding: 3px 7px; }
+  .post-h { padding: 8px 10px; gap: 6px; }
+  .post .av { width: 26px; height: 26px; font-size: 1rem; }
+  .pm-big { font-size: 1.7rem; }
+  .pm-small { font-size: .75rem; }
+  .post-stats { padding: 8px 10px; font-size: .75rem; }
+  .post-stats b { font-size: 1.05rem; }
+  .comments { display: none; }
+  .snap-line span { font-size: clamp(1.6rem, 9svh, 2.6rem); }
+  .tape-band { height: 56px; margin-top: -28px; }
+  .tb span { font-size: 1.3rem; }
+}
+
+/* every story step centred in its column (the animation resets the old translate-based centring, which pushed later steps down) */
+.anim .st { top: 0; bottom: 0; transform: none; align-content: center; }
+@media (max-width: 899px) and (min-height: 541px), (max-width: 899px) and (orientation: portrait) {
+  .anim .st { align-content: start; }
+}
+
+/* ---------- v016: cookie notice ---------- */
+.cc { position: fixed; z-index: 300; left: 16px; right: 16px; bottom: 16px; max-width: 440px; display: grid; gap: 14px; padding: 18px 18px 16px;
+  border-radius: 18px; background: var(--night-2); color: var(--paper-2); font-size: .98rem; line-height: 1.45;
+  box-shadow: 0 20px 60px -10px rgba(0, 0, 0, .75), inset 0 0 0 1px rgba(255, 255, 255, .09); }
+.cc[hidden] { display: none; }
+.cc b { color: var(--paper); }
+.cc a { color: var(--amber); text-underline-offset: 3px; }
+.cc-btns { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+.cc .btn { min-height: 44px; padding: 0 18px; font-size: 1rem; }
+@media (min-width: 900px) { .cc { left: auto; right: 24px; bottom: 24px; } }
+.foot-cc { margin-left: 20px; padding: 10px 0; border: 0; background: none; font: inherit; color: var(--paper-2); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.foot-cc:hover { color: var(--amber); }
+
+/* ---------- v019: cookie notice at the bottom of the screen, centred ---------- */
+.cc { left: 50%; right: auto; top: auto; bottom: max(16px, env(safe-area-inset-bottom)); width: min(440px, calc(100vw - 32px)); max-width: none; transform: translateX(-50%);
+  box-shadow: 0 20px 60px -10px rgba(0, 0, 0, .75), inset 0 0 0 1px rgba(255, 255, 255, .09); }
+@media (min-width: 900px) { .cc { bottom: 24px; } }
+.cc p { font-size: 1.02rem; }
+.cc-btns { justify-content: stretch; }
+.cc-btns .btn { flex: 1 1 0; }
+
+/* v022: room for "Open the app" in the header on smaller laptops */
+@media (min-width: 900px) and (max-width: 1080px) { .nav a[href$="#why"] { display: none; } }
+
+/* v023: "Open the app" is the one highlighted link in the header (Guides is a plain link again) */
+.nav a.nav-app { display: inline-flex; align-items: center; gap: 7px; color: var(--amber); padding: 9px 18px; border-radius: 999px;
+  background: rgba(255, 174, 43, .1); box-shadow: inset 0 0 0 1.5px var(--amber), 0 0 22px rgba(255, 174, 43, .28); font-weight: 700;
+  transition: background .2s, color .2s, box-shadow .2s; }
+.nav a.nav-app::after { display: none; }
+.nav a.nav-app svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s var(--ease); }
+.nav a.nav-app:hover, .nav a.nav-app:focus-visible { background: var(--amber); color: #1A1206; box-shadow: 0 0 26px rgba(255, 174, 43, .45); }
+.nav a.nav-app:hover svg { transform: translateX(3px); }
+.sheet a.sheet-app { color: var(--amber); }

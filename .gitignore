@@ -18,3 +18,13 @@ __pycache__/
 Thumbs.db
 .vscode/
 .idea/
+
+# Generated or machine-local (added 2026-11-13)
+deploy/
+deploy.zip
+.wrangler/
+.dev.vars
+_build/backup-*/
+_build/*.png
+# Social media source files (large; kept on the laptop)
+social/

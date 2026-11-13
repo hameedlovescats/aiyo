@@ -141,3 +141,107 @@ All figures are still examples. Real guides need the official rule from each off
   - A page opened with a #section link now lands on that section once the scenes are ready, with every scene set to match.
   - When the Back button restores the page from memory, any stuck fade is lifted, the opening animation is finished, and every scene is re-synced.
 - Tested in the cloud test browser: from Guides, The story, Why nothing changes, How it works and Send a complaint each land on their section, and scrolling back to the top shows the full hero. Stamped 011, snapshot versions\v011.
+
+## First deploy: aiyo-lk.pages.dev (2026-11-11)
+- Hosting: Cloudflare Pages project **aiyo-lk**, on the free plan, added with Direct Upload. Live at https://aiyo-lk.pages.dev
+- Uploaded: D:\AIYO\deploy, built by `python D:\AIYO\_build\make_deploy.py`. It holds only the live site (v011): home, Guides, 104 guide pages, CSS/JS, fonts, vendor. No old versions, build tools, notes or transcripts.
+- Added for the online copy:
+  - robots.txt, which blocks all search engines.
+  - _headers, which sends noindex plus nosniff, no framing, a strict referrer policy and HSTS. Camera, microphone and location are allowed only for this site.
+  - A 404 page.
+- Checked with `python D:\AIYO\_build\check_live.py`: all 121 served files are byte-identical to D:\AIYO\deploy, X-Robots-Tag is "noindex, nofollow", and a missing page returns 404.
+- Anyone with the link can open the site, but it isn't listed on search engines. The complaint form is still preview-only and sends nothing.
+- To update:
+  1. Run make_deploy.py.
+  2. Cloudflare > Workers & Pages > aiyo-lk > Create deployment, and upload D:\AIYO\deploy.zip.
+  3. Run check_live.py.
+- Other cloud setup, done earlier through ChatGPT:
+  - Private GitHub repository: hameedlovescats/aiyo.
+  - Cloudflare R2 bucket aiyo-complaints: private and empty.
+  - Supabase project aiyo, ID yqkvucfqhmtmrbtoepag, in Mumbai on the free plan, with no tables yet.
+
+## v012: the complaint form really sends (2026-11-11)
+- **Live:** https://aiyo-lk.pages.dev. The complaint form now saves complaints, and it was tested end to end.
+- **How a complaint flows:**
+  1. A browser form, with a Cloudflare Turnstile bot check ("aiyo complaints", Managed mode, aiyo-lk.pages.dev only), posts to /api/complaint.
+  2. The Pages Function (D:\AIYO\pages\functions\api\complaint.js) handles it:
+     - It checks the bot test, the fields (at least a sentence, or a voice note; the "true" tick box; up to 6 files; 50 MB per file; 90 MB in total) and that the request came from this site.
+     - It saves the complaint in Supabase. The contact goes in a separate table.
+     - It saves the files in R2 (aiyo-complaints) at complaints/YYYY/MM/<id>/n-kind.ext.
+     - It replies with an 8-character reference.
+- **Supabase (project aiyo):**
+  - Tables from _build\supabase\001_complaints.sql: cases, complaints, complaint_contacts, complaint_media.
+  - Row level security is on with no public rules; anon has no access.
+  - 002_voice_only.sql updated the live tables: has_voice was added, and complaints can be voice-only.
+- **Secrets** (SUPABASE_SECRET_KEY, TURNSTILE_SECRET_KEY) were set by Hameed in Cloudflare and are never in files. SUPABASE_URL and the R2 binding are in D:\AIYO\pages\wrangler.toml.
+- **Security headers:** the other assistant's stricter set, with the Turnstile script and frame allowed. camera=() and geolocation=() are off; the microphone is allowed for voice notes. A CSP is now on.
+- **Deploying now uses Wrangler** (signed in on this laptop):
+  1. `python D:\AIYO\_build\make_deploy.py`
+  2. `cd D:\AIYO\pages`, then `npx wrangler pages deploy --branch main`
+  3. `python D:\AIYO\_build\check_live.py`, then `python D:\AIYO\_build\check_api.py`
+- **Tests:**
+  - GET is refused (405), a request without the bot check is refused (400), and a request from another site is refused (403).
+  - A real form send from Opera returned reference 1F5B099C. The row and photo row were in Supabase, and the 74-byte photo was in R2. The test was then deleted from both, and R2 is empty.
+  - The temporary /api/selftest was used for this and then removed (kept at _build\selftest.js.disabled).
+- **Found during setup:** another assistant had created the Supabase tables from an earlier version of 001 while I was working, so "create if not exists" skipped them. 002 fixed this. Only one assistant should work on Supabase or Cloudflare at a time.
+- **Not done yet:** a review screen for the team, notifications when a complaint arrives, privacy policy/terms, and the health-check fixes (favicon, https immigration links, lighter home page on phones).
+
+## v013 — 11 Nov 2026
+Share preview image + tags, tab icons, privacy + terms pages, footer links + contact, GPS removal from photos/videos on the server, structured data on guides, sitemap, analytics-ready security policy, full form test (20/20). Details: _build\v013-notes.md
+
+## v014 — 11 Nov 2026
+Kandy story scene gets a big line like the other three places. Patch: _build\v014_kandy.py
+
+## v015 — 11 Nov 2026
+Responsiveness clean-up: phones held sideways fixed (story, map, desk, post card), story steps centred, bigger tap targets, 12px minimum text, less top space on phone pages. Details: _build\v015-notes.md
+
+## v016 — 11 Nov 2026 — PUBLIC LAUNCH
+Open to search engines; Google Search Console verified + sitemap; IndexNow ping (Bing); Google Analytics G-85WY088T8P behind a cookie notice (consent.js), Meta Pixel ready; privacy page updated. Details: _build\v016-notes.md
+
+## v017 — 11 Nov 2026
+Meta Pixel 1160409472991011 switched on in consent.js (loads only after Accept, autoConfig off). Live consent test: all passed.
+
+## v018 - 2026-11-11  Short dashes and a centred cookie notice
+- Tab and share titles use a short dash instead of the long one: "aiyo! - Public problems, made public", "Guides - aiyo!", "Privacy - aiyo!", "Terms - aiyo!", guide pages "<title> - aiyo! guides", 404 "Page not found - aiyo!".
+- The cookie notice sits in the middle of the screen with the page dimmed behind it; the two buttons are equal width.
+- Checked in a fresh browser on a phone (390x844) and a laptop (1440x900): centred on both. test_consent.js passes.
+
+
+## v019 - 2026-11-11  Speed, health and brand search
+- Cookie notice at the bottom of the screen, centred (no dimming).
+- Headline shows at first paint; scripts deferred; bot check loads only near the form; trimmed fonts (make_fonts.py, originals in _build\fonts-src); browser caching headers; accessibility fix; brand names for Google (aiyo, aiyo Sri Lanka, aiyo lk).
+- Lighthouse phone, home: performance 48 -> 68, LCP 5.1 s -> 2.0 s, weight 2.1 MB -> 261 KB, accessibility 96 -> 100. Guide pages 93/100/100/100.
+
+
+## v020 - 2026-11-11  Social profiles linked
+- Footer on every page links Instagram (@aiyoo.lk), TikTok (@aiyoo.lk) and the Facebook Page (Aiyo), marked rel=me.
+- Home page brand details for Google list the three profiles (sameAs).
+
+
+## v021 - 2026-11-12  The aiyo! app
+- Opening aiyo! from a phone's home screen now opens a separate app at /app/ (Night look, with a Paper switch). Android gets an Install button (no Play Store); iPhone gets Add to Home Screen steps.
+- Tabs: Home, Guides, Report (4 steps, drafts saved on the phone), Mine (complaints sent from this phone), Near me (district map). Profile: language EN/SI/TA, look, contact, privacy/terms, clear data.
+- Works offline for guides and the app itself. Website unchanged except a 'Get the app' link.
+- Sinhala/Tamil app wording is a first draft to be checked by a native speaker. Details: _build\v021-notes.md
+
+
+## v022 - 2026-11-12  Sign-in, team screens, desktop app
+- Optional sign-in (email link now, 6-digit code once custom SMTP is set, Google later). Roles: public, team, admin. Session in HttpOnly cookies, server-side only.
+- Everyone sees live status: anonymous senders follow their complaints with a private claim; signed-in people see theirs on every device.
+- Team queue with status changes, notes for the sender, private media, history; admins manage members.
+- Desktop layout of the same app (sidebar, split views); website header gets 'Open the app'.
+- Supabase: 003_accounts.sql run; Site URL and redirect URL set. Details: _build\v022-notes.md
+
+
+## v023 - 2026-11-12  Welcome screens, one highlighted header link
+- First open of the app shows a 4-screen welcome (language switch, what aiyo does, guides) ending with Sign in or Continue as guest. Shown once.
+- Website header: Guides is a plain link again; only 'Open the app' is highlighted (amber outline, glow). Phone menu and footer say 'Open the app'. Details: _build\v023-notes.md
+
+
+## v024 - 2026-11-12  Security hardening and usability fixes
+- Database: sign-up function and default table permissions locked (004_hardening.sql); rate-limit table.
+- Server: limits on sign-in codes, sign-in emails and complaints; the bot check must come from aiyo's own address; SVG/HTML uploads refused; files served sandboxed; account deletion; emails masked in logs.
+- Browser: no 'unsafe-inline' scripts (fingerprints only), cross-origin isolation headers, HSTS includeSubDomains.
+- App: main landmark, bigger tap targets, welcome goes to Home with a small install card, Delete my account. Privacy page covers accounts.
+- Supabase: buildsbyhameed+aiyo@gmail.com invited as Owner. Audit: _build\audit-2026-11-12.md
+

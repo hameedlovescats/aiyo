@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) location.replace('/app/');</script>
+<title>aiyo! - Public problems, made public</title>
+<meta name="description" content="Broken roads, no water, garbage, slow offices. In Sri Lanka most complaints disappear. aiyo posts them where everyone can see, and keeps posting until they’re fixed.">
+<meta name="theme-color" content="#141012">
+<meta name="google-site-verification" content="oOv6yHi0KRW8txo-Y4yJoxotPRFDqHCOAXRbwoWpiSQ">
+<link rel="canonical" href="%SITE%/">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="aiyo!">
+<meta property="og:title" content="aiyo! - Public problems, made public">
+<meta property="og:description" content="Broken roads, no water, garbage, slow offices. In Sri Lanka most complaints disappear. aiyo posts them where everyone can see, and keeps posting until they’re fixed.">
+<meta property="og:url" content="%SITE%/">
+<meta property="og:image" content="%SITE%/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="aiyo! Public problems, made public.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"%SITE%/#org","name":"aiyo!","alternateName":["aiyo","aiyo Sri Lanka"],"url":"%SITE%/","logo":{"@type":"ImageObject","url":"%SITE%/icon-512.png","width":512,"height":512},"email":"buildsbyhameed+aiyo@gmail.com","description":"aiyo! posts public complaints from Sri Lanka where everyone can see them, and keeps posting until they are fixed.","areaServed":{"@type":"Country","name":"Sri Lanka"},"sameAs":["https://www.instagram.com/aiyoo.lk/","https://www.tiktok.com/@aiyoo.lk","https://www.facebook.com/profile.php?id=61596390873628"]},{"@type":"WebSite","@id":"%SITE%/#website","name":"aiyo!","alternateName":["aiyo","aiyo Sri Lanka","aiyo lk"],"url":"%SITE%/","inLanguage":"en","publisher":{"@id":"%SITE%/#org"}}]}</script>
+<meta name="application-name" content="aiyo!">
+<meta name="apple-mobile-web-app-title" content="aiyo!">
+<link rel="preload" href="fonts/gemunu-libre-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/gemunu-sinhala-sub.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/anek-latin-trim.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=019">
+<script>
+  // Animated mode only when motion is allowed. Without JS or with reduced motion, the page renders as a static story.
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim', 'loading');
+</script>
+</head>
+<body>
+
+<!-- Ink filters for rubber stamps -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="4" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="9" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.6 0 0 0 2.05" result="speck"/>
+      <feComposite in="rough" in2="speck" operator="in"/>
+    </filter>
+    <filter id="ink-light" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="2" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr" data-hdr>
+  <a class="logo" href="#top" aria-label="aiyo! — back to top"><span class="logo-word">aiyo<span class="logo-bang">!</span></span></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#story">The story</a>
+    <a href="#why">Why nothing changes</a>
+    <a href="#how">How it works</a>
+    <a class="nav-page" href="guides.html">Guides<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></a>
+  </nav>
+  <div class="hdr-right">
+    <a class="btn btn-amber hdr-cta" href="#send">Send a complaint</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="sheet" id="sheet" hidden>
+  <nav aria-label="Sections">
+    <a href="#story">The story</a>
+    <a href="#why">Why nothing changes</a>
+    <a href="#how">How it works</a>
+    <a href="guides.html">Guides →</a>
+    <a href="/app/">Get the app</a>
+    <a class="btn btn-amber" href="#send">Send a complaint</a>
+  </nav>
+</div>
+
+<main id="main">
+
+<!-- =========================================================
+     1. THE STORY — the island
+     ========================================================= -->
+<section class="story" id="top" aria-labelledby="story-h">
+  <div class="story-pin" id="story">
+    <div class="story-text">
+      <div class="st st-0 is-on">
+        <h1 id="story-h">Every day, somewhere in Sri Lanka, someone complains. And nothing happens.</h1>
+        <p class="hero-list">A broken road. No water. Garbage on the street. A form that takes three visits.</p>
+        <div class="story-actions">
+          <a class="btn btn-amber" href="#send">Send a complaint</a>
+          <a class="btn btn-line" href="#how">Skip the story</a>
+        </div>
+        <p class="story-cue" aria-hidden="true"><i></i>Scroll to see where those complaints go</p>
+      </div>
+
+      <div class="st st-1">
+        <p class="fact"><b>Nearly 22 million people.</b></p>
+        <p class="fact"><b>25 districts.</b></p>
+        <p class="fact"><b>341 local councils.</b></p>
+        <p class="fact-note">Each one is meant to fix the roads, the drains, the lights and the garbage on its streets.</p>
+      </div>
+
+      <div class="st st-2 moment">
+        <p class="m-place">Matara</p>
+        <p class="m-local" lang="si">පාර කැඩිලා මාස තුනයි.</p>
+        <p class="m-line">The main road has been broken for three months.</p>
+      </div>
+      <div class="st st-3 moment">
+        <p class="m-place">Kandy</p>
+        <p class="m-big">No water for five days.</p>
+        <p class="m-line">No notice. No answer on the phone.</p>
+      </div>
+      <div class="st st-4 moment">
+        <p class="m-place">Jaffna</p>
+        <p class="m-big">Street lights out for a month.</p>
+        <p class="m-line">The lane goes dark at seven. Two calls to the council. Nothing.</p>
+      </div>
+      <div class="st st-5 moment">
+        <p class="m-place">Batticaloa</p>
+        <p class="m-local" lang="ta">குப்பை பத்து நாட்களாக அள்ளப்படவில்லை.</p>
+        <p class="m-line">Garbage not collected for ten days.</p>
+      </div>
+
+      <div class="st st-6">
+        <p class="big-line">Every one of these is a complaint.</p>
+        <p class="big-line dim">Every complaint goes to an office.</p>
+        <p class="big-line amber">And then?</p>
+      </div>
+    </div>
+
+    <div class="story-map" aria-hidden="true">
+    </div>
+  </div>
+</section>
+<!-- =========================================================
+     2. THE FILE — Kaduwela, up close — red tape and rubber stamps
+     ========================================================= -->
+<section class="file-scene" id="file" aria-labelledby="file-h">
+  <div class="file-pin">
+    <div class="file-copy">
+      <h2 id="file-h">It lands on someone’s desk.</h2>
+      <div class="clock">
+        <div class="clock-row"><span>Should take</span><b>1 hour</b></div>
+        <div class="clock-row clock-bad"><span>Taken so far</span><b data-taken>0 hours</b></div>
+      </div>
+      <ol class="days">
+        <li><b>Day 1.</b> Fill the form, wait in the queue, hand it over.</li>
+        <li><b>Day 2.</b> “The officer isn’t in. Come back tomorrow.”</li>
+        <li><b>Day 3.</b> “It’s with the other section.” You complain. Your complaint gets a file too.</li>
+      </ol>
+      <p class="file-end">And this is where most complaints end up.</p>
+    </div>
+
+    <div class="desk" aria-hidden="true">
+      <div class="pile" data-pile></div>
+      <div class="file" data-file>
+        <div class="file-cover">
+          <div class="fc-top"><span>FILE No.</span><b>2026/DS/0471</b></div>
+          <div class="fc-line"><span>Subject</span><b>Copy of birth certificate</b></div>
+          <div class="fc-line"><span>Applicant</span><b class="redact">██████████</b></div>
+          <div class="fc-line"><span>Date in</span><b>03.11.2026</b></div>
+          <div class="fc-line"><span>Section</span><b>—</b></div>
+          <div class="fc-rule"></div><div class="fc-rule"></div><div class="fc-rule"></div>
+        </div>
+        <div class="tape tape-v"></div>
+        <div class="tape tape-h"></div>
+        <div class="tape-knot"><i></i><i></i></div>
+        <div class="stamps">
+          <div class="stamp st-rect" style="--x:8%;--y:26%;--r:-9deg"><span>RECEIVED</span><small>03 NOV 2026</small></div>
+          <div class="stamp st-rect" style="--x:46%;--y:12%;--r:7deg"><span>PENDING</span></div>
+          <div class="stamp st-round" style="--x:18%;--y:50%;--r:-14deg">
+            <svg viewBox="0 0 200 200">
+              <defs><path id="circ" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+              <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="6"/>
+              <circle cx="100" cy="100" r="58" fill="none" stroke="currentColor" stroke-width="3"/>
+              <text class="st-ring"><textPath href="#circ">NOT OUR SECTION ★ NOT OUR SECTION ★ </textPath></text>
+              <text class="st-si" x="100" y="112" text-anchor="middle">D.S.</text>
+            </svg>
+          </div>
+          <div class="stamp st-rect" style="--x:52%;--y:44%;--r:-4deg"><span>REFERRED</span><small>TO SECTION B</small></div>
+          <div class="stamp st-rect" style="--x:10%;--y:74%;--r:5deg"><span>ON HOLD</span><small>05 NOV 2026</small></div>
+          <div class="stamp st-rect st-red" style="--x:48%;--y:70%;--r:-11deg"><span>PENDING</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================================
+     3. WHY NOTHING CHANGES
+     ========================================================= -->
+<section class="why" id="why" aria-labelledby="why-h">
+  <h2 id="why-h">Why nothing changes</h2>
+  <div class="why-grid">
+    <article class="beat">
+      <div class="beat-art art-alone" aria-hidden="true"><i></i></div>
+      <h3>Nobody else sees it.</h3>
+      <p>Your complaint is between you and one desk. If that desk ignores it, no one ever knows.</p>
+    </article>
+    <article class="beat">
+      <div class="beat-art art-desks" aria-hidden="true">
+        <span>Roads</span><span>Water</span><span>Garbage</span><span>Lights</span><i></i>
+      </div>
+      <h3>It lands on the wrong desk.</h3>
+      <p>Roads, water, garbage and street lights can be four different offices. Nobody tells you which one owns your problem.</p>
+    </article>
+    <article class="beat">
+      <div class="beat-art art-record" aria-hidden="true"><span>Public record</span><b>0</b></div>
+      <h3>Nothing is on the record.</h3>
+      <p>There’s no public list of what was reported and what was fixed. So ignoring it costs nothing.</p>
+    </article>
+  </div>
+  <p class="punch">
+    <span class="p1">Know someone? <b>It’s done today.</b></span>
+    <span class="p2">Don’t? <b>Join the queue.</b></span>
+  </p>
+  <p class="why-source">In a survey of 25,040 households across Sri Lanka, people said government offices don’t deal properly with people’s complaints. <a href="https://www.cepa.lk/?p=6900" target="_blank" rel="noopener">CEPA, A Governance Diagnostic by the Sri Lankan Public</a></p>
+</section>
+
+<!-- =========================================================
+     3. THE SNAP — tape breaks, it goes public
+     ========================================================= -->
+<section class="snap" id="snap" aria-labelledby="snap-h">
+  <div class="snap-pin">
+    <div class="snap-grid" data-grid aria-hidden="true"></div>
+
+    <div class="tape-band" aria-hidden="true">
+      <div class="tb tb-l"><span>RED TAPE · PENDING · NO ANSWER · WRONG OFFICE · ON HOLD · STILL WAITING · REFERRED · RED TAPE · PENDING ·</span></div>
+      <div class="tb tb-r"><span>NO ANSWER · REFERRED · RED TAPE · STILL WAITING · WRONG OFFICE · PENDING · ON HOLD · NO ANSWER ·</span></div>
+    </div>
+
+    <h2 id="snap-h" class="snap-h">Unless everyone sees it.</h2>
+
+    <article class="post" aria-label="Example of a post">
+      <header class="post-h">
+        <span class="av" aria-hidden="true">!</span>
+        <span class="post-who"><b>aiyo.lk</b><small>Kaduwela · 2 hours ago</small></span>
+        <span class="post-tag">Example</span>
+      </header>
+      <div class="post-media">
+        <p class="pm-big">1 hour job.<br>3 days.</p>
+        <p class="pm-small">Copy of a birth certificate · Divisional Secretariat</p>
+      </div>
+      <div class="post-stats">
+        <span><b data-count="312480">0</b> views</span>
+        <span><b data-count="48213">0</b> shares</span>
+        <span><b data-count="6904">0</b> comments</span>
+      </div>
+    </article>
+
+    <div class="comments" aria-hidden="true">
+      <p class="cm" style="--x:-118%;--y:-30%" lang="si">මටත් මෙහෙම වුණා.</p>
+      <p class="cm" style="--x:112%;--y:-58%">aiyo machan, same at my office</p>
+      <p class="cm" style="--x:-132%;--y:40%" lang="ta">எனக்கும் இப்படித்தான் நடந்தது.</p>
+      <p class="cm" style="--x:118%;--y:8%">3 days?? I waited two weeks</p>
+      <p class="cm" style="--x:-104%;--y:110%" lang="si">මේක share කරන්න!</p>
+      <p class="cm" style="--x:108%;--y:82%">tag the office 👇</p>
+      <p class="cm" style="--x:-28%;--y:-128%">Shared to 14 groups</p>
+    </div>
+
+    <p class="snap-line"><span>One complaint is easy to ignore.</span><span>Fifty thousand shares are not.</span></p>
+
+    <div class="fixed" aria-hidden="true">
+      <div class="fixed-in"><span>FIXED</span><small>26 HOURS AFTER THE POST</small></div>
+    </div>
+    <p class="sr-only">In this example the post was shared 48,213 times, and the office fixed it 26 hours later.</p>
+  </div>
+</section>
+
+
+<!-- =========================================================
+     5. THE ISLAND AGAIN — dots turn green
+     ========================================================= -->
+<section class="green" id="green" aria-labelledby="green-h">
+  <div class="green-pin">
+    <div class="green-text">
+      <h2 id="green-h"><span class="g-a">Ignored in private.</span><span class="g-b">Fixed in public.</span></h2>
+      <p>Every complaint aiyo posts goes on this map, in public. It turns green when the person who complained says it’s fixed. Not before.</p>
+      <div class="tally">
+        <div><b data-tally="posted">170</b><span>posted</span></div>
+        <div class="t-ok"><b data-tally="fixed">0</b><span>fixed</span></div>
+      </div>
+      <p class="note">Example. The real map fills up when aiyo launches.</p>
+    </div>
+    <div class="green-map" aria-hidden="true">
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     6. HOW IT WORKS — plain
+     ========================================================= -->
+<section class="how" id="how" aria-labelledby="how-h">
+  <h2 id="how-h">How it works</h2>
+  <ol class="how-steps">
+    <li>
+      <span class="how-n" aria-hidden="true">1</span>
+      <h3>Tell us here</h3>
+      <p>Write it, or record a voice note in Sinhala, Tamil or English. Add photos, videos or documents if you have them.</p>
+    </li>
+    <li>
+      <span class="how-n" aria-hidden="true">2</span>
+      <h3>We check it and post it</h3>
+      <p>We check the facts, then post it on Instagram, TikTok, Facebook and Reddit with the office tagged. We name the office, never you.</p>
+    </li>
+    <li>
+      <span class="how-n" aria-hidden="true">3</span>
+      <h3>We stay on it</h3>
+      <p>Every post goes on the public map. We repost and keep tagging until you tell us it’s fixed.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- =========================================================
+     7. GUIDES — queue token displays
+     ========================================================= -->
+<section class="guides" id="guides" aria-labelledby="guides-h">
+  <div class="guides-head">
+    <h2 id="guides-h">Before you go, know the rule.</h2>
+    <p>Short guides to the offices everyone ends up at: what to bring, where to go, what it costs and how long it should take. Next to each rule, what people say really happened. If your visit went differently, that’s a complaint.</p>
+    <p class="guides-good">Some offices have got faster. When the rule and real life match, the guide says so.</p>
+  </div>
+  <div class="tokens">
+    <article class="token">
+      <h3>Copy of a birth certificate</h3>
+      <div class="tk-row"><span>Should take</span><canvas data-led="token" data-text="1 HOUR" data-color="amber" aria-hidden="true"></canvas><b class="sr-only">1 hour</b></div>
+      <div class="tk-row"><span>People say it took</span><canvas data-led="token" data-text="3 DAYS" data-color="red" aria-hidden="true"></canvas><b class="sr-only">3 days</b></div>
+      <a href="#send">Different for you? Tell us</a>
+    </article>
+    <article class="token token-ok">
+      <h3>Driving licence renewal</h3>
+      <div class="tk-row"><span>Should take</span><canvas data-led="token" data-text="1 DAY" data-color="amber" aria-hidden="true"></canvas><b class="sr-only">1 day</b></div>
+      <div class="tk-row"><span>People say it took</span><canvas data-led="token" data-text="1 DAY" data-color="green" aria-hidden="true"></canvas><b class="sr-only">1 day</b></div>
+      <p class="tk-ok">Matches the rule</p>
+    </article>
+    <article class="token">
+      <h3>Replacing a lost NIC</h3>
+      <div class="tk-row"><span>You should need</span><canvas data-led="token" data-text="3 PAPERS" data-color="amber" aria-hidden="true"></canvas><b class="sr-only">3 documents</b></div>
+      <div class="tk-row"><span>People were asked for</span><canvas data-led="token" data-text="6 PAPERS" data-color="red" aria-hidden="true"></canvas><b class="sr-only">6 documents</b></div>
+      <a href="#send">Different for you? Tell us</a>
+    </article>
+    <article class="token">
+      <h3>Police report for work</h3>
+      <div class="tk-row"><span>Should take</span><canvas data-led="token" data-text="1 VISIT" data-color="amber" aria-hidden="true"></canvas><b class="sr-only">1 visit</b></div>
+      <div class="tk-row"><span>People made</span><canvas data-led="token" data-text="3 VISITS" data-color="red" aria-hidden="true"></canvas><b class="sr-only">3 visits</b></div>
+      <a href="#send">Different for you? Tell us</a>
+    </article>
+  </div>
+  <a class="guides-more" href="guides.html">
+    <span><b>See all guides</b><small>Birth certificates, licences, NICs, police reports, water, lights, garbage and more. Example figures for now.</small></span>
+    <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i>
+  </a>
+</section>
+
+<!-- =========================================================
+     8. SEND — the board turns green, the complaint form
+     ========================================================= -->
+<section class="send" id="send" aria-labelledby="send-h">
+  <div class="bus bus-green">
+    <div class="bus-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="bus-board">
+      <div class="dest"><canvas data-led="cta" aria-hidden="true"></canvas></div>
+    </div>
+    <canvas class="bus-reflect" data-reflect="cta" aria-hidden="true"></canvas>
+  </div>
+  <div class="send-grid">
+    <div class="send-copy">
+      <h2 id="send-h">Something nobody’s fixing? Tell us.</h2>
+      <ul class="send-points">
+        <li>Sinhala, Tamil or English. Type it or say it.</li>
+        <li>Photos, videos and documents help us check it fast.</li>
+        <li>Your name and number are never posted.</li>
+        <li>We name the office, never a person.</li>
+      </ul>
+    </div>
+
+    <form class="cform" data-cform novalidate>
+      <div class="f-block">
+        <label class="f-label" for="f-what">What happened?</label>
+        <textarea id="f-what" name="what" rows="5" placeholder="For example: The street light outside the school has been off for a month. I called the council twice."></textarea>
+        <div class="voice" data-voice>
+          <button class="voice-btn" type="button" data-rec aria-pressed="false">
+            <span class="voice-dot" aria-hidden="true"></span><span data-rec-label>Record a voice note instead</span>
+          </button>
+          <span class="voice-time" data-rec-time aria-live="polite"></span>
+          <audio class="voice-audio" data-rec-audio controls hidden></audio>
+          <button class="voice-del" type="button" data-rec-del hidden>Delete</button>
+        </div>
+        <p class="f-hint">Speak in Sinhala, Tamil or English. We translate it.</p>
+      </div>
+
+      <div class="f-block">
+        <label class="f-label" for="f-where">Where?</label>
+        <input id="f-where" name="where" type="text" autocomplete="off" placeholder="Street and town, or the office’s name">
+      </div>
+
+      <div class="f-block">
+        <span class="f-label" id="f-proof-l">Proof <span class="f-opt">optional</span></span>
+        <label class="drop" data-drop>
+          <input type="file" name="proof" multiple accept="image/*,video/*,audio/*,.pdf,.doc,.docx" data-files aria-labelledby="f-proof-l">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg>
+          <span><b>Add photos, videos or files</b><small>Or drop them here</small></span>
+        </label>
+        <ul class="files" data-file-list></ul>
+      </div>
+
+      <div class="f-block">
+        <label class="f-label" for="f-contact">Phone or email <span class="f-opt">optional, never posted</span></label>
+        <input id="f-contact" name="contact" type="text" autocomplete="tel" placeholder="So we can tell you when it’s posted">
+      </div>
+
+      <label class="f-check"><input type="checkbox" name="true" data-true> <span>This is true, as far as I know.</span></label>
+
+      <div class="f-bot" data-turnstile role="group" aria-label="Quick check that you're not a bot"></div>
+      <p class="f-legal">By sending, you agree to our <a href="terms.html">terms</a>. Our <a href="privacy.html">privacy page</a> explains what we keep and for how long.</p>
+      <p class="f-error" data-f-error role="alert" hidden></p>
+      <button class="btn btn-amber btn-big" type="submit" data-send>Send complaint</button>
+      <div class="f-done" data-f-done role="status" tabindex="-1" hidden>
+        <b data-done-title>Sent. Thank you.</b>
+        <span data-done-text>Our team checks every complaint before anything is posted. If you left a phone number or email, we’ll tell you when it’s live.</span>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-word" aria-hidden="true" data-word>
+    <span class="fw is-on">aiyo!</span>
+    <span class="fw" lang="si">අයියෝ!</span>
+    <span class="fw" lang="ta">ஐயோ!</span>
+  </div>
+  <div class="foot-row">
+    <p>aiyo is independent. It isn’t a government service and doesn’t replace an official complaint. We check what we post, name offices rather than people, and never post who complained.</p>
+    <div class="foot-small"><p>Sinhala and Tamil versions of this site are coming. District map: geoBoundaries (CC BY 4.0). © 2026 aiyo.</p><nav class="foot-links" aria-label="About aiyo"><a href="/app/">Get the app</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:buildsbyhameed+aiyo@gmail.com">Contact us</a><a href="https://www.instagram.com/aiyoo.lk/" rel="me noopener" target="_blank">Instagram</a><a href="https://www.tiktok.com/@aiyoo.lk" rel="me noopener" target="_blank">TikTok</a><a href="https://www.facebook.com/profile.php?id=61596390873628" rel="me noopener" target="_blank">Facebook</a></nav></div>
+  </div>
+</footer>
+
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="map.js?v=019" defer></script>
+<script>window.AIYO_TURNSTILE_KEY = "0x4AAAAAAF8cNb5vQs59N7nf";</script>
+<script src="app.js?v=019" defer></script>
+<script src="consent.js?v=019" defer></script>
+</body>
+</html>

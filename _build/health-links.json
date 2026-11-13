@@ -1,0 +1,61 @@
+{
+ "broken_internal": [],
+ "external_problems": [
+  [
+   "https://www.ugc.ac.lk/",
+   "500",
+   "",
+   [
+    "guides/g70.html"
+   ]
+  ],
+  [
+   "https://www.ugc.ac.lk/index.php?option=com_content&amp;view=article&amp;id=52&amp;Itemid=22&amp;lang=en",
+   "500",
+   "",
+   [
+    "guides/g71.html"
+   ]
+  ],
+  [
+   "http://www.immigration.gov.lk/content/files/applications/complaint_form%20_stolen_and_lost_sri%20lankan_passport.pdf",
+   "ERR RemoteDisconnected: Remote end closed connection without response",
+   "",
+   [
+    "guides/g96.html"
+   ]
+  ],
+  [
+   "http://www.immigration.gov.lk/content/files/applications/new_om_application_form.pdf",
+   "ERR RemoteDisconnected: Remote end closed connection without response",
+   "",
+   [
+    "guides/g97.html"
+   ]
+  ],
+  [
+   "http://www.immigration.gov.lk/content/files/circulars/circular_om_2021_01.pdf",
+   "ERR RemoteDisconnected: Remote end closed connection without response",
+   "",
+   [
+    "guides/g97.html"
+   ]
+  ],
+  [
+   "http://www.immigration.gov.lk/content/files/circulars/die_om_cir_2017_01.pdf",
+   "ERR RemoteDisconnected: Remote end closed connection without response",
+   "",
+   [
+    "guides/g97.html"
+   ]
+  ],
+  [
+   "http://www.immigration.gov.lk/content/files/circulars/om_01_2019.pdf",
+   "ERR RemoteDisconnected: Remote end closed connection without response",
+   "",
+   [
+    "guides/g97.html"
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Share-preview image (1200 x 630). Rendered to site/og.jpg by make_art.js. Fonts come from the site folder. -->
+<style>
+  @font-face { font-family: "Gemunu"; src: url(../../site/fonts/gemunu-libre-latin-wght-normal.woff2) format("woff2"); font-weight: 200 800; }
+  @font-face { font-family: "Gemunu"; src: url(../../site/fonts/gemunu-libre-sinhala-wght-normal.woff2) format("woff2"); font-weight: 200 800; unicode-range: U+0D81-0DF4, U+200C-200D; }
+  @font-face { font-family: "Anek"; src: url(../../site/fonts/anek-latin-latin-standard-normal.woff2) format("woff2"); font-weight: 100 800; font-stretch: 75% 125%; }
+  @font-face { font-family: "Anek Tamil"; src: url(../../site/fonts/anek-tamil-tamil-standard-normal.woff2) format("woff2"); font-weight: 100 800; font-stretch: 75% 125%; }
+  :root { --night: #141012; --night-2: #1D171A; --paper: #F3EBD8; --paper-2: #E7DAC0; --muted: #B8AC97; --amber: #FFAE2B; --tape: #D3271F; --buff: #D9B87A; --green: #36D86C; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body { position: relative; background: var(--night); color: var(--paper); font-family: "Anek", system-ui, sans-serif; }
+  body::before { content: ""; position: absolute; inset: 0;
+    background: radial-gradient(900px 520px at 88% 30%, rgba(255, 174, 43, .14), transparent 62%), radial-gradient(700px 400px at 0% 110%, rgba(211, 39, 31, .16), transparent 60%); }
+  .copy { position: absolute; left: 72px; top: 64px; width: 690px; }
+  .logo { font-family: "Gemunu"; font-weight: 800; font-size: 120px; line-height: .78; letter-spacing: -0.01em; }
+  .logo b { color: var(--amber); }
+  h1 { margin-top: 46px; font-family: "Gemunu"; font-weight: 800; font-size: 88px; line-height: .9; letter-spacing: -0.005em; }
+  h1 span { color: var(--amber); }
+  p { margin-top: 26px; font-size: 29px; line-height: 1.32; color: var(--paper-2); max-width: 34ch; text-wrap: pretty; }
+  .langs { position: absolute; left: 72px; bottom: 50px; display: flex; gap: 26px; align-items: baseline; color: var(--muted); font-size: 24px; }
+  .langs .si { font-family: "Gemunu"; font-weight: 700; font-size: 30px; }
+  .langs .ta { font-family: "Anek Tamil"; font-weight: 600; }
+  /* the file with stamps */
+  .file { position: absolute; right: 70px; top: 92px; width: 330px; height: 430px; border-radius: 10px; transform: rotate(5deg);
+    background: linear-gradient(160deg, #E4C68C, var(--buff) 60%, #C9A464); box-shadow: 0 30px 60px rgba(0,0,0,.5); }
+  .file::before { content: ""; position: absolute; left: 0; right: 0; top: 46%; height: 26px; background: var(--tape); box-shadow: 0 2px 0 rgba(0,0,0,.15); }
+  .file::after { content: ""; position: absolute; top: 0; bottom: 0; left: 58%; width: 26px; background: var(--tape); }
+  .fl { position: absolute; left: 28px; right: 28px; height: 3px; background: rgba(69, 40, 154, .22); }
+  .stamp { position: absolute; z-index: 2; white-space: nowrap; padding: 8px 16px; border: 5px solid currentColor; border-radius: 8px; font-family: "Gemunu"; font-weight: 800; font-size: 38px; line-height: 1; letter-spacing: .04em; background: rgba(228, 198, 140, .92); }
+  .s1 { left: 22px; top: 78px; color: #45289A; transform: rotate(-12deg); }
+  .s2 { left: 26px; top: 236px; color: #9E1C16; transform: rotate(8deg); }
+  .fixed { position: absolute; right: 40px; bottom: 58px; transform: rotate(-9deg); padding: 10px 22px; border: 6px solid var(--green); border-radius: 10px; color: var(--green);
+    font-family: "Gemunu"; font-weight: 800; font-size: 62px; line-height: 1; letter-spacing: .05em; background: rgba(20, 16, 18, .86); box-shadow: 0 16px 40px rgba(0,0,0,.5); }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <div class="logo">aiyo<b>!</b></div>
+    <h1>Public problems, <span>made public.</span></h1>
+    <p>Broken roads. No water. Slow offices. Tell us, and we post it and stay on it until it’s fixed.</p>
+  </div>
+  <div class="langs"><span class="si" lang="si">අයියෝ!</span><span class="ta" lang="ta">ஐயோ!</span><span>Sri Lanka</span></div>
+  <div class="file" aria-hidden="true">
+    <i class="fl" style="top:40px"></i><i class="fl" style="top:58px;right:120px"></i>
+    <i class="fl" style="top:380px"></i><i class="fl" style="top:398px;right:150px"></i>
+    <span class="stamp s1">PENDING</span>
+    <span class="stamp s2">NO ANSWER</span>
+  </div>
+  <div class="fixed">FIXED</div>
+</body>
+</html>

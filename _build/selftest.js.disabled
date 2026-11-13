@@ -1,0 +1,26 @@
+// TEMPORARY setup check: GET /api/selftest?clean=1
+// Finds only the setup test complaints (text starting "SETUP TEST" or "SELFTEST"), confirms their files are in
+// storage, then deletes the files and the rows. Never returns keys or real complaint data. Remove after use.
+export async function onRequestGet({ request, env }) {
+  if (new URL(request.url).searchParams.get('clean') !== '1') return new Response('{}', { headers: { 'content-type': 'application/json' } });
+  const k = (env.SUPABASE_SECRET_KEY || '').trim();
+  const h = { apikey: k, 'content-type': 'application/json' };
+  const out = { tests: [] };
+  const r = await fetch(`${env.SUPABASE_URL}/rest/v1/complaints?select=id,what&or=(what.like.SETUP%20TEST*,what.like.SELFTEST*)`, { headers: h });
+  const rows = r.ok ? await r.json() : [];
+  for (const row of rows) {
+    const t = { ref: row.id.replace(/-/g, '').slice(0, 8).toUpperCase(), files_in_storage: [], files_deleted: 0 };
+    const l = await env.COMPLAINTS.list({ prefix: 'complaints/' });
+    for (const o of l.objects.filter((o) => o.key.includes(row.id))) {
+      t.files_in_storage.push({ key: o.key.split('/').slice(-1)[0], bytes: o.size });
+      await env.COMPLAINTS.delete(o.key);
+      t.files_deleted++;
+    }
+    const d = await fetch(`${env.SUPABASE_URL}/rest/v1/complaints?id=eq.${row.id}`, { method: 'DELETE', headers: h });
+    t.row_deleted = d.status === 204;
+    out.tests.push(t);
+  }
+  const after = await env.COMPLAINTS.list({ limit: 5 });
+  out.storage_files_left = after.objects.length;
+  return new Response(JSON.stringify(out, null, 1), { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+}

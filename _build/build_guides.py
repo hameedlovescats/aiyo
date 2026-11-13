@@ -215,6 +215,20 @@ TPL = open(os.path.join(HERE, 'guide_template.html'), encoding='utf-8').read()
 def src_label(s):
     return 'People’s post' if s['type'] in ('reddit', 'quora', 'youtube') else ('Official PDF' if s['type'] == 'official_pdf' else 'Official page')
 
+def jsonld(x, desc):
+    """Structured data: lets Google and AI assistants read the guide as steps, with what to bring."""
+    url = '%SITE%/guides/' + x['slug']
+    graph = [{'@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': 'Guides', 'item': '%SITE%/guides'},
+        {'@type': 'ListItem', 'position': 2, 'name': CATNAME[x['cat']], 'item': '%SITE%/guides#gx-' + x['cat']},
+        {'@type': 'ListItem', 'position': 3, 'name': x['name'], 'item': url}]}]
+    if x['state'] != 'recheck' and x['steps']:
+        graph.append({'@type': 'HowTo', 'name': x['name'], 'description': desc, 'url': url,
+                      'supply': [{'@type': 'HowToSupply', 'name': b} for b in x['bring']],
+                      'step': [{'@type': 'HowToStep', 'position': i + 1, 'text': t} for i, (t, _) in enumerate(x['steps'])]})
+    data = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False).replace('</', '<\\/')
+    return '<script type="application/ld+json">' + data + '</script>'
+
 def guide_page(x, prev, nxt):
     if x['state'] == 'recheck':
         state = '<p class="gd-state is-hold"><i></i>On hold. The official pages give different answers for this one, so we’re checking before we show the steps.</p>'
@@ -248,8 +262,9 @@ def guide_page(x, prev, nxt):
             return '<span></span>'
         return (f'<a class="gd-pn gd-{rel}" href="{y["slug"]}.html"><small>{"Previous" if rel == "prev" else "Next"} in '
                 f'{e(CATNAME[y["cat"]])}</small><b>{e(y["name"])}</b></a>')
+    desc = f'{x["name"]}: what to bring and the steps, from the official {x["office"]} page.'
     rep = {
-        'TITLE': e(x['name']), 'DESC': e(f'{x["name"]}: what to bring and the steps, from the official {x["office"]} page.'),
+        'TITLE': e(x['name']), 'DESC': e(desc), 'SLUG': x['slug'], 'JSONLD': jsonld(x, desc),
         'VER': VER, 'CAT': x['cat'], 'CATNAME': e(CATNAME[x['cat']]), 'OFFICE': e(x['office']), 'NAME': e(x['name']),
         'WHO': who, 'STATE': state, 'STEPS': steps, 'BRING': bring, 'WATCH': watch, 'SOURCES': srcs,
         'PREV': pn(prev, 'prev'), 'NEXT': pn(nxt, 'next'),
@@ -268,4 +283,17 @@ for x in guides:
     prev = same[j - 1] if j > 0 else None
     nxt = same[j + 1] if j + 1 < len(same) else None
     open(os.path.join(gdir, x['slug'] + '.html'), 'w', encoding='utf-8', newline='\n').write(guide_page(x, prev, nxt))
-print('wrote guides.html list and', N, 'guide pages to', gdir)
+# ---------- the app's copy of every guide (v021): the app keeps it on the phone, so guides work offline ----------
+def app_guide(x):
+    steps = [] if x['state'] == 'recheck' else [
+        [t, domain(reg[s]['url']) if s in reg else None, reg[s]['url'] if s in reg else None] for t, s in x['steps']]
+    return {'id': x['slug'], 'name': x['name'], 'cat': x['cat'], 'office': x['office'], 'short': short(x['office']),
+            'who': x['who'], 'state': x['state'], 'bring': x['bring'], 'steps': steps, 'watch': x['watch'],
+            'src': [[tidy(reg[s]['title']), reg[s]['url'], src_label(reg[s])] for s in x['src']]}
+adir = os.path.join(SITE, 'app')
+os.makedirs(adir, exist_ok=True)
+with open(os.path.join(adir, 'guides.json'), 'w', encoding='utf-8', newline='\n') as fh:
+    json.dump({'checked': CHECKED, 'cats': [[c, n, counts[c]] for c, n in CATS if counts[c]], 'keys': KEYS,
+               'popular': [[byid[i]['slug'], task] for i, task in POPULAR if i in byid],
+               'guides': [app_guide(x) for x in guides]}, fh, ensure_ascii=False, separators=(',', ':'))
+print('wrote guides.html list and', N, 'guide pages to', gdir, '+ app/guides.json')

@@ -789,7 +789,7 @@
       st.coast = 0;
       dists.forEach((d) => { d.v = 0; });
       dots.forEach((d) => { d.s = 0; });
-      gsap.set('.st-0 > *', { opacity: 0, y: 26 });
+      gsap.set('.st-0 > :not(h1)', { opacity: 0, y: 26 });
       root.classList.remove('loading');
       map1.kick(4800);
 
@@ -798,7 +798,7 @@
       intro.to(st, { coast: 1, duration: 2.4, ease: 'power2.inOut' })
         .to(dists, { v: 1, duration: .9, stagger: .025 }, 1.2)
         .to(dots, { s: 1, duration: .45, ease: 'back.out(3)', stagger: { each: .012, from: 'random' } }, 1.7)
-        .to('.st-0 > *', { opacity: 1, y: 0, duration: .9, ease: 'power3.out', stagger: .14 }, .5);
+        .to('.st-0 > :not(h1)', { opacity: 1, y: 0, duration: .9, ease: 'power3.out', stagger: .14 }, .5);
 
       const steps = $$('.st');
       const swap = (tl, from, to, at) => {
@@ -1049,7 +1049,7 @@
     });
   }
 
-  /* ---------- the complaint form (preview: nothing leaves this computer) ---------- */
+  /* ---------- the complaint form: sends to /api/complaint (Cloudflare), with a Turnstile bot check ---------- */
   const form = $('[data-cform]');
   if (form) {
     const what = $('#f-what', form);
@@ -1121,15 +1121,85 @@
       recLabel.textContent = 'Record a voice note instead'; recTime.textContent = '';
     });
 
-    form.addEventListener('submit', (e) => {
+    // bot check (Cloudflare Turnstile). On this laptop's preview it uses Cloudflare's always-pass test key.
+    const tsBox = $('[data-turnstile]', form);
+    const LOCAL = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+    let tsId = null;
+    const tsRender = () => {
+      if (!tsBox || !window.turnstile || tsId !== null) return;
+      tsId = window.turnstile.render(tsBox, {
+        sitekey: LOCAL ? '1x00000000000000000000AA' : window.AIYO_TURNSTILE_KEY,
+        theme: 'dark', size: 'flexible', 'response-field-name': 'cf-turnstile-response',
+      });
+    };
+    window.aiyoTurnstileReady = tsRender;
+    // The bot check is heavy (about 1.5 MB), so it loads only when the form comes near the screen
+    // or someone starts filling it in, not with the rest of the page.
+    const tsLoad = () => {
+      if (!tsBox || document.querySelector('script[data-ts]')) return;
+      const s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=aiyoTurnstileReady';
+      s.async = true; s.defer = true; s.dataset.ts = '1';
+      document.head.appendChild(s);
+    };
+    if (tsBox) {
+      if ('IntersectionObserver' in window) {
+        const tsIO = new IntersectionObserver((en) => { if (en.some((x) => x.isIntersecting)) { tsIO.disconnect(); tsLoad(); } }, { rootMargin: '900px 0px' });
+        tsIO.observe(form);
+      } else tsLoad();
+      form.addEventListener('focusin', tsLoad, { once: true });
+      form.addEventListener('pointerdown', tsLoad, { once: true });
+    }
+
+    const sendBtn = $('[data-send]', form);
+    const doneTitle = $('[data-done-title]', form), doneText = $('[data-done-text]', form);
+    let sending = false;
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (sending) return;
       stopRec();
       let msg = '';
       if (!what.value.trim() && !voice) msg = 'Tell us what happened: type it or record a voice note.';
+      else if (what.value.trim() && what.value.trim().length < 10 && !voice) msg = 'Tell us a little more: at least a sentence.';
       else if (!$('[data-true]', form).checked) msg = 'Please tick the box to confirm it’s true.';
+      else if (files.length > 6) msg = 'Please attach up to 6 files.';
+      else if (files.reduce((a, f) => a + f.size, voice ? voice.size : 0) > 90 * 1048576) msg = 'That’s too much to send at once. Keep attachments under 90 MB in total.';
       err.hidden = !msg; err.textContent = msg;
-      done.hidden = !!msg;
+      done.hidden = true;
       if (msg) { (what.value.trim() || voice ? $('[data-true]', form) : what).focus(); return; }
+
+      const fd = new FormData(form);
+      fd.delete('proof');
+      files.forEach((f) => fd.append('proof', f, f.name));
+      if (voice) fd.append('voice', voice, 'voice-note.' + ((voice.type.split('/')[1] || 'webm').split(';')[0]));
+      sending = true;
+      sendBtn.disabled = true;
+      const label = sendBtn.textContent;
+      sendBtn.textContent = 'Sending…';
+      let out = null;
+      try {
+        const r = await fetch('/api/complaint', { method: 'POST', body: fd });
+        out = await r.json().catch(() => null);
+        if (!r.ok || !out || !out.ok) throw new Error((out && out.error) || (r.status === 404 || r.status === 501 ? 'Sending only works on the live site, not this preview.' : 'Something went wrong. Please try again.'));
+      } catch (ex) {
+        err.textContent = ex && ex.message && !/fetch|network/i.test(ex.message) ? ex.message : 'No connection. Check your internet and try again.';
+        err.hidden = false;
+        err.focus && err.focus();
+        out = null;
+      }
+      sending = false;
+      sendBtn.disabled = false;
+      sendBtn.textContent = label;
+      if (window.turnstile && tsId !== null) window.turnstile.reset(tsId);
+      if (!out) return;
+      doneTitle.textContent = 'Sent. Your reference is ' + out.ref + '.';
+      doneText.textContent = (out.failed ? out.failed + ' attachment' + (out.failed > 1 ? 's' : '') + ' didn’t upload, but your complaint was saved. ' : '')
+        + 'Our team checks every complaint before anything is posted. If you left a phone number or email, we’ll tell you when it’s live.';
+      done.hidden = false;
+      form.reset();
+      files = []; drawFiles();
+      if (voice) recDel.click();
+      done.focus({ preventScroll: true });
       done.scrollIntoView({ block: 'nearest', behavior: ANIM ? 'smooth' : 'auto' });
     });
   }

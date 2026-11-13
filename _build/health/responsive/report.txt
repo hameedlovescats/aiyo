@@ -1,0 +1,306 @@
+Responsiveness check of https://aiyo-lk.pages.dev — 2026-11-11T10:25
+160 findings
+## home @ small-phone 320x640
+  sticks out past the screen edge (14):
+    - b "25 districts." x -14..274 (screen 320)
+    - b "341 local councils." x -14..274 (screen 320)
+    - h2 "Something nobody’s fixing? Tell us." x 16..356 (screen 320)
+    - li "Sinhala, Tamil or English. Type it or sa" x 16..356 (screen 320)
+    - li "Photos, videos and documents help us che" x 16..356 (screen 320)
+    - li "Your name and number are never posted." x 16..356 (screen 320)
+    - li "We name the office, never a person." x 16..356 (screen 320)
+    - label.f-label "What happened?" x 36..336 (screen 320)
+  text under 12px (1):
+    - span.post-tag "Example" 11.52px
+  tap target under 32px (2):
+    - label.f-check "This is true, as far as I know." 300x28
+    - input "on" 22x22
+
+## guides @ small-phone 320x640
+  tap target under 32px (1):
+    - input "" 226x28
+
+## guide @ small-phone 320x640
+  tap target under 32px (4):
+    - a.gd-src "drp.gov.lk (opens in a new tab)" 75x29
+    - a "NIC FAQs (opens in a new tab)" 244x24
+    - a "NIC renewal question (opens in a new tab" 244x24
+    - a "Quora lost NIC advice (opens in a new ta" 244x24
+
+## guide-on-hold @ small-phone 320x640
+  tap target under 32px (1):
+    - a "Online tourist visa extension (opens in " 244x24
+
+## home @ small-phone 320x640 (reduced motion)
+  text under 12px (1):
+    - span.post-tag "Example" 11.52px
+  sticks out past the screen edge (14):
+    - h2 "Something nobody’s fixing? Tell us." x 16..356 (screen 320)
+    - li "Sinhala, Tamil or English. Type it or sa" x 16..356 (screen 320)
+    - li "Photos, videos and documents help us che" x 16..356 (screen 320)
+    - li "Your name and number are never posted." x 16..356 (screen 320)
+    - li "We name the office, never a person." x 16..356 (screen 320)
+    - label.f-label "What happened?" x 36..336 (screen 320)
+    - textarea "" x 36..336 (screen 320)
+    - p.f-hint "Speak in Sinhala, Tamil or English. We t" x 36..336 (screen 320)
+  tap target under 32px (2):
+    - label.f-check "This is true, as far as I know." 300x28
+    - input "on" 22x22
+
+## home @ android 360x780
+  sticks out past the screen edge (2):
+    - b "25 districts." x -14..314 (screen 360)
+    - b "341 local councils." x -14..314 (screen 360)
+  text under 12px (1):
+    - span.post-tag "Example" 11.52px
+  tap target under 32px (2):
+    - label.f-check "This is true, as far as I know." 300x28
+    - input "on" 22x22
+
+## guides @ android 360x780
+  tap target under 32px (1):
+    - input "" 266x28
+
+## guide @ android 360x780
+  tap target under 32px (4):
+    - a.gd-src "drp.gov.lk (opens in a new tab)" 75x29
+    - a "NIC FAQs (opens in a new tab)" 284x24
+    - a "NIC renewal question (opens in a new tab" 284x24
+    - a "Quora lost NIC advice (opens in a new ta" 284x24
+
+## guide-on-hold @ android 360x780
+  tap target under 32px (1):
+    - a "Online tourist visa extension (opens in " 284x24
+
+## home @ android 360x780 (reduced motion)
+  text under 12px (1):
+    - span.post-tag "Example" 11.52px
+  tap target under 32px (2):
+    - label.f-check "This is true, as far as I know." 300x28
+    - input "on" 22x22
+
+## home @ iphone 390x844
+  sticks out past the screen edge (2):
+    - b "25 districts." x -14..344 (screen 390)
+    - b "341 local councils." x -14..344 (screen 390)
+  text under 12px (1):
+    - span.post-tag "Example" 11.52px
+  tap target under 32px (2):
+    - label.f-check "This is true, as far as I know." 318x28
+    - input "on" 22x22
+
+## guides @ iphone 390x844
+  tap target under 32px (1):
+    - input "" 296x28
+
+## guide @ iphone 390x844
+  tap target under 32px (5):
+    - a.gd-src "drp.gov.lk (opens in a new tab)" 75x29
+    - a "NIC first issuance and other NIC service" 314x24
+    - a "NIC FAQs (opens in a new tab)" 314x24
+    - a "NIC renewal question (opens in a new tab" 314x24
+    - a "Quora lost NIC advice (opens in a new ta" 314x24
+
+## guide-on-hold @ iphone 390x844
+  tap target under 32px (2):
+    - a "Online tourist visa extension (opens in " 314x24
+    - a "Legacy online visa-extension instruction" 314x24
+
+## home @ iphone 390x844 (reduced motion)
+  text under 12px (1):
+    - span.post-tag "Example" 11.52px
+  tap target under 32px (2):
+    - label.f-check "This is true, as far as I know." 318x28
+    - input "on" 22x22
+
+## home @ big-phone 430x932
+  sticks out past the screen edge (2):
+    - b "25 districts." x -13..383 (screen 430)
+    - b "341 local councils." x -13..383 (screen 430)
+  text under 12px (1):
+    - span.post-tag "Example" 11.52px
+  tap target under 32px (2):
+    - label.f-check "This is true, as far as I know." 356x28
+    - input "on" 22x22
+
+## guides @ big-phone 430x932
+  tap target under 32px (1):
+    - input "" 334x28
+
+## guide @ big-phone 430x932
+  tap target under 32px (7):
+    - a.gd-src "drp.gov.lk (opens in a new tab)" 75x29
+    - a "NIC first issuance and other NIC service" 352x24
+    - a "NIC FAQs (opens in a new tab)" 352x24
+    - a "NIC renewal question (opens in a new tab" 352x24
+    - a "Quora lost NIC advice (opens in a new ta" 352x24
+    - a "DRP official public contact and inquiry " 352x24
+    - a "DRP homepage and provincial office summa" 352x24
+
+## guide-on-hold @ big-phone 430x932
+  tap target under 32px (2):
+    - a "Online tourist visa extension (opens in " 352x24
+    - a "Legacy online visa-extension instruction" 352x24
+
+## home @ big-phone 430x932 (reduced motion)
+  text under 12px (1):
+    - span.post-tag "Example" 11.52px
+  tap target under 32px (2):
+    - label.f-check "This is true, as far as I know." 356x28
+    - input "on" 22x22
+
+## home @ phone-landscape 844x390
+  text under 12px (1):
+    - span.post-tag "Example" 11.52px
+
+## guides @ phone-landscape 844x390
+  tap target under 32px (1):
+    - input "" 358x28
+
+## guide @ phone-landscape 844x390
+  tap target under 32px (7):
+    - a.gd-src "drp.gov.lk (opens in a new tab)" 75x29
+    - a "NIC first issuance and other NIC service" 733x24
+    - a "NIC FAQs (opens in a new tab)" 733x24
+    - a "NIC renewal question (opens in a new tab" 733x24
+    - a "Quora lost NIC advice (opens in a new ta" 733x24
+    - a "DRP official public contact and inquiry " 733x24
+    - a "DRP homepage and provincial office summa" 733x24
+
+## guide-on-hold @ phone-landscape 844x390
+  tap target under 32px (2):
+    - a "Online tourist visa extension (opens in " 733x24
+    - a "Legacy online visa-extension instruction" 733x24
+
+## home @ phone-landscape 844x390 (reduced motion)
+  text under 12px (1):
+    - span.post-tag "Example" 11.52px
+  tap target under 32px (2):
+    - label.f-check "This is true, as far as I know." 736x28
+    - input "on" 22x22
+
+## home @ tablet 768x1024
+  text under 12px (1):
+    - span.post-tag "Example" 11.52px
+  tap target under 32px (2):
+    - label.f-check "This is true, as far as I know." 667x28
+    - input "on" 22x22
+
+## guides @ tablet 768x1024
+  tap target under 32px (1):
+    - input "" 358x28
+
+## guide @ tablet 768x1024
+  tap target under 32px (7):
+    - a.gd-src "drp.gov.lk (opens in a new tab)" 75x29
+    - a "NIC first issuance and other NIC service" 663x24
+    - a "NIC FAQs (opens in a new tab)" 663x24
+    - a "NIC renewal question (opens in a new tab" 663x24
+    - a "Quora lost NIC advice (opens in a new ta" 663x24
+    - a "DRP official public contact and inquiry " 663x24
+    - a "DRP homepage and provincial office summa" 663x24
+
+## guide-on-hold @ tablet 768x1024
+  tap target under 32px (2):
+    - a "Online tourist visa extension (opens in " 663x24
+    - a "Legacy online visa-extension instruction" 663x24
+
+## home @ tablet 768x1024 (reduced motion)
+  text under 12px (1):
+    - span.post-tag "Example" 11.52px
+  tap target under 32px (2):
+    - label.f-check "This is true, as far as I know." 667x28
+    - input "on" 22x22
+
+## home @ tablet-landscape 1024x768
+  text under 12px (1):
+    - span.post-tag "Example" 11.52px
+  tap target under 32px (2):
+    - label.f-check "This is true, as far as I know." 307x28
+    - input "on" 22x22
+
+## guides @ tablet-landscape 1024x768
+  tap target under 32px (1):
+    - input "" 358x29
+
+## guide @ tablet-landscape 1024x768
+  tap target under 32px (4):
+    - a.gd-src "drp.gov.lk (opens in a new tab)" 75x29
+    - a "NIC FAQs (opens in a new tab)" 294x25
+    - a "NIC renewal question (opens in a new tab" 294x25
+    - a "Quora lost NIC advice (opens in a new ta" 294x25
+
+## guide-on-hold @ tablet-landscape 1024x768
+  tap target under 32px (1):
+    - a "Online tourist visa extension (opens in " 294x25
+
+## home @ tablet-landscape 1024x768 (reduced motion)
+  text under 12px (1):
+    - span.post-tag "Example" 11.52px
+  tap target under 32px (2):
+    - label.f-check "This is true, as far as I know." 307x28
+    - input "on" 22x22
+
+## home @ laptop 1280x800
+  text under 12px (1):
+    - span.post-tag "Example" 11.52px
+  tap target under 32px (2):
+    - label.f-check "This is true, as far as I know." 385x28
+    - input "on" 22x22
+
+## guides @ laptop 1280x800
+  tap target under 32px (1):
+    - input "" 358x29
+
+## guide @ laptop 1280x800
+  tap target under 32px (6):
+    - a.gd-src "drp.gov.lk (opens in a new tab)" 75x29
+    - a "NIC first issuance and other NIC service" 363x25
+    - a "NIC FAQs (opens in a new tab)" 363x25
+    - a "NIC renewal question (opens in a new tab" 363x25
+    - a "Quora lost NIC advice (opens in a new ta" 363x25
+    - a "DRP official public contact and inquiry " 363x25
+
+## guide-on-hold @ laptop 1280x800
+  tap target under 32px (2):
+    - a "Online tourist visa extension (opens in " 363x25
+    - a "Legacy online visa-extension instruction" 363x25
+
+## home @ laptop 1280x800 (reduced motion)
+  text under 12px (1):
+    - span.post-tag "Example" 11.52px
+  tap target under 32px (2):
+    - label.f-check "This is true, as far as I know." 385x28
+    - input "on" 22x22
+
+## home @ desktop 1920x1080
+  text under 12px (1):
+    - span.post-tag "Example" 11.52px
+  tap target under 32px (2):
+    - label.f-check "This is true, as far as I know." 625x28
+    - input "on" 22x22
+
+## guides @ desktop 1920x1080
+  tap target under 32px (1):
+    - input "" 358x29
+
+## guide @ desktop 1920x1080
+  tap target under 32px (6):
+    - a.gd-src "drp.gov.lk (opens in a new tab)" 75x29
+    - a "NIC first issuance and other NIC service" 349x25
+    - a "NIC FAQs (opens in a new tab)" 349x25
+    - a "NIC renewal question (opens in a new tab" 349x25
+    - a "Quora lost NIC advice (opens in a new ta" 349x25
+    - a "DRP official public contact and inquiry " 349x25
+
+## guide-on-hold @ desktop 1920x1080
+  tap target under 32px (2):
+    - a "Online tourist visa extension (opens in " 349x25
+    - a "Legacy online visa-extension instruction" 349x25
+
+## home @ desktop 1920x1080 (reduced motion)
+  text under 12px (1):
+    - span.post-tag "Example" 11.52px
+  tap target under 32px (2):
+    - label.f-check "This is true, as far as I know." 625x28
+    - input "on" 22x22

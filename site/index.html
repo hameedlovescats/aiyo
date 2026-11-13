@@ -3,13 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>aiyo! — Public problems, made public</title>
+<script>if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) location.replace('/app/');</script>
+<title>aiyo! - Public problems, made public</title>
 <meta name="description" content="Broken roads, no water, garbage, slow offices. In Sri Lanka most complaints disappear. aiyo posts them where everyone can see, and keeps posting until they’re fixed.">
 <meta name="theme-color" content="#141012">
+<meta name="google-site-verification" content="oOv6yHi0KRW8txo-Y4yJoxotPRFDqHCOAXRbwoWpiSQ">
+<link rel="canonical" href="%SITE%/">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="aiyo!">
+<meta property="og:title" content="aiyo! - Public problems, made public">
+<meta property="og:description" content="Broken roads, no water, garbage, slow offices. In Sri Lanka most complaints disappear. aiyo posts them where everyone can see, and keeps posting until they’re fixed.">
+<meta property="og:url" content="%SITE%/">
+<meta property="og:image" content="%SITE%/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="aiyo! Public problems, made public.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"%SITE%/#org","name":"aiyo!","alternateName":["aiyo","aiyo Sri Lanka"],"url":"%SITE%/","logo":{"@type":"ImageObject","url":"%SITE%/icon-512.png","width":512,"height":512},"email":"buildsbyhameed+aiyo@gmail.com","description":"aiyo! posts public complaints from Sri Lanka where everyone can see them, and keeps posting until they are fixed.","areaServed":{"@type":"Country","name":"Sri Lanka"},"sameAs":["https://www.instagram.com/aiyoo.lk/","https://www.tiktok.com/@aiyoo.lk","https://www.facebook.com/profile.php?id=61596390873628"]},{"@type":"WebSite","@id":"%SITE%/#website","name":"aiyo!","alternateName":["aiyo","aiyo Sri Lanka","aiyo lk"],"url":"%SITE%/","inLanguage":"en","publisher":{"@id":"%SITE%/#org"}}]}</script>
+<meta name="application-name" content="aiyo!">
+<meta name="apple-mobile-web-app-title" content="aiyo!">
 <link rel="preload" href="fonts/gemunu-libre-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/gemunu-libre-sinhala-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/anek-latin-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=011">
+<link rel="preload" href="fonts/gemunu-sinhala-sub.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/anek-latin-trim.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=023">
 <script>
   // Animated mode only when motion is allowed. Without JS or with reduced motion, the page renders as a static story.
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim', 'loading');
@@ -42,7 +62,8 @@
     <a href="#story">The story</a>
     <a href="#why">Why nothing changes</a>
     <a href="#how">How it works</a>
-    <a class="nav-page" href="guides.html">Guides<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></a>
+    <a href="guides.html">Guides</a>
+    <a class="nav-app" href="/app/">Open the app<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></a>
   </nav>
   <div class="hdr-right">
     <a class="btn btn-amber hdr-cta" href="#send">Send a complaint</a>
@@ -56,6 +77,7 @@
     <a href="#why">Why nothing changes</a>
     <a href="#how">How it works</a>
     <a href="guides.html">Guides →</a>
+    <a class="sheet-app" href="/app/">Open the app →</a>
     <a class="btn btn-amber" href="#send">Send a complaint</a>
   </nav>
 </div>
@@ -92,7 +114,8 @@
       </div>
       <div class="st st-3 moment">
         <p class="m-place">Kandy</p>
-        <p class="m-line">No water for five days. No notice. No answer on the phone.</p>
+        <p class="m-big">No water for five days.</p>
+        <p class="m-line">No notice. No answer on the phone.</p>
       </div>
       <div class="st st-4 moment">
         <p class="m-place">Jaffna</p>
@@ -396,11 +419,13 @@
 
       <label class="f-check"><input type="checkbox" name="true" data-true> <span>This is true, as far as I know.</span></label>
 
+      <div class="f-bot" data-turnstile role="group" aria-label="Quick check that you're not a bot"></div>
+      <p class="f-legal">By sending, you agree to our <a href="terms.html">terms</a>. Our <a href="privacy.html">privacy page</a> explains what we keep and for how long.</p>
       <p class="f-error" data-f-error role="alert" hidden></p>
-      <button class="btn btn-amber btn-big" type="submit">Send complaint</button>
-      <div class="f-done" data-f-done role="status" hidden>
-        <b>Preview only. Nothing was sent.</b>
-        <span>When aiyo launches, this goes to our team. We check it before anything is posted, and tell you when it’s live.</span>
+      <button class="btn btn-amber btn-big" type="submit" data-send>Send complaint</button>
+      <div class="f-done" data-f-done role="status" tabindex="-1" hidden>
+        <b data-done-title>Sent. Thank you.</b>
+        <span data-done-text>Our team checks every complaint before anything is posted. If you left a phone number or email, we’ll tell you when it’s live.</span>
       </div>
     </form>
   </div>
@@ -416,15 +441,17 @@
   </div>
   <div class="foot-row">
     <p>aiyo is independent. It isn’t a government service and doesn’t replace an official complaint. We check what we post, name offices rather than people, and never post who complained.</p>
-    <p class="foot-small">Sinhala and Tamil versions of this site are coming. District map: geoBoundaries (CC BY 4.0). © 2026 aiyo.</p>
+    <div class="foot-small"><p>Sinhala and Tamil versions of this site are coming. District map: geoBoundaries (CC BY 4.0). © 2026 aiyo.</p><nav class="foot-links" aria-label="About aiyo"><a href="/app/">Open the app</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:buildsbyhameed+aiyo@gmail.com">Contact us</a><a href="https://www.instagram.com/aiyoo.lk/" rel="me noopener" target="_blank">Instagram</a><a href="https://www.tiktok.com/@aiyoo.lk" rel="me noopener" target="_blank">TikTok</a><a href="https://www.facebook.com/profile.php?id=61596390873628" rel="me noopener" target="_blank">Facebook</a></nav></div>
   </div>
 </footer>
 
 
-<script src="vendor/gsap.min.js"></script>
-<script src="vendor/ScrollTrigger.min.js"></script>
-<script src="vendor/lenis.min.js"></script>
-<script src="map.js?v=011"></script>
-<script src="app.js?v=011"></script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="map.js?v=019" defer></script>
+<script>window.AIYO_TURNSTILE_KEY = "0x4AAAAAAF8cNb5vQs59N7nf";</script>
+<script src="app.js?v=019" defer></script>
+<script src="consent.js?v=019" defer></script>
 </body>
 </html>

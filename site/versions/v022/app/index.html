@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>aiyo!</title>
+<meta name="description" content="The aiyo! app: report a public problem in Sri Lanka in a minute, keep track of what you sent, and read 104 guides offline.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#141012">
+<meta name="application-name" content="aiyo!">
+<meta name="apple-mobile-web-app-title" content="aiyo!">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="app-icon-180.png">
+<link rel="preload" href="/fonts/gemunu-libre-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/anek-latin-trim.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css?v=022">
+<script>
+  // pick the saved look and language before anything is drawn, so the screen never flashes
+  (function () {
+    try {
+      var s = JSON.parse(localStorage.getItem('aiyo.settings') || '{}'), d = document.documentElement;
+      var th = s.theme === 'auto' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'paper' : 'night') : (s.theme || 'night');
+      d.dataset.theme = th;
+      if (s.lang) d.lang = s.lang;
+      if (th === 'paper') document.querySelector('meta[name="theme-color"]').content = '#F6F0E4';
+    } catch (e) { /* first visit */ }
+  })();
+</script>
+</head>
+<body>
+<div class="app" id="app" aria-live="off"></div>
+<noscript><div style="padding:24px;font:500 17px/1.5 system-ui;color:#F3EBDD;background:#141012;min-height:100vh">The aiyo! app needs JavaScript. You can still use the website: <a style="color:#FFAE2B" href="/">aiyo-lk.pages.dev</a></div></noscript>
+<script src="i18n.js?v=022" defer></script>
+<script src="app.js?v=022" defer></script>
+</body>
+</html>
