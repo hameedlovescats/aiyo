@@ -272,3 +272,8 @@ Meta Pixel 1160409472991011 switched on in consent.js (loads only after Accept, 
 - The quick complaint slip opens in the middle of the screen over a dimmed page; click outside, the x, or Escape to close.
 - Notes: _build\v028-notes.md
 
+
+## v029 - 2026-11-13  No outline round the logo
+- The outline and the line running round the logo are gone; the logo looks as it did in v027. The ! still shouts and opens the slip in the middle of the screen.
+- Notes: _build\v029-notes.md
+

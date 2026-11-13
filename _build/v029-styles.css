@@ -1,0 +1,20 @@
+
+
+/* =========================================================
+   v029: no outline round the logo (and no line running round it). The logo looks as it did before v028;
+   its "!" still shouts and still opens the slip in the middle of the screen.
+   ========================================================= */
+.logo-wrap { background: none; }
+.logo-ring { display: none; }
+.logo-wrap .logo { padding: 6px 0 6px 2px; }
+.logo-fab { padding: 6px 2px 6px 0; }
+.logo-fab::before { inset: -8px -12px -10px -6px; border-radius: 12px; }
+.logo-wrap .logo:focus-visible::before { inset: -2px -4px; border-radius: 8px; }
+@media (max-width: 899px) {
+  .logo-wrap .logo { padding: 6px 0 6px 2px; }
+  .logo-fab { padding: 6px 2px 6px 0; }
+}
+@media (max-width: 899px) and (max-height: 540px), (max-width: 599px) {
+  .logo-wrap .logo { padding: 6px 0 6px 2px; }
+  .logo-fab { padding: 6px 2px 6px 0; }
+}
