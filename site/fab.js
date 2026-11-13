@@ -1,7 +1,8 @@
-/* aiyo! v027: the logo is the button.
+/* aiyo! v028 (first built in v027): the logo is the button.
    The logo stays where it always is, in the header, which stays at the top of the screen as you scroll.
    "aiyo" still takes you to the home page (or back to the top on the home page). Its "!" is now a button:
-   it gives a small shout every few seconds, and tapping it drops the quick complaint slip down from the header.
+   a line runs round the logo's outline and the "!" gives a small shout once a lap. Tapping it opens the quick
+   complaint slip in the middle of the screen; tapping outside it, the ×, or Escape closes it.
    The slip sends to the same place as the full form (/api/complaint), with the same bot check. */
 (() => {
   'use strict';
@@ -29,13 +30,33 @@
   fab.setAttribute('aria-label', 'Send a complaint');
   fab.innerHTML = '<i class="fab-bang" aria-hidden="true">!</i><span class="shout" aria-hidden="true"><b></b><b></b><b></b></span><span class="logo-tip" aria-hidden="true">Send a complaint</span>';
   lw.appendChild(fab);
+  // the outline round the logo, and the line that runs round it
+  const ring = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  ring.setAttribute('class', 'logo-ring');
+  ring.setAttribute('aria-hidden', 'true');
+  ring.setAttribute('focusable', 'false');
+  ring.innerHTML = '<rect class="lr-base" pathLength="100"/><rect class="lr-run" pathLength="100"/><rect class="lr-glow" pathLength="100"/>';
+  lw.prepend(ring);
+  const fitRing = () => {
+    const w = lw.offsetWidth, h = lw.offsetHeight;
+    if (!w || !h) return;
+    ring.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    ring.querySelectorAll('rect').forEach((r) => {
+      r.setAttribute('x', 0.75); r.setAttribute('y', 0.75); r.setAttribute('width', w - 1.5); r.setAttribute('height', h - 1.5);
+      r.setAttribute('rx', (h - 1.5) / 2); r.setAttribute('ry', (h - 1.5) / 2);
+    });
+  };
+  fitRing();
+  if ('ResizeObserver' in window) new ResizeObserver(fitRing).observe(lw); else window.addEventListener('resize', fitRing);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitRing);
   // the home link keeps its name ("aiyo! — home"), so screen readers hear the same logo as before
 
   const wrap = document.createElement('div');
   wrap.className = 'fab-wrap';
   wrap.innerHTML = `
-<section class="slip" id="slip" role="dialog" aria-label="Send a complaint" data-lenis-prevent hidden>
-  <div class="slip-top"><span>Complaint slip</span><span data-slip-no>One minute</span></div>
+<div class="slip-back" data-slip-back hidden></div>
+<section class="slip" id="slip" role="dialog" aria-modal="true" aria-label="Send a complaint" data-lenis-prevent hidden>
+  <div class="slip-top"><span>Complaint slip</span><span class="slip-top-r"><span data-slip-no>One minute</span><button class="slip-x" type="button" data-slip-x aria-label="Close">×</button></span></div>
   <div class="slip-in">
     <h2 class="slip-h">What’s not getting fixed?</h2>
     <form class="cform slip-form" novalidate>
@@ -84,29 +105,45 @@
 
   /* ---------- the slip: open / close ---------- */
   const isOpen = () => !slip.hidden;
+  const back = $('[data-slip-back]');
+  const stopScroll = (e) => e.preventDefault();
   function open() {
     setMenuClosed();
     slip.hidden = false;
+    back.hidden = false;
     lw.classList.add('is-open');
     lw.classList.remove('is-hint');
     fab.setAttribute('aria-expanded', 'true');
-    fab.setAttribute('aria-label', 'Close');
-    bang.textContent = '×';
+    document.documentElement.classList.add('slip-on');
     botCheck();
     if (!done.hidden) done.focus({ preventScroll: true }); else what.focus({ preventScroll: true });
   }
   function close(refocus) {
     if (!isOpen()) return;
     slip.hidden = true;
+    back.hidden = true;
     lw.classList.remove('is-open');
     fab.setAttribute('aria-expanded', 'false');
-    fab.setAttribute('aria-label', 'Send a complaint');
-    bang.textContent = '!';
+    document.documentElement.classList.remove('slip-on');
     if (refocus) fab.focus({ preventScroll: true });
   }
   fab.addEventListener('click', () => (isOpen() ? close(false) : open()));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) close(true); });
-  document.addEventListener('pointerdown', (e) => { if (isOpen() && !wrap.contains(e.target) && !lw.contains(e.target) && !e.target.closest('.cc')) close(false); });
+  back.addEventListener('click', () => close(true));
+  back.addEventListener('wheel', stopScroll, { passive: false });
+  back.addEventListener('touchmove', stopScroll, { passive: false });
+  $('[data-slip-x]').addEventListener('click', () => close(true));
+  document.addEventListener('keydown', (e) => {
+    if (!isOpen()) return;
+    if (e.key === 'Escape') { close(true); return; }
+    // keep Tab inside the slip while it's open
+    if (e.key === 'Tab') {
+      const f = Array.from(slip.querySelectorAll('a[href], button:not([disabled]), input, textarea, summary, iframe')).filter((x) => x.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !slip.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (document.activeElement === last || !slip.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+    }
+  });
   $('[data-slip-full]').addEventListener('click', () => close(false));
   logo.addEventListener('click', () => close(false));
 

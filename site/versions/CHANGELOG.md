@@ -266,3 +266,9 @@ Meta Pixel 1160409472991011 switched on in consent.js (loads only after Accept, 
 - The separate corner button and the ?logo=1 trial are gone.
 - Notes: _build\v027-notes.md
 
+
+## v028 - 2026-11-13  Outline round the logo, slip in the middle
+- The header logo sits in an amber outline with a line running round it; the ! shouts as the line passes.
+- The quick complaint slip opens in the middle of the screen over a dimmed page; click outside, the x, or Escape to close.
+- Notes: _build\v028-notes.md
+
