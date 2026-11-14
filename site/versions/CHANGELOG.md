@@ -311,3 +311,6 @@ Meta Pixel 1160409472991011 switched on in consent.js (loads only after Accept, 
 ## v034 - 2026-11-14  Download section, logo back to the website
 - Website: new "Download" in every menu and a "Put aiyo! on your phone" section with step-by-step install for Android and iPhone/iPad, a QR code for computers, and "Your phone" marking on phones.
 - App: tapping the aiyo! logo now opens the website; Home still goes to the app's home.
+
+## v035 - 2026-11-14  Download on its own page
+- The install steps moved off the home page to their own page, /download. Every menu's "Download" opens it.

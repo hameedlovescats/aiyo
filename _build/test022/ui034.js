@@ -19,10 +19,12 @@ const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fails++
     const fits = await p.evaluate(() => { const h = document.querySelector('.hdr'); return h.scrollWidth <= h.clientWidth + 1 && document.documentElement.scrollWidth <= innerWidth + 1; });
     ok(fits, `desktop ${w}: the header fits`);
     await p.screenshot({ path: path.join(OUT, `site-header-${w}.png`), clip: { x: 0, y: 0, width: w, height: 90 } });
-    await p.click('.hdr .nav a[href="#download"]');
-    await p.waitForTimeout(800);
-    const top = await p.$eval('#download', (e) => Math.round(e.getBoundingClientRect().top));
-    ok(top > -5 && top < 140, `desktop ${w}: Download scrolls to the section (top ${top})`);
+    ok(!(await p.$('#download, .download')), `desktop ${w}: the home page has no Download section of its own`);
+    await p.click('.hdr .nav a[href="download.html"]');
+    await p.waitForLoadState('domcontentloaded');
+    await p.waitForTimeout(500);
+    ok(/\/download(\.html)?$/.test(new URL(p.url()).pathname) && (await p.textContent('h1')).includes('Put aiyo! on your phone'), `desktop ${w}: Download opens its own page`);
+    ok(await p.$eval('.hdr .nav a[aria-current="page"]', (a) => a.textContent.trim() === 'Download'), `desktop ${w}: the menu shows you are on Download`);
     await p.screenshot({ path: path.join(OUT, `site-download-${w}.png`) });
     ok(!(await p.$('.dl-card.is-you')), `desktop ${w}: no phone is marked on a computer`);
     ok(await p.isVisible('.dl-qr-svg'), `desktop ${w}: the QR code shows on a computer`);
@@ -30,7 +32,7 @@ const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fails++
   }
   for (const [name, dev] of [['android', devices['Pixel 7']], ['iphone', devices['iPhone 14']]]) {
     const p = await page({ ...dev, reducedMotion: 'reduce' });
-    await p.goto(B + '/#download');
+    await p.goto(B + '/download.html');
     await p.waitForTimeout(800);
     const first = await p.$eval('.dl-cards .dl-card', (c) => c.dataset.dl);
     const you = await p.$eval('.dl-card.is-you', (c) => c.dataset.dl).catch(() => '');
@@ -38,12 +40,10 @@ const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fails++
     ok(name !== 'iphone' || first === 'ios', `${name}: the iPhone steps come first on an iPhone`);
     ok(!(await p.isVisible('.dl-qr')), `${name}: no QR code on a phone`);
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${name}: no sideways scrolling`);
-    await p.$eval('#download', (e) => e.scrollIntoView());
-    await p.waitForTimeout(400);
     await p.screenshot({ path: path.join(OUT, `site-download-${name}.png`), fullPage: false });
     await p.click('.menu');
     await p.waitForTimeout(400);
-    ok(await p.isVisible('#sheet a[href="#download"]'), `${name}: Download is in the phone menu`);
+    ok(await p.isVisible('#sheet a[href="download.html"]'), `${name}: Download is in the phone menu`);
     ok(!p.errs.length, `${name}: no script errors ${p.errs.join(' | ')}`);
   }
   // the app: the aiyo! logo goes back to the website

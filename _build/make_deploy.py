@@ -19,7 +19,7 @@ LAUNCH = '--preview' not in sys.argv   # public by default since launch
 INDEXNOW = 'c1f8400e0e949d84a5ac46dd1aa50516'
 
 KEEP_FILES = ['index.html', 'guides.html', 'privacy.html', 'terms.html', 'styles.css', 'app.js', 'map.js', 'photo.svg',
-              'og.jpg', 'icon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'site.webmanifest', 'consent.js', 'fab.js', 'legal.js', 'correction.html', 'correction.js', 'about.html', 'evidence.js']
+              'og.jpg', 'icon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'site.webmanifest', 'consent.js', 'fab.js', 'legal.js', 'correction.html', 'correction.js', 'about.html', 'evidence.js', 'download.html']
 KEEP_DIRS = ['guides', 'fonts', 'vendor', 'app']
 
 if os.path.isdir(OUT):
@@ -48,7 +48,7 @@ for root, _, files in os.walk(OUT):
 # sitemap: every page, with the date it last changed
 def lastmod(p):
     return datetime.date.fromtimestamp(os.path.getmtime(p)).isoformat()
-urls = [('/', 'index.html'), ('/about', 'about.html'), ('/guides', 'guides.html'), ('/privacy', 'privacy.html'), ('/terms', 'terms.html'), ('/correction', 'correction.html')]
+urls = [('/', 'index.html'), ('/about', 'about.html'), ('/guides', 'guides.html'), ('/privacy', 'privacy.html'), ('/terms', 'terms.html'), ('/correction', 'correction.html'), ('/download', 'download.html')]
 gdir = os.path.join(OUT, 'guides')
 urls += [('/guides/' + f[:-5], os.path.join('guides', f)) for f in sorted(os.listdir(gdir), key=lambda n: int(''.join(c for c in n if c.isdigit()) or 0)) if f.endswith('.html')]
 write(INDEXNOW + '.txt', INDEXNOW)   # IndexNow key file (Bing and others)
