@@ -5,6 +5,7 @@
 // the checklist, and which photos may be shown. Every change is logged with the assessment.
 import { json, sameOrigin, currentUser, isTeam, rest, restJson, STATUSES, validRef } from '../../../../lib/auth.js';
 import { LEVELS, hamming, metres } from '../../../../lib/evidence.js';
+import { logActivity } from '../../../../lib/activity.js';
 
 const MEDIA = 'id,kind,r2_key,mime_type,size_bytes,gps_lat,gps_lng,taken_at,camera,software,in_app,sha256,dhash,evidence_level,meta,public';
 async function load(env, ref) {
@@ -38,7 +39,8 @@ async function duplicates(env, c) {
   return [...seen.values()].slice(0, 10);
 }
 
-export async function onRequestGet({ request, env, params }) {
+export async function onRequestGet(ctx) {
+  const { request, env, params } = ctx;
   const { user, cookies } = await currentUser(request, env);
   if (!isTeam(user)) return json({ error: 'Only the aiyo team can see this.' }, user ? 403 : 401, cookies);
   const ref = String(params.ref || '').toUpperCase();
@@ -56,6 +58,7 @@ export async function onRequestGet({ request, env, params }) {
     // how far the photo was taken from the other photos in the same complaint (a quick consistency check)
     return out;
   });
+  await logActivity(ctx, { user, action: 'team.complaint_opened', type: 'complaint', ref: c.ref, detail: { status: c.status } });
   const placed = media.filter((m) => typeof m.gps_lat === 'number');
   const spread = placed.length > 1 ? Math.round(Math.max(...placed.slice(1).map((m) => metres({ lat: placed[0].gps_lat, lng: placed[0].gps_lng }, { lat: m.gps_lat, lng: m.gps_lng })))) : null;
   return json({
@@ -73,7 +76,8 @@ export async function onRequestGet({ request, env, params }) {
 
 const txt = (v, n) => (typeof v === 'string' ? v.replace(/[\u0000-\u0008\u000b-\u001f]/g, ' ').trim().slice(0, n) : undefined);
 
-export async function onRequestPost({ request, env, params }) {
+export async function onRequestPost(ctx) {
+  const { request, env, params } = ctx;
   if (!sameOrigin(request)) return json({ error: 'Not allowed.' }, 403);
   const { user, cookies } = await currentUser(request, env);
   if (!isTeam(user)) return json({ error: 'Only the aiyo team can do this.' }, user ? 403 : 401, cookies);
@@ -140,6 +144,7 @@ export async function onRequestPost({ request, env, params }) {
     'Comment: ' + String(b.note || '').trim(),
   ].filter(Boolean).join(' | ').slice(0, 2000);
   const event = await rest(env, 'complaint_events', { method: 'POST', body: JSON.stringify({ complaint_id: c.id, status, note: auditNote, by_user: user.id }) });
+  await logActivity(ctx, { user, action: 'team.complaint_saved', type: 'complaint', ref, detail: { from: c.status, to: status, assessment, posted: status === 'posted' } });
   if (!event.ok) return json({ error: 'Status saved but the review event could not be logged. Escalate to an administrator.' }, 502, cookies);
   return json({ ok: true }, 200, cookies);
 }

@@ -47,8 +47,8 @@ async function report(p, type, text, district) {
   await step('earlier anonymous complaint linked to the account', async () => { await d.waitForTimeout(600); const db = await dbget(8022); const u = db.users[0]; const c = db.complaints.find((x) => x.ref === ref1); if (c.user_id !== u.id) throw new Error('not linked'); });
   await step('non-team cannot open team API', async () => { const r = await d.evaluate(() => fetch('/api/team/complaints').then((x) => x.status)); if (r !== 403) throw new Error(r); return r; });
   await fetch('http://localhost:8022/__role?email=hameed@test.lk&role=admin');
-  await step('admin sees Team in sidebar', async () => { await d.goto(d.base + '/app/#/home'); await d.reload(); await d.waitForSelector('a.tab[href="#/team"]', { timeout: 5000 }); });
-  await step('team queue + detail (split)', async () => { await d.click('a.tab[href="#/team"]'); await d.waitForSelector('.tm-detail', { timeout: 8000 }); await d.waitForSelector('.tm-media img'); await d.screenshot({ path: 'shots/d06-team.png' }); });
+  await step('admin sees Admin in sidebar', async () => { await d.goto(d.base + '/app/#/home'); await d.reload(); await d.waitForSelector('a.tab[href="#/admin"]', { timeout: 5000 }); });
+  await step('team queue + detail (split)', async () => { await d.goto(d.base + '/app/#/admin/complaints'); await d.waitForSelector('.tm-detail', { timeout: 8000 }); await d.waitForSelector('.tm-media img'); await d.screenshot({ path: 'shots/d06-team.png' }); });
   await step('team: posting without a corroborated review is refused on screen', async () => {
     await d.click('[data-act="tm-pick"][data-s="posted"]'); await d.click('[data-act="tm-save"]'); await d.waitForSelector('[data-tmerr]:not([hidden])');
     return d.textContent('[data-tmerr]'); });

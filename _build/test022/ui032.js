@@ -146,26 +146,13 @@ async function seedPost() {
     await p.waitForSelector('.rules-dont'); await p.screenshot({ path: SH + '/p07-rules.png', fullPage: true });
     const t = await p.textContent('.view'); if (!/CIABOC/.test(t) || !/legal claim/.test(t)) throw new Error(t.slice(0, 120));
   });
-  await step('Near me: 3D map draws (stand-in map style) and survives the posts loading', async () => {
-    await p.route('https://tiles.openfreemap.org/**', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ version: 8, sources: {}, glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf', layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#2a2226' } }] }) }));
-    await p.route('https://s3.amazonaws.com/**', (r) => r.fulfill({ status: 404, body: '' }));
+  await step('Near me: the island map shows the posted complaint as a dot (v033)', async () => {
     await p.goto(B + '/app/#/near'); await p.waitForSelector('.near');
-    await p.waitForSelector('.map3d canvas.maplibregl-canvas', { timeout: 25000 }); await p.waitForTimeout(2500);
-    const still = await p.$('.map3d canvas.maplibregl-canvas');
-    await p.screenshot({ path: SH + '/p08b-near3d.png' });
-    if (!still) throw new Error('map disappeared after posts loaded');
-    await p.unroute('https://tiles.openfreemap.org/**'); await p.unroute('https://s3.amazonaws.com/**');
-    return (await p.$$('.near .post-card')).length + ' posts listed';
-  });
-  await step('Near me: without map tiles it falls back to the district map', async () => {
-    await p.evaluate(() => { try { localStorage.removeItem('aiyo.mapMode'); } catch (e) {} });
-    await p.goto(B + '/app/#/near'); await p.waitForSelector('.near');
-    await p.waitForFunction(() => document.querySelector('.map3d canvas') || document.querySelector('.map-card svg') || /3D map needs/.test(document.body.innerText), null, { timeout: 25000 });
-    await p.waitForTimeout(1500);
+    await p.waitForSelector('.lkm-dot', { timeout: 15000 }); await p.waitForTimeout(900);
     await p.screenshot({ path: SH + '/p08-near.png', fullPage: true });
-    const hasCanvas = !!(await p.$('.map3d canvas')); const flat = !!(await p.$('.map-card'));
-    const posts = (await p.$$('.near .post-card')).length;
-    return `canvas:${hasCanvas} flat:${flat} posts:${posts}`;
+    const dots = (await p.$$('.lkm-dot')).length, posts = (await p.$$('.near .post-card')).length;
+    if (!dots) throw new Error('no dots');
+    return `dots:${dots} posts:${posts}`;
   });
   await step('Sinhala: tiles and feed in Sinhala, no raw keys', async () => {
     await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('aiyo.settings') || '{}'); s.lang = 'si'; localStorage.setItem('aiyo.settings', JSON.stringify(s)); });

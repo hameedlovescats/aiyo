@@ -12,7 +12,7 @@ const PORT = +(process.argv[2] || 8022);
 const SB = 'https://sb.test';
 
 /* ---------------- fake database ---------------- */
-const db = { users: [], profiles: [], complaints: [], complaint_contacts: [], complaint_media: [], complaint_events: [], rate_hits: [] };
+const db = { users: [], profiles: [], complaints: [], complaint_contacts: [], complaint_media: [], complaint_events: [], rate_hits: [], activity_log: [] };
 const sim = { tsHost: null, sbDown: false };   // v030: test switches (/__sim)
 const tokens = new Map();   // access token -> user id
 const refresh = new Map();  // refresh token -> user id
@@ -27,17 +27,19 @@ function addComputed(table, r) {
 }
 function parseFilter(key, val) {
   // returns predicate
-  const neg = false;
-  const m = /^(eq|in|is|ilike|lt|gt|gte|lte)\.(.*)$/.exec(val);
+  if (/^not\./.test(val)) { const f = parseFilter(key, val.slice(4)); return (r) => !f(r); }
+  const m = /^(eq|in|is|ilike|like|lt|gt|gte|lte)\.(.*)$/.exec(val);
   if (!m) return () => true;
   const [, op, arg] = m;
+  const cmp = (a, b) => (typeof a === 'number' && !isNaN(+b) ? a - +b : (String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0));
   if (op === 'eq') return (r) => String(r[key]) === decodeURIComponent(arg);
   if (op === 'is') return (r) => (arg === 'null' ? r[key] == null : true);
   if (op === 'in') { const list = arg.replace(/^\(|\)$/g, '').split(','); return (r) => list.includes(String(r[key])); }
-  if (op === 'lt') return (r) => r[key] != null && String(r[key]) < decodeURIComponent(arg);
-  if (op === 'gt') return (r) => r[key] != null && String(r[key]) > decodeURIComponent(arg);
-  if (op === 'gte') return (r) => r[key] != null && String(r[key]) >= decodeURIComponent(arg);
-  if (op === 'lte') return (r) => r[key] != null && String(r[key]) <= decodeURIComponent(arg);
+  if (op === 'lt') return (r) => r[key] != null && cmp(r[key], decodeURIComponent(arg)) < 0;
+  if (op === 'gt') return (r) => r[key] != null && cmp(r[key], decodeURIComponent(arg)) > 0;
+  if (op === 'gte') return (r) => r[key] != null && cmp(r[key], decodeURIComponent(arg)) >= 0;
+  if (op === 'lte') return (r) => r[key] != null && cmp(r[key], decodeURIComponent(arg)) <= 0;
+  if (op === 'like') { const re = new RegExp('^' + decodeURIComponent(arg).replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$'); return (r) => re.test(String(r[key] ?? '')); }
   if (op === 'ilike') { const needle = decodeURIComponent(arg).replace(/\*/g, '').toLowerCase(); return (r) => String(r[key] || '').toLowerCase().includes(needle); }
   return () => true;
 }
@@ -77,14 +79,15 @@ async function rest(method, table, params, body, headers) {
   }
   const match = list.filter((r) => preds.every((p) => p(r)));
   if (method === 'POST') {
-    const rows = (Array.isArray(body) ? body : [body]).map((b) => addComputed(table, { id: table === 'complaint_events' ? db.complaint_events.length + 1 : randomUUID(), created_at: now(), ...(table === 'complaints' ? { status: 'new', updated_at: now() } : {}), ...(table === 'rate_hits' ? { at: now() } : {}), ...b }));
+    const rows = (Array.isArray(body) ? body : [body]).map((b) => addComputed(table, { id: table === 'complaint_events' || table === 'activity_log' ? db[table].length + 1 : randomUUID(), created_at: now(), ...(table === 'complaints' ? { status: 'new', updated_at: now() } : {}), ...(table === 'rate_hits' || table === 'activity_log' ? { at: now() } : {}), ...b }));
     list.push(...rows);
     return [201, rows];
   }
   if (method === 'PATCH') { match.forEach((r) => Object.assign(r, body)); return [204, null]; }
+  if (method === 'DELETE') { db[table] = list.filter((r) => !match.includes(r)); return [204, null]; }
   if (method === 'HEAD') return [200, null, { 'content-range': `0-0/${match.length}` }];
   let out = match.slice();
-  if (order) { const [k, dir] = order.split(',')[0].split('.'); out.sort((a, b) => String(a[k] ?? '').localeCompare(String(b[k] ?? '')) * (dir === 'desc' ? -1 : 1)); }
+  if (order) { const [k, dir] = order.split(',')[0].split('.'); out.sort((a, b) => (typeof a[k] === 'number' && typeof b[k] === 'number' ? a[k] - b[k] : String(a[k] ?? '').localeCompare(String(b[k] ?? ''))) * (dir === 'desc' ? -1 : 1)); }
   if (limit) out = out.slice(0, limit);
   return [200, out.map((r) => project(table, r, select))];
 }
@@ -110,6 +113,9 @@ async function auth(method, p, params, body, headers) {
     const id = refresh.get(body.refresh_token); const u = id && db.users.find((x) => x.id === id);
     return u ? [200, session(u)] : [400, { msg: 'bad refresh' }];
   }
+  if (p === 'admin/users' && method === 'GET') return [200, { users: params.get('page') === '1' ? db.users.map((u) => ({ ...u, last_sign_in_at: u.last_sign_in_at || now(), app_metadata: { provider: 'email', providers: ['email'] }, email_confirmed_at: now() })) : [] }];
+  { const m = /^admin\/users\/([0-9a-f-]{36})$/.exec(p); if (m && method === 'DELETE') { const id = m[1]; db.users = db.users.filter((u) => u.id !== id); db.profiles = db.profiles.filter((u) => u.id !== id); db.complaints.forEach((c) => { if (c.user_id === id) c.user_id = null; }); db.activity_log.forEach((r) => { if (r.actor_id === id) r.actor_id = null; }); return [200, {}]; } }
+  { const m = /^admin\/users\/([0-9a-f-]{36})$/.exec(p); if (m && method === 'GET') { const u = db.users.find((x) => x.id === m[1]); return u ? [200, { ...u, app_metadata: { provider: 'email' } }] : [404, {}]; } }
   if (p === 'logout') { tokens.delete((headers.authorization || '').replace('Bearer ', '')); return [204, null]; }
   return [404, {}];
 }
@@ -166,6 +172,7 @@ http.createServer(async (req, res) => {
   try {
     if (url.pathname === '/__db') { res.setHeader('content-type', 'application/json'); return res.end(JSON.stringify(db)); }
     if (url.pathname === '/__sim') { sim.tsHost = url.searchParams.get('ts') || null; sim.sbDown = url.searchParams.get('down') === '1'; if (url.searchParams.get('reset') === '1') db.rate_hits.length = 0; return res.end('ok'); }
+    if (url.pathname === '/__seed') { const chunks = []; for await (const c of req) chunks.push(c); const b = JSON.parse(Buffer.concat(chunks).toString() || '{}'); (b.rows || []).forEach((r) => db[b.table].push(addComputed(b.table, { id: randomUUID(), created_at: now(), ...r }))); return res.end('ok'); }
     if (url.pathname === '/__r2') { const o = r2.get(url.searchParams.get('key')); res.setHeader('content-type', 'application/octet-stream'); return res.end(o ? o.buf : ''); }
     if (url.pathname === '/__role') { const p = db.profiles.find((x) => x.email === url.searchParams.get('email')); if (p) p.role = url.searchParams.get('role'); return res.end(p ? 'ok' : 'none'); }
     if (url.pathname.startsWith('/api/')) {

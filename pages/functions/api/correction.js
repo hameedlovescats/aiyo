@@ -2,12 +2,14 @@
 // Anyone can use it: the person who sent a complaint, someone affected by a post, or the office named in it.
 // It lands in the team's queue like a complaint (place "Correction request", marked URGENT when it is about safety
 // or private details), so it is reviewed by a person and every decision is logged. Bot check and a rate limit apply.
-import { json, sameOrigin, botCheck, rateLimit, clientIp, ready } from '../../lib/auth.js';
+import { json, sameOrigin, botCheck, rateLimit, clientIp, ready, currentUser } from '../../lib/auth.js';
+import { logActivity } from '../../lib/activity.js';
 
 const WHO = { sender: 'I sent the complaint', affected: 'I am affected by the post', office: 'I speak for the office named', other: 'Someone else' };
 const WANT = { correct: 'Correct a mistake', reply: 'Add our reply', remove: 'Take it down' };
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(ctx) {
+  const { request, env } = ctx;
   if (!sameOrigin(request)) return json({ error: 'This form only works on the aiyo website.' }, 403);
   if (!env.SUPABASE_URL || !env.SUPABASE_SECRET_KEY || !env.TURNSTILE_SECRET_KEY) return json({ error: 'This form isn’t switched on yet. Please email us instead.' }, 503);
   const b = await request.json().catch(() => ({}));
@@ -42,7 +44,10 @@ export async function onRequestPost({ request, env }) {
   const [row] = await res.json();
   const c = await sb('complaint_contacts', { complaint_id: row.id, contact });
   if (!c.ok) console.log('correction contact failed', c.status);
-  return json({ ok: true, ref: row.id.replace(/-/g, '').slice(0, 8).toUpperCase() });
+  const ref = row.id.replace(/-/g, '').slice(0, 8).toUpperCase();
+  const me = ready(env) ? await currentUser(request, env).catch(() => ({ user: null })) : { user: null };
+  await logActivity(ctx, { user: me.user, action: 'correction.sent', type: 'complaint', ref, detail: { want, from: who, urgent } });
+  return json({ ok: true, ref });
 }
 
 export function onRequest() {

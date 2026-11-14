@@ -1,10 +1,12 @@
 // POST /api/auth/email {email, turnstile}: email a sign-in link (and a 6-digit code once the email template includes it).
 // Supabase Auth, no password. PKCE: the link only works in the browser that asked for it (the secret half stays in a cookie here).
+import { logActivity } from '../../../lib/activity.js';
 import { ready, json, sameOrigin, authApi, botCheck, cookie, randomToken, rateLimit, tooMany, clientIp, sha256 } from '../../../lib/auth.js';
 
 const b64url = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(ctx) {
+  const { request, env } = ctx;
   if (!ready(env)) return json({ error: 'Sign-in isn’t switched on yet.' }, 503);
   if (!sameOrigin(request)) return json({ error: 'Not allowed.' }, 403);
   const b = await request.json().catch(() => ({}));
@@ -27,5 +29,6 @@ export async function onRequestPost({ request, env }) {
     if (/not authorized/i.test(t)) return json({ error: 'Email sign-in is open to the aiyo team only for now. Please try again later.' }, 403);
     return json({ error: 'We couldn’t send the email just now. Please try again.' }, 502);
   }
+  await logActivity(ctx, { action: 'auth.code_sent', detail: { email_domain: email.split('@')[1] } });
   return json({ ok: true }, 200, [cookie('aiyo_pkce', verifier, 3600, '/api/auth')]);
 }

@@ -28,7 +28,8 @@ os.makedirs(OUT)
 for f in KEEP_FILES:
     shutil.copy2(os.path.join(SITE, f), OUT)
 for d in KEEP_DIRS:
-    shutil.copytree(os.path.join(SITE, d), os.path.join(OUT, d))
+    # v033: the MapLibre 3D map was replaced by our own island map; its files stay out of the site
+    shutil.copytree(os.path.join(SITE, d), os.path.join(OUT, d), ignore=shutil.ignore_patterns('maplibre'))
 
 def write(name, text):
     open(os.path.join(OUT, name), 'w', encoding='utf-8', newline='\n').write(text)
@@ -75,9 +76,7 @@ write('_headers', '/*\n'
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-site
   X-Permitted-Cross-Domain-Policies: none
-  Content-Security-Policy: default-src 'self'; script-src 'self' %SCRIPT_HASHES% https://challenges.cloudflare.com https://static.cloudflareinsights.com https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://tiles.openfreemap.org https://s3.amazonaws.com https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.facebook.com https://connect.facebook.net; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests
-/vendor/maplibre/*.mjs
-  Content-Type: text/javascript; charset=utf-8
+  Content-Security-Policy: default-src 'self'; script-src 'self' %SCRIPT_HASHES% https://challenges.cloudflare.com https://static.cloudflareinsights.com https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.facebook.com https://connect.facebook.net; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests
 '''
       # browsers keep these instead of downloading them again on every visit
       # (pages always ask for the newest stylesheet/scripts through their ?v= number)

@@ -300,3 +300,10 @@ Meta Pixel 1160409472991011 switched on in consent.js (loads only after Accept, 
 - Privacy and terms updated. Database: 006 and 007 run.
 - Notes: _build\v032-notes.md and _build\v032-handoff-2026-11-14.md
 
+
+## v033 - 2026-11-14  Admin dashboard, activity log, island map
+- Admin dashboard replaces Team: Overview, Complaints, Users (every account, sign-ins, complaints), Activity log, Team and roles. Team members see Overview and Complaints only. Short address /admin.
+- Activity log (database step 008): every sent complaint, sign-in, team open/save, file open and role change, kept 12 months, with a scrambled connection code instead of the IP and no complaint words, contact details or codes. Privacy page updated.
+- Near me: the MapLibre 3D map is replaced by the island from the home page. Each dot is a posted complaint (amber open, green fixed); it starts tilted, tapping a dot lays it flat and opens a floating card. Complaints being checked are only counted.
+- Home (desktop): the "What went wrong" box and the right column end on the same line.
+- Fixes: search boxes keep focus, "Loading…" wording, plurals, readable chip counts.

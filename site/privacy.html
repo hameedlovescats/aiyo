@@ -91,9 +91,10 @@
         <li><b>A private code on your phone.</b> When you send a complaint from the app without signing in, the app keeps a private code on your phone so it can show you that complaint’s progress. We keep only a scrambled copy of it, which can’t be turned back into the code.</li>
         <li><b>A quick bot check.</b> Before you send, Cloudflare Turnstile looks at your browser to tell people from bots.</li>
         <li><b>Basic records.</b> Our host, Cloudflare, keeps standard security records such as the time and your internet address.</li>
+        <li id="activity"><b>An activity log.</b> To keep the service safe and to show who did what if a report is ever challenged, we keep a private record of actions on aiyo: a complaint sent, a sign-in or sign-out, a wrong sign-in code, a team member opening a complaint or a file, a review decision, a role change. Each line has the time, the account that did it (or “not signed in”), what it was about (a reference number or an account), the country, the kind of browser and phone system (for example “Chrome · Android”), and a scrambled code made from your internet address that can’t be turned back into the address. It never holds passwords, sign-in codes or links, what you wrote, your phone number or email, or where a photo was taken, and we don’t record people reading public pages. Only aiyo admins can see it.</li>
         <li id="cookies"><b>Cookies, only if you say yes.</b> If you tap Accept on the cookie notice, we use Google Analytics and the Meta Pixel to count visits and see which pages help people. They set cookies, and Google and Meta receive details such as the pages you open, your device and your rough location. They never receive what you write or upload in a complaint. If you tap No thanks, they don’t load at all. You can change your choice any time with “Cookie settings” at the bottom of every page.</li>
       </ul>
-      <p><b>Where a photo was taken.</b> Phones often save the exact spot where a photo or video was taken. When one arrives, we read that spot and keep it privately, for the aiyo team only, so we can check where the problem is. Then we take it out of the file before it’s stored, so the file itself no longer shows it. We never post the exact spot. A post names the place in words, such as the road and town, and its dot on the map is either the district or the area rounded to about 100 metres.</p>
+      <p><b>Where a photo was taken.</b> Phones often save the exact spot where a photo or video was taken. When one arrives, we read that spot and keep it privately, for the aiyo team only, so we can check where the problem is. Then we take it out of the file before it’s stored, so the file itself no longer shows it. We never post the exact spot. A post names the place in words, such as the road and town, and its dot on the map is either the district or the area rounded to about 100 metres. Complaints still being checked appear on the map only as a number for each district, never as a dot.</p>
       <p><b>What else a file says about itself.</b> Photos and videos often also record when they were taken, the phone or camera model, and any editing app used. We read these details too, along with a fingerprint of each file (so we can spot the same picture sent twice), and keep them for the aiyo team only, to help check a report. They don’t prove a report is true, and we never post them.</p>
       <p><b>The aiyo camera.</b> If you take a photo with the camera inside aiyo, we also record the time and place your phone reports at that moment, and how accurate the place is. You can allow or refuse location for the camera; the photo still records the time. Phones’ clocks and locations can be wrong or changed, so we treat these as helpful details, not proof.</p>
     </section>
@@ -125,6 +126,7 @@
         <li><b>Phone number or email:</b> deleted 12 months after your complaint is closed, either because it’s fixed or because we’ve stopped following it.</li>
         <li><b>Complaints we don’t post</b>, and the files sent with them: deleted 12 months after we decide not to post.</li>
         <li><b>Where a photo was taken:</b> deleted together with the photo.</li>
+        <li><b>The activity log:</b> each line is deleted after 12 months. If you delete your account, its lines stay until then but no longer point to you.</li>
         <li><b>Your account:</b> until you delete it (in the app: Profile, then Delete my account) or ask us to. Deleting it removes your sign-in and email; complaints you sent stay but are no longer linked to you.</li>
         <li><b>Posted complaints</b> stay public as part of the record of what was reported and what was fixed. The private parts are deleted on the same schedule.</li>
       </ul>
@@ -138,7 +140,7 @@
 
     <section aria-labelledby="p-safe">
       <h2 id="p-safe">Keeping it safe</h2>
-      <p>Complaints and files are kept in private storage that the public website can’t read. Only named members of the aiyo team, signed in to their own accounts, can open them, and every change they make is logged. Everything you send travels over an encrypted connection.</p>
+      <p>Complaints and files are kept in private storage that the public website can’t read. Only named members of the aiyo team, signed in to their own accounts, can open them. Every time one of them opens a complaint or a file, and every change they make, is written to the activity log. Everything you send travels over an encrypted connection.</p>
     </section>
 
     <section aria-labelledby="p-change">

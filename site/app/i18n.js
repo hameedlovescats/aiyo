@@ -486,3 +486,31 @@ window.AIYO_DISTRICTS = [
   ['Polonnaruwa', 'පොළොන්නරුව', 'பொலன்னறுவை'], ['Badulla', 'බදුල්ල', 'பதுளை'], ['Monaragala', 'මොණරාගල', 'மொனராகலை'], ['Ratnapura', 'රත්නපුර', 'இரத்தினபுரி'],
   ['Kegalle', 'කෑගල්ල', 'கேகாலை'],
 ];
+
+/* v033: the admin dashboard (its screens are in English for now) and the complaint map. Sinhala and Tamil: first draft, have a native speaker read them. */
+(() => {
+  Object.assign(window.AIYO_TEXT.en, {
+    nav_admin: 'Admin', nav_admin_long: 'Admin dashboard', nav_queue: 'Complaints', loading: 'Loading…',
+    n_map: 'Map of posted complaints', n_zoom_in: 'Zoom in', n_zoom_out: 'Zoom out', n_reset: 'Whole island, tilted',
+    n_leg_open: '{n} posted', n_leg_fixed: '{n} fixed', n_leg_check: '{n} being checked',
+    n_map_empty: 'No complaints are posted yet. They appear here once the team has checked them.', n_open_post: 'Open the post',
+    n_map_hint: 'Each dot is one complaint the team checked and posted: amber while it’s open, green once it’s fixed. Complaints still being checked are only counted, never shown. Tap a dot, or zoom in with two fingers.',
+    n_map_link: 'See the map',
+  });
+  Object.assign(window.AIYO_TEXT.si, {
+    nav_admin: 'පරිපාලන', nav_admin_long: 'පරිපාලන පුවරුව', nav_queue: 'පැමිණිලි', loading: 'පූරණය වෙමින්…',
+    n_map: 'පළ කළ පැමිණිලි සිතියම', n_zoom_in: 'විශාල කරන්න', n_zoom_out: 'කුඩා කරන්න', n_reset: 'මුළු දිවයිනම, ඇල කර',
+    n_leg_open: 'පළ කළ {n}', n_leg_fixed: 'විසඳූ {n}', n_leg_check: 'පරීක්ෂා කරමින් {n}',
+    n_map_empty: 'තවම පැමිණිලි පළ කර නැත. කණ්ඩායම පරීක්ෂා කළ පසු ඒවා මෙහි පෙනේ.', n_open_post: 'පළ කිරීම විවෘත කරන්න',
+    n_map_hint: 'සෑම තිතක්ම කණ්ඩායම පරීක්ෂා කර පළ කළ එක් පැමිණිල්ලකි: විවෘතව ඇති විට තැඹිලි, විසඳූ පසු කොළ. තවම පරීක්ෂා කරන පැමිණිලි ගණන් කරනවා පමණයි, පෙන්වන්නේ නැත. තිතක් තට්ටු කරන්න, නැතහොත් ඇඟිලි දෙකකින් විශාල කරන්න.',
+    n_map_link: 'සිතියම බලන්න',
+  });
+  Object.assign(window.AIYO_TEXT.ta, {
+    nav_admin: 'நிர்வாகம்', nav_admin_long: 'நிர்வாகப் பலகை', nav_queue: 'புகார்கள்', loading: 'ஏற்றப்படுகிறது…',
+    n_map: 'வெளியிட்ட புகார்களின் வரைபடம்', n_zoom_in: 'பெரிதாக்கு', n_zoom_out: 'சிறிதாக்கு', n_reset: 'முழுத் தீவு, சாய்வாக',
+    n_leg_open: '{n} வெளியிடப்பட்டது', n_leg_fixed: '{n} சரிசெய்யப்பட்டது', n_leg_check: '{n} சரிபார்க்கப்படுகிறது',
+    n_map_empty: 'இன்னும் புகார்கள் வெளியிடப்படவில்லை. குழு சரிபார்த்த பின் அவை இங்கே தோன்றும்.', n_open_post: 'பதிவைத் திற',
+    n_map_hint: 'ஒவ்வொரு புள்ளியும் குழு சரிபார்த்து வெளியிட்ட ஒரு புகார்: திறந்திருக்கும்போது அம்பர், சரிசெய்த பின் பச்சை. இன்னும் சரிபார்க்கப்படும் புகார்கள் எண்ணிக்கையாக மட்டுமே, காட்டப்படுவதில்லை. ஒரு புள்ளியைத் தட்டவும், அல்லது இரண்டு விரல்களால் பெரிதாக்கவும்.',
+    n_map_link: 'வரைபடத்தைப் பார்',
+  });
+})();

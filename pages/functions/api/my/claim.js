@@ -1,7 +1,9 @@
 // POST /api/my/claim {items:[{ref, claim}]}: after signing in, link complaints this phone sent before to the account
 import { json, sameOrigin, currentUser, rest, restJson, sha256, validRef } from '../../../lib/auth.js';
+import { logActivity } from '../../../lib/activity.js';
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(ctx) {
+  const { request, env } = ctx;
   if (!sameOrigin(request)) return json({ error: 'Not allowed.' }, 403);
   const { user, cookies } = await currentUser(request, env);
   if (!user) return json({ error: 'Sign in first.' }, 401, cookies);
@@ -15,7 +17,7 @@ export async function onRequestPost({ request, env }) {
     const row = rows.find((r) => r.ref === x.ref && r.claim_hash === h);
     if (!row) continue;
     const r = await rest(env, `complaints?id=eq.${row.id}&user_id=is.null`, { method: 'PATCH', body: JSON.stringify({ user_id: user.id }) });
-    if (r.ok) linked++;
+    if (r.ok) { linked++; await logActivity(ctx, { user, action: 'account.linked', type: 'complaint', ref: x.ref }); }
   }
   return json({ linked }, 200, cookies);
 }

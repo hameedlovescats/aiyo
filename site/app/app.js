@@ -2,7 +2,7 @@
    No framework: one small router, screens drawn from templates, everything personal kept on the phone. */
 (() => {
   'use strict';
-  const VER = '032';
+  const VER = '033';
   const TURNSTILE_KEY = '0x4AAAAAAF8cNb5vQs59N7nf';
   const LOCAL = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
   const TXT = window.AIYO_TEXT;
@@ -64,7 +64,7 @@
     mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', check: '<path d="M5 12l5 5 9-10"/>',
     share: '<path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v8h14v-8"/>', plus: '<path d="M12 5v14M5 12h14"/>', ext: '<path d="M7 4H4v16h16v-3M13 4h7v7M20 4 10 14"/>',
     trash: '<path d="M5 7h14M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>', copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>',
-    flag: '<path d="M5 21V4M5 4h12l-2 4 2 4H5"/>', dots: '<path d="M12 6h.01M12 12h.01M12 18h.01" stroke-width="3"/>',
+    flag: '<path d="M5 21V4M5 4h12l-2 4 2 4H5"/>', admin: '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>', refresh: '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>', dots: '<path d="M12 6h.01M12 12h.01M12 18h.01" stroke-width="3"/>',
   };
   const ico = (n, size = 24, sw = 2) => `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
   const BANG = (fill) => `<svg class="bang" aria-hidden="true" viewBox="0 0 64 64"><g transform="rotate(-8 32 32)" fill="${fill}"><path d="M25.5 9h13l-2.6 31.5h-7.8z"/><circle cx="32" cy="50.5" r="6"/></g></svg>`;
@@ -170,7 +170,7 @@
       }
     } catch (e) { /* try again next time */ } finally {
       syncing = false;
-      if (['mine', 'home', 'me', 'team', 'members', 'signin', 'welcome'].includes(route.name)) render();
+      if (['mine', 'home', 'me', 'admin', 'signin', 'welcome'].includes(route.name)) render();
     }
   };
   const STAT = { new: 'pill_sent', reviewing: 'pill_checking', approved: 'pill_checked', posted: 'pill_posted', fixed: 'pill_fixed', rejected: 'pill_rejected', duplicate: 'pill_duplicate' };
@@ -189,8 +189,8 @@
   let route = { name: 'home', arg: '' };
   const parse = () => {
     const h = location.hash.replace(/^#\/?/, '');
-    const [name, arg] = h.split('/');
-    return { name: name || 'home', arg: arg || '' };
+    const [name, arg, sub] = h.split('/');
+    return { name: name || 'home', arg: arg || '', sub: sub || '' };
   };
   const depth = () => (history.state && history.state.d) || 0;
   const scrolls = {};
@@ -222,10 +222,10 @@
     <a class="fab" href="#/report" data-act="report" aria-label="${esc(t('tab_report'))}">${BANG('#141012')}<span class="fab-label">${esc(t('tab_report'))}</span></a>
     <a class="tab" href="#/mine" ${cur === 'mine' ? 'aria-current="page"' : ''}>${ico('mine')}${t('tab_mine')}</a>
     <a class="tab" href="#/near" ${cur === 'near' ? 'aria-current="page"' : ''}>${ico('near')}${t('tab_near')}</a>
-    ${isTeamUser() ? `<a class="tab side-only" href="#/team" ${cur === 'team' ? 'aria-current="page"' : ''}>${ico('flag')}${esc(t('nav_team'))}</a>` : ''}
+    ${isTeamUser() ? `<a class="tab side-only" href="#/admin" ${cur === 'admin' ? 'aria-current="page"' : ''}>${ico('admin')}${esc(t('nav_admin'))}</a>` : ''}
     <a class="tab side-only side-me" href="#/me" ${cur === 'me' ? 'aria-current="page"' : ''}>${ico('user')}<span class="side-me-name">${esc(ME.signedIn ? (ME.user.name || ME.user.email) : t('p_title'))}</span></a>
   </div></nav>`;
-  const topActions = () => `<div class="top-actions">
+  const topActions = (extra = '') => `<div class="top-actions">${extra}
       <button class="icon-btn" type="button" data-act="look" aria-label="${esc(look() === 'night' ? t('to_paper') : t('to_night'))}">${ico(look() === 'night' ? 'sun' : 'moon', 21)}</button>
       <a class="icon-btn" href="#/me" aria-label="${esc(t('profile'))}">${ico('user', 22)}</a>
     </div>`;
@@ -266,7 +266,7 @@
         ${list.length ? list.map(typeRow).join('') : `<p class="note">${esc(t('none_yet'))}</p>`}</section>
       ${pop ? `<section class="sec"><div class="sec-head"><h2 class="h">${esc(t('popular'))}</h2><a href="#/guides">${esc(t('see_all'))}</a></div><div class="glist">${pop}</div></section>` : ''}
       </div></div>
-      <section class="sec feed" aria-labelledby="feed-h"><div class="sec-head"><h2 class="h" id="feed-h">${esc(t('feed_t'))}</h2><a href="#/near">${esc(t('map_3d'))}</a></div>
+      <section class="sec feed" aria-labelledby="feed-h"><div class="sec-head"><h2 class="h" id="feed-h">${esc(t('feed_t'))}</h2><a href="#/near">${esc(t('n_map_link'))}</a></div>
         <div data-feed>${feedHtml()}</div></section>
     </div>${tabs('home')}`;
   };
@@ -342,7 +342,6 @@
     } catch (e) { FEED.err = true; if (!FEED.items) FEED.items = []; }
     FEED.loading = false;
     if (['home', 'near'].includes(route.name)) { const box = $('[data-feed]', root); if (box) box.innerHTML = feedHtml(); else render(); }
-    if (route.name === 'near' && M3.map) m3Data();
   };
   const lvlBadge = (l) => `<span class="lvl lvl-${esc(l || 'B')}" title="${esc(t('lvl_' + (l || 'B')))}">${esc(t('lvl_' + (l || 'B')))}</span>`;
   const photoUrl = (id) => '/api/photo/' + encodeURIComponent(id);
@@ -355,7 +354,7 @@
         <div class="post-meta">${p.office ? `<b>${esc(p.office)}</b> · ` : ''}${esc(t('post_first', { d: fmtDate(p.first_reported) }))}${p.updates ? ' · ' + esc(p.updates === 1 ? t('post_updates1') : t('post_updates', { n: p.updates })) : ''}</div>
       </div></a>`;
   const feedHtml = () => {
-    if (FEED.items === null) return `<p class="hint">${esc(t('g_loading'))}</p>`;
+    if (FEED.items === null) return `<p class="hint">${esc(t('loading'))}</p>`;
     if (!FEED.items.length) return FEED.err ? `<div class="empty"><p>${esc(t('feed_fail'))}</p><button class="btn" type="button" data-act="feed-retry">${esc(t('retry'))}</button></div>` : `<p class="note">${esc(t('feed_empty'))}</p>`;
     return `<div class="feed-list">${FEED.items.map(postCard).join('')}</div>${FEED.more ? `<button class="btn btn-block" type="button" data-act="feed-more">${esc(t('feed_more'))}</button>` : ''}`;
   };
@@ -373,7 +372,7 @@
     const p = POSTS[ref];
     if (!p || (!p.ref && !p.missing && !p.loading)) loadPost(ref);
     const back = backBar('#/home', t('post_back'));
-    if (!p || p.loading) return `<div class="view enter">${back}<p class="hint">${esc(t('g_loading'))}</p></div>${tabs('home')}`;
+    if (!p || p.loading) return `<div class="view enter">${back}<p class="hint">${esc(t('loading'))}</p></div>${tabs('home')}`;
     if (p.missing) return `<div class="view enter">${back}<div class="empty"><p>${esc(p.offline ? t('feed_fail') : t('post_none'))}</p></div></div>${tabs('home')}`;
     const all = (p.photos || []).concat(p.update_photos || []);
     const tl = [];
@@ -423,64 +422,216 @@
     } catch (e) { return []; }
   };
 
-  // the 3D map (MapLibre, loaded only when Near me opens; tiles from OpenFreeMap, hills from public elevation tiles)
-  const M3 = { map: null, loading: false, failed: false, mode: store.get('mapMode', '3d') };
-  const DC = { Colombo: [6.87, 79.93], Gampaha: [7.09, 80.02], Kalutara: [6.58, 80.09], Kandy: [7.29, 80.64], Matale: [7.62, 80.62],
-    'Nuwara Eliya': [6.97, 80.77], Galle: [6.12, 80.27], Matara: [6.03, 80.53], Hambantota: [6.24, 81.12], Jaffna: [9.66, 80.03],
-    Kilinochchi: [9.39, 80.4], Mannar: [8.98, 79.9], Vavuniya: [8.75, 80.5], Mullaitivu: [9.27, 80.81], Batticaloa: [7.73, 81.69],
-    Ampara: [7.29, 81.67], Trincomalee: [8.59, 81.21], Kurunegala: [7.49, 80.36], Puttalam: [8.04, 79.83], Anuradhapura: [8.31, 80.4],
-    Polonnaruwa: [7.94, 81.0], Badulla: [6.99, 81.06], Monaragala: [6.87, 81.35], Ratnapura: [6.68, 80.4], Kegalle: [7.25, 80.35] };
-  const webgl = () => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } };
-  // MapLibre GL JS 6.16 (BSD-3), self-hosted in /vendor/maplibre; it finds its own worker file next to it
-  const loadMapLib = async () => {
-    if (window.maplibregl) return;
-    if (!$('link[data-mlcss]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/vendor/maplibre/maplibre-gl.css'; l.dataset.mlcss = '1'; document.head.appendChild(l); }
-    const mod = await import('/vendor/maplibre/maplibre-gl.mjs');
-    window.maplibregl = mod.default && mod.default.Map ? mod.default : mod;
+  // v033: the complaint map, drawn like the island on the website's home page (districts, coastline, glowing dots).
+  // Every dot is one posted complaint: amber while it's open, green once it's fixed. It starts tilted; zooming,
+  // dragging or tapping a dot lays it flat and opens a small card for that complaint.
+  // Map: geoBoundaries LKA ADM2 (CC BY 4.0), /map.js. Same projection as _build/build_map.py.
+  const MAPD = { items: null, checking: {}, loading: false, err: false, at: 0 };
+  const loadMapData = async () => {
+    if (MAPD.loading || (MAPD.items && Date.now() - MAPD.at < 60000)) return;
+    MAPD.loading = true;
+    try { const r = await fetch('/api/map'); const j = await r.json(); if (!r.ok) throw new Error(); MAPD.items = j.items || []; MAPD.checking = j.checking || {}; MAPD.err = false; MAPD.at = Date.now(); }
+    catch (e) { MAPD.err = true; if (!MAPD.items) MAPD.items = []; }
+    MAPD.loading = false;
+    if (route.name === 'near') render();
   };
-  const m3Geo = () => ({ type: 'FeatureCollection', features: (FEED.items || []).filter((p) => typeof p.lat === 'number').map((p) => ({ type: 'Feature', properties: { ref: p.ref, fixed: p.status === 'fixed' ? 1 : 0, level: p.level }, geometry: { type: 'Point', coordinates: [p.lng, p.lat] } })) });
-  const m3Data = () => { const src = M3.map && M3.map.getSource && M3.map.getSource('posts'); if (src) src.setData(m3Geo()); };
-  const m3Kill = () => { if (M3.map) { try { M3.map.remove(); } catch (e) { /* gone */ } M3.map = null; } };
-  const m3Init = async () => {
-    const box = $('[data-map3d]', root);
-    if (!box || M3.map) return;
-    try {
-      await loadMapLib();
-      const ml = window.maplibregl;
-      if (!$('[data-map3d]', root)) return;
-      const paper = look() === 'paper';
-      const map = new ml.Map({
-        container: box, style: 'https://tiles.openfreemap.org/styles/' + (paper ? 'liberty' : 'dark'),
-        center: [80.75, 7.85], zoom: 6.6, pitch: 52, bearing: -12, maxPitch: 75,
-        maxBounds: [[78.4, 5.3], [83.2, 10.4]], attributionControl: { compact: true }, cooperativeGestures: false,
-      });
-      M3.map = map;
-      map.addControl(new ml.NavigationControl({ visualizePitch: true }), 'top-right');
-      map.on('load', () => {
-        try {
-          map.addSource('hills', { type: 'raster-dem', tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'], encoding: 'terrarium', tileSize: 256, maxzoom: 12 });
-          map.setTerrain({ source: 'hills', exaggeration: 1.6 });
-        } catch (e) { /* flat is fine */ }
-        map.addSource('posts', { type: 'geojson', data: m3Geo(), cluster: true, clusterRadius: 40, clusterMaxZoom: 13 });
-        map.addLayer({ id: 'clusters', type: 'circle', source: 'posts', filter: ['has', 'point_count'],
-          paint: { 'circle-color': '#FFAE2B', 'circle-opacity': 0.9, 'circle-stroke-color': '#141012', 'circle-stroke-width': 2, 'circle-radius': ['step', ['get', 'point_count'], 16, 5, 22, 20, 30] } });
-        map.addLayer({ id: 'cluster-n', type: 'symbol', source: 'posts', filter: ['has', 'point_count'],
-          layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-size': 13, 'text-font': ['Noto Sans Bold'] }, paint: { 'text-color': '#141012' } });
-        map.addLayer({ id: 'dots', type: 'circle', source: 'posts', filter: ['!', ['has', 'point_count']],
-          paint: { 'circle-color': ['case', ['==', ['get', 'fixed'], 1], '#3FB36B', '#FF5A3C'], 'circle-radius': 9, 'circle-stroke-color': '#FFF6E5', 'circle-stroke-width': 2.5 } });
-        map.on('click', 'dots', (e) => { const f = e.features && e.features[0]; if (f) go('#/post/' + f.properties.ref); });
-        map.on('click', 'clusters', (e) => {
-          const f = e.features && e.features[0]; if (!f) return;
-          map.getSource('posts').getClusterExpansionZoom(f.properties.cluster_id).then((z) => map.easeTo({ center: f.geometry.coordinates, zoom: z + 0.5 })).catch(() => map.easeTo({ center: f.geometry.coordinates, zoom: map.getZoom() + 2 }));
-        });
-        ['dots', 'clusters'].forEach((l) => { map.on('mouseenter', l, () => { map.getCanvas().style.cursor = 'pointer'; }); map.on('mouseleave', l, () => { map.getCanvas().style.cursor = ''; }); });
-        const c = DC[S.district];
-        if (c) map.flyTo({ center: [c[1], c[0]], zoom: 9.4, pitch: 58, duration: 1600, essential: true });
-      });
-      map.on('error', (e) => { if (e && e.error && /style|Failed to fetch/i.test(String(e.error.message || ''))) { m3Fail(); } });
-    } catch (e) { m3Fail(); }
+  const PROJ_C = Math.cos(7.8 * Math.PI / 180);
+  const proj = (lat, lng) => [(lng - 79.5) * PROJ_C * 250, (9.85 - lat) * 250];
+  const REDUCED = matchMedia('(prefers-reduced-motion: reduce)');
+  const LKM = { vb: null, flat: false, sel: '', anim: 0, pointers: new Map(), drag: null, moved: false, el: null };
+  const lkmHtml = () => {
+    const M = window.LK_MAP;
+    if (!M) return `<div class="lkmap is-loading" aria-busy="true"><p class="hint">${esc(t('map_loading'))}</p></div>`;
+    const items = MAPD.items || [];
+    const inD = items.filter((p) => !S.district || p.district === S.district);
+    const dots = items.map((p, i) => {
+      const [x, y] = proj(p.lat, p.lng);
+      const fixed = p.status === 'fixed';
+      const label = `${t(fixed ? 'pill_fixed' : 'pill_posted')}: ${t('t_' + (TYPES.includes(p.category) ? p.category : 'other'))}${p.place ? ', ' + p.place : ''}${p.district ? ', ' + dName(p.district) : ''}`;
+      return `<g class="lkm-dot ${fixed ? 'is-fixed' : ''} ${LKM.sel === p.ref ? 'is-sel' : ''} ${S.district && p.district !== S.district ? 'is-away' : ''}" data-ref="${esc(p.ref)}" data-x="${x.toFixed(1)}" data-y="${y.toFixed(1)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" tabindex="0" role="button" aria-label="${esc(label)}" style="--d:${((i * 0.37) % 2.8).toFixed(2)}s">
+        <circle class="lkm-glow" r="24" fill="url(#lkm-${fixed ? 'g' : 'a'})"/><circle class="lkm-core" r="4.6"/><circle class="lkm-hit" r="20"/></g>`;
+    }).join('');
+    const checking = S.district ? MAPD.checking[S.district] || 0 : Object.values(MAPD.checking).reduce((a, b) => a + b, 0);
+    const nOpen = inD.filter((p) => p.status !== 'fixed').length, nFixed = inD.length - nOpen;
+    return `<div class="lkmap" data-lkmap data-flat="${LKM.flat ? 1 : 0}" role="region" aria-label="${esc(t('n_map'))}">
+      <div class="lkm-stage"><svg class="lkm-svg" viewBox="0 0 ${M.w} ${M.h}" preserveAspectRatio="xMidYMid meet" aria-hidden="false">
+        <defs>
+          <radialGradient id="lkm-a"><stop offset="0" stop-color="#FFAE2B" stop-opacity=".95"/><stop offset=".32" stop-color="#FFAE2B" stop-opacity=".38"/><stop offset="1" stop-color="#FFAE2B" stop-opacity="0"/></radialGradient>
+          <radialGradient id="lkm-g"><stop offset="0" stop-color="#36D86C" stop-opacity=".95"/><stop offset=".32" stop-color="#36D86C" stop-opacity=".4"/><stop offset="1" stop-color="#36D86C" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g class="lkm-land">${M.districts.map((d) => `<path d="${d.d}" class="${d.n === S.district ? 'is-here' : ''}" data-dist="${esc(d.n)}"><title>${esc(dName(d.n))}</title></path>`).join('')}</g>
+        <path class="lkm-coast" d="${M.coast}"/>
+        <g class="lkm-dots">${dots}</g>
+      </svg></div>
+      <div class="lkm-ctrl" role="group" aria-label="${esc(t('n_map'))}">
+        <button type="button" data-act="lkm-zoom" data-z="1" aria-label="${esc(t('n_zoom_in'))}">${ico('plus', 20, 2.4)}</button>
+        <button type="button" data-act="lkm-zoom" data-z="-1" aria-label="${esc(t('n_zoom_out'))}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+        <button type="button" data-act="lkm-reset" aria-label="${esc(t('n_reset'))}">${ico('map3d', 20)}</button>
+      </div>
+      <div class="lkm-legend"><span><i class="is-open"></i>${esc(t('n_leg_open', { n: nOpen }))}</span><span><i class="is-fixed"></i>${esc(t('n_leg_fixed', { n: nFixed }))}</span>${checking ? `<span><i class="is-check"></i>${esc(t('n_leg_check', { n: checking }))}</span>` : ''}</div>
+      ${MAPD.items && !MAPD.items.length && !MAPD.loading ? `<p class="lkm-empty">${esc(MAPD.err ? t('feed_fail') : t('n_map_empty'))}</p>` : ''}
+      <div class="lkm-pop" data-lkpop hidden></div>
+    </div>`;
   };
-  const m3Fail = () => { M3.failed = true; m3Kill(); if (route.name === 'near') render(); };
+  // the dots keep the same size on screen whatever the zoom
+  const lkmApply = () => {
+    const box = LKM.el, M = window.LK_MAP;
+    if (!box || !M || !LKM.vb) return;
+    const svg = $('.lkm-svg', box), v = LKM.vb;
+    svg.setAttribute('viewBox', `${v.x.toFixed(2)} ${v.y.toFixed(2)} ${v.w.toFixed(2)} ${v.h.toFixed(2)}`);
+    const k = Math.max(0.12, v.w / M.w) * (box.clientWidth < 560 ? 1.25 : 1);
+    $$('.lkm-dot', svg).forEach((g) => g.setAttribute('transform', `translate(${g.dataset.x} ${g.dataset.y}) scale(${k.toFixed(3)})`));
+    lkmPlacePop();
+  };
+  const lkmFull = () => { const M = window.LK_MAP; return { x: 0, y: 0, w: M.w, h: M.h }; };
+  const lkmClamp = (v) => {
+    const M = window.LK_MAP, ar = M.h / M.w;
+    v.w = Math.min(M.w, Math.max(M.w / 16, v.w)); v.h = v.w * ar;
+    v.x = Math.min(M.w - v.w * 0.25, Math.max(-v.w * 0.75, v.x)); v.y = Math.min(M.h - v.h * 0.25, Math.max(-v.h * 0.75, v.y));
+    return v;
+  };
+  const lkmTo = (target, ms = 650) => {
+    cancelAnimationFrame(LKM.anim);
+    const from = Object.assign({}, LKM.vb), to = lkmClamp(Object.assign({}, target));
+    if (REDUCED.matches || ms <= 0) { LKM.vb = to; lkmApply(); return; }
+    const t0 = performance.now();
+    const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    const step = (now) => {
+      const f = ease(Math.min(1, (now - t0) / ms));
+      LKM.vb = { x: from.x + (to.x - from.x) * f, y: from.y + (to.y - from.y) * f, w: from.w + (to.w - from.w) * f, h: from.h + (to.h - from.h) * f };
+      lkmApply();
+      if (f < 1) LKM.anim = requestAnimationFrame(step);
+    };
+    LKM.anim = requestAnimationFrame(step);
+  };
+  const lkmFlat = (on) => { LKM.flat = on; if (LKM.el) LKM.el.dataset.flat = on ? '1' : '0'; };
+  // zoom by a factor around a point of the map (map units)
+  const lkmZoomAt = (f, cx, cy, ms) => {
+    const v = LKM.vb;
+    const w = v.w / f, h = v.h / f;
+    lkmTo({ x: cx - (cx - v.x) * (w / v.w), y: cy - (cy - v.y) * (h / v.h), w, h }, ms);
+  };
+  const lkmPoint = (e) => {   // a screen point → map units (only meaningful when the map is flat)
+    const svg = $('.lkm-svg', LKM.el), m = svg.getScreenCTM();
+    if (!m) return null;
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+    return [p.x, p.y];
+  };
+  const lkmItem = (ref) => (MAPD.items || []).find((p) => p.ref === ref);
+  const lkmOpen = (ref, instant) => {
+    const p = lkmItem(ref);
+    if (!p || !LKM.el) return;
+    LKM.sel = ref;
+    $$('.lkm-dot', LKM.el).forEach((g) => g.classList.toggle('is-sel', g.dataset.ref === ref));
+    lkmFlat(true);
+    const [x, y] = proj(p.lat, p.lng), M = window.LK_MAP;
+    const dock = LKM.el.clientWidth < 560;   // phones: the card sits at the bottom of the map, the dot above it
+    const w = Math.min(LKM.vb.w, M.w / 3.4), h = w * M.h / M.w;
+    if (!instant) lkmTo({ x: x - w / 2, y: y - h * (dock ? 0.32 : 0.6), w, h });
+    const pop = $('[data-lkpop]', LKM.el), fixed = p.status === 'fixed';
+    const kind = TYPES.includes(p.category) ? p.category : 'other';
+    pop.innerHTML = `<button class="lkm-x" type="button" data-act="lkm-close" aria-label="${esc(t('r_close'))}">${ico('close', 18)}</button>
+      ${p.photo ? `<img src="${photoUrl(p.photo)}" alt="" loading="lazy" decoding="async">` : ''}
+      <div class="lkm-pop-in"><div class="post-tags"><span class="pill ${fixed ? 'is-fixed' : 'is-sent'}">${esc(t(fixed ? 'pill_fixed' : 'pill_posted'))}</span>${lvlBadge(p.level)}</div>
+      <h3>${ico(kind, 18)} ${esc(t('t_' + kind))}${p.place ? ' · ' + esc(p.place) : ''}</h3>
+      <p>${esc(p.text)}</p>
+      <small>${p.office ? `<b>${esc(p.office)}</b> · ` : ''}${esc(p.district ? dName(p.district) : '')}${p.spot === 'district' ? ' · ' + esc(t('post_district')) : ''}<br>${esc(t('post_first', { d: fmtDate(p.first_reported) }))}${fixed && p.fixed_at ? ' · ' + esc(t('pill_fixed')) + ' ' + esc(fmtDate(p.fixed_at)) : ''}</small>
+      <a class="btn btn-primary" href="#/post/${esc(p.ref)}">${esc(t('n_open_post'))}</a></div>`;
+    pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', t('t_' + kind));
+    pop.hidden = false; pop.classList.remove('is-in'); pop.classList.toggle('is-dock', dock);
+    setTimeout(() => { lkmPlacePop(); pop.classList.add('is-in'); }, REDUCED.matches || instant ? 0 : 420);
+  };
+  const lkmClose = () => {
+    LKM.sel = '';
+    if (!LKM.el) return;
+    const pop = $('[data-lkpop]', LKM.el);
+    pop.hidden = true; pop.classList.remove('is-in');
+    $$('.lkm-dot.is-sel', LKM.el).forEach((g) => g.classList.remove('is-sel'));
+  };
+  const lkmPlacePop = () => {
+    if (!LKM.el || !LKM.sel) return;
+    const pop = $('[data-lkpop]', LKM.el), g = $(`.lkm-dot[data-ref="${LKM.sel}"]`, LKM.el);
+    if (!pop || pop.hidden || !g) return;
+    const box = LKM.el.getBoundingClientRect(), r = g.getBoundingClientRect();
+    const cx = r.left + r.width / 2 - box.left, cy = r.top + r.height / 2 - box.top;
+    if (pop.classList.contains('is-dock')) { pop.style.left = ''; pop.style.top = ''; return; }
+    const pw = pop.offsetWidth, ph = pop.offsetHeight;
+    let left = Math.min(box.width - pw - 10, Math.max(10, cx - pw / 2));
+    let top = cy - ph - 22, below = false;
+    if (top < 10) { top = cy + 22; below = true; }
+    top = Math.min(box.height - ph - 10, Math.max(10, top));
+    pop.style.left = left + 'px'; pop.style.top = top + 'px';
+    pop.classList.toggle('is-below', below);
+    pop.style.setProperty('--ax', Math.min(pw - 18, Math.max(18, cx - left)) + 'px');
+  };
+  const lkmDistrict = (name) => {   // fly to a district (flat), or back to the whole island
+    if (!LKM.el) return;
+    const path = name && $(`.lkm-land path[data-dist="${CSS.escape(name)}"]`, LKM.el);
+    if (!path) { lkmFlat(false); lkmTo(lkmFull()); return; }
+    const b = path.getBBox(), M = window.LK_MAP, pad = 1.35;
+    let w = Math.max(b.width, b.height * M.w / M.h) * pad;
+    lkmFlat(true);
+    lkmTo({ x: b.x + b.width / 2 - w / 2, y: b.y + b.height / 2 - (w * M.h / M.w) / 2, w, h: w * M.h / M.w });
+  };
+  const lkmInit = () => {
+    const box = $('[data-lkmap]', root);
+    LKM.el = box;
+    if (!box) return;
+    if (!LKM.vb) LKM.vb = lkmFull();
+    lkmApply();
+    if (LKM.fly !== undefined) { const d = LKM.fly; LKM.fly = undefined; LKM.sel = ''; lkmDistrict(d); }
+    else if (LKM.sel && lkmItem(LKM.sel)) lkmOpen(LKM.sel, true); else LKM.sel = '';
+    const stage = $('.lkm-stage', box);
+    stage.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const f = Math.exp(-e.deltaY * 0.0022);
+      if (!LKM.flat) { lkmFlat(true); const v = LKM.vb; lkmZoomAt(f, v.x + v.w / 2, v.y + v.h / 2, 0); return; }
+      const p = lkmPoint(e);
+      if (p) lkmZoomAt(f, p[0], p[1], 0);
+    }, { passive: false });
+    stage.addEventListener('pointerdown', (e) => {
+      LKM.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      LKM.moved = false;
+      LKM.drag = { x: e.clientX, y: e.clientY, vb: Object.assign({}, LKM.vb), dist: 0 };
+      if (LKM.pointers.size === 2) { const [a, b] = [...LKM.pointers.values()]; LKM.drag.dist = Math.hypot(a.x - b.x, a.y - b.y); LKM.drag.mid = [(a.x + b.x) / 2, (a.y + b.y) / 2]; }
+    });
+    stage.addEventListener('pointermove', (e) => {
+      if (!LKM.pointers.has(e.pointerId) || !LKM.drag) return;
+      LKM.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      const d = LKM.drag;
+      if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 6 || LKM.pointers.size > 1) {
+        if (!LKM.moved) { LKM.moved = true; try { stage.setPointerCapture(e.pointerId); } catch (x) { /* fine */ } if (!LKM.flat) { lkmFlat(true); } }
+      }
+      if (!LKM.moved || !LKM.flat) return;
+      cancelAnimationFrame(LKM.anim);
+      const rect = stage.getBoundingClientRect(), unit = LKM.vb.w / Math.max(1, Math.min(rect.width, rect.height * window.LK_MAP.w / window.LK_MAP.h));
+      if (LKM.pointers.size === 2 && d.dist) {
+        const [a, b] = [...LKM.pointers.values()];
+        const f = Math.hypot(a.x - b.x, a.y - b.y) / d.dist;
+        const p = lkmPoint({ clientX: d.mid[0], clientY: d.mid[1] });
+        if (p && Math.abs(f - 1) > 0.01) { lkmZoomAt(f, p[0], p[1], 0); d.dist = Math.hypot(a.x - b.x, a.y - b.y); }
+        return;
+      }
+      LKM.vb = lkmClamp({ x: d.vb.x - (e.clientX - d.x) * unit, y: d.vb.y - (e.clientY - d.y) * unit, w: d.vb.w, h: d.vb.h });
+      lkmApply();
+    });
+    const up = (e) => { LKM.pointers.delete(e.pointerId); if (!LKM.pointers.size) LKM.drag = null; };
+    stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+    stage.addEventListener('click', (e) => {
+      if (LKM.moved) { LKM.moved = false; return; }
+      const g = e.target.closest('.lkm-dot');
+      if (g) { lkmOpen(g.dataset.ref); return; }
+      if (LKM.sel) { lkmClose(); return; }
+      const dp = e.target.closest('path[data-dist]');
+      if (!LKM.flat && dp) lkmDistrict(dp.dataset.dist);
+    });
+    box.addEventListener('keydown', (e) => {
+      const g = e.target.closest && e.target.closest('.lkm-dot');
+      if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); lkmOpen(g.dataset.ref); }
+      else if (e.key === 'Escape' && LKM.sel) { const d = $(`.lkm-dot[data-ref="${LKM.sel}"]`, box); lkmClose(); if (d) d.focus(); }
+    });
+  };
+  addEventListener('resize', () => { if (route.name === 'near' && LKM.el) lkmApply(); });
 
   /* report flow */
   let rErr = '';
@@ -650,29 +801,20 @@
     s.onerror = () => { mapLoading = false; };
     document.head.appendChild(s);
   };
-  const mapSvg = () => {
-    const M = window.LK_MAP;
-    if (!M) return `<div class="map-card"></div>`;
-    return `<div class="map-card" style="padding:14px"><svg viewBox="0 0 ${M.w} ${M.h}" style="width:58%;max-height:340px" role="group" aria-label="${esc(t('n_tap'))}">
-      ${M.districts.map((d) => `<path d="${d.d}" data-act="near-d" data-d="${esc(d.n)}" fill="${d.n === S.district ? 'var(--accent)' : 'var(--dash)'}" stroke="var(--surface)" stroke-width="2" style="cursor:pointer"><title>${esc(dName(d.n))}</title></path>`).join('')}
-    </svg></div>`;
-  };
   const vNear = () => {
     if (FEED.items === null && !FEED.loading) loadFeed();
-    const can3d = !M3.failed && webgl();
-    const mode = can3d ? M3.mode : 'flat';
-    if (mode === 'flat') { m3Kill(); loadMap(); }
+    loadMap(); loadMapData();
     const d = S.district ? dName(S.district) : '';
     const here = (FEED.items || []).filter((p) => !S.district || p.district === S.district);
     return `<div class="view enter near">
       <div class="top"><h1 class="h page-title">${esc(t('n_title'))}</h1>${topActions()}</div>
       <p class="lede">${esc(t('n_lede'))}</p>
-      ${can3d ? `<div class="seg" role="group"><button type="button" data-act="map-mode" data-m="3d" aria-pressed="${mode === '3d'}">${ico('map3d', 18)} ${esc(t('map_3d'))}</button><button type="button" data-act="map-mode" data-m="flat" aria-pressed="${mode === 'flat'}">${esc(t('map_flat'))}</button></div>` : M3.failed ? `<p class="note">${esc(t('map_fail'))}</p>` : ''}
-      ${mode === '3d' ? `<div class="map3d" data-map3d role="region" aria-label="${esc(t('map_3d'))}"><p class="hint" style="padding:16px">${esc(t('map_loading'))}</p></div><p class="hint">${esc(t('n_tap_dot'))}</p>` : mapSvg()}
+      ${lkmHtml()}
+      <p class="hint">${esc(t('n_map_hint'))}</p>
       <div class="field"><label class="label" for="n-d">${esc(t('n_your_d'))}</label>
         <select class="select" id="n-d" data-act="near-sel"><option value="">${esc(t('n_all'))}</option>
         ${DISTRICTS.map((x) => `<option value="${x[0]}" ${S.district === x[0] ? 'selected' : ''}>${esc(dName(x[0]))}</option>`).join('')}</select>
-        ${mode === 'flat' ? `<p class="hint">${esc(t('n_tap'))}</p>` : ''}</div>
+      </div>
       ${here.length ? `<div class="sec"><div class="group-title">${esc(here.length === 1 ? t('n_posts1', { d: d || t('n_all') }) : t('n_posts', { n: here.length, d: d || t('n_all') }))}</div><div class="feed-list">${here.map(postCard).join('')}</div></div>`
         : `<div class="empty" style="padding:10px 6px"><h2 class="h">${esc(t('n_empty_t'))}</h2><p>${esc(t('n_empty', { d: d || t('n_yourd') }))}</p></div>`}
       <div class="sec"><div class="label">${esc(t('n_follow'))}</div><div class="socials">
@@ -690,8 +832,7 @@
           ${ME.user.role !== 'public' ? `<span class="pill is-sent" style="display:inline-block;margin-top:6px">${esc(t('acc_role_' + ME.user.role))}</span>` : ''}</div></div>`
         : `<div class="me-card"><div class="avatar" role="img" aria-label="aiyo!"></div><div><h1 class="h">${esc(t('p_you'))}</h1><p class="hint">${esc(t('p_noacct'))}</p></div></div>
           ${ME.enabled ? `<div class="hero" style="gap:10px"><p style="margin:0">${esc(t('acc_why'))}</p><a class="btn btn-primary" href="#/signin">${esc(t('acc_signin'))}</a></div>` : ''}`}
-      ${isTeamUser() ? `<div class="group"><a class="item" href="#/team">${ico('flag', 22)}<span class="grow-1">${esc(t('nav_team'))}</span>${ico('chev', 18)}</a>
-          ${isAdmin() ? `<a class="item" href="#/members">${ico('user', 22)}<span class="grow-1">${esc(t('team_members'))}</span>${ico('chev', 18)}</a>` : ''}</div>` : ''}
+      ${isTeamUser() ? `<div class="group"><a class="item" href="#/admin">${ico('admin', 22)}<span class="grow-1">${esc(t('nav_admin_long'))}</span>${ico('chev', 18)}</a></div>` : ''}
       <div class="stats"><div class="stat"><b>${all.length}</b><span>${esc(t('p_sent'))}</span></div><div class="stat"><b>${all.filter(isFixed).length}</b><span>${esc(t('p_fixedn'))}</span></div></div>
       <div class="field"><label class="label" for="p-contact">${esc(t('p_contact'))} <span>${esc(t('r_optional'))}</span></label>
         <input class="input" id="p-contact" data-act="p-contact" maxlength="120" value="${esc(S.contact)}" autocomplete="tel"><p class="hint">${esc(t('p_contact_hint'))}</p></div>
@@ -808,13 +949,13 @@
     try { const j = await api(`team/complaints?status=${T.status}&q=${encodeURIComponent(T.q)}`); T.list = j.items; T.counts = j.counts || {}; T.err = ''; }
     catch (e) { T.err = e.message; T.list = []; }
     T.loading = false;
-    if (route.name === 'team') render();
+    if (route.name === 'admin') render();
   };
   const teamDetailLoad = async (ref) => {
     try { T.detail[ref] = await api('team/complaint/' + ref); } catch (e) { T.detail[ref] = { error: e.message }; }
-    if (route.name === 'team') render();
+    if (route.name === 'admin') render();
   };
-  const teamRow = (c, sel) => `<a class="row ${sel ? 'is-sel' : ''}" href="#/team/${esc(c.ref)}" ${sel ? 'aria-current="true"' : ''}>
+  const teamRow = (c, sel) => `<a class="row ${sel ? 'is-sel' : ''}" href="#/admin/complaints/${esc(c.ref)}" ${sel ? 'aria-current="true"' : ''}>
       <div class="row-ico">${ico(c.category || 'other', 24)}</div>
       <div class="row-main"><div class="row-title">${esc(c.place || c.district || t('t_' + (c.category || 'other')))}</div>
         <div class="row-sub">${esc((c.what || (c.has_voice ? '🎙 ' + t('team_voice') : '')).slice(0, 90))}</div>
@@ -823,7 +964,7 @@
   const teamDetail = (ref) => {
     const d = T.detail[ref];
     if (!d) { T.detail[ref] = { loading: true }; teamDetailLoad(ref); }
-    if (!d || d.loading) return `<p class="hint">${esc(t('g_loading'))}</p>`;
+    if (!d || d.loading) return `<p class="hint">${esc(t('loading'))}</p>`;
     if (d.error) return `<p class="note is-warn">${esc(d.error)}</p>`;
     const media = (d.media || []).map((m) => {
       const u = '/api/team/media?key=' + encodeURIComponent(m.r2_key);
@@ -852,7 +993,7 @@
       ${media ? `<div class="label">${esc(t('team_files'))}</div><div class="tm-grid">${media}</div>` : ''}
       ${tmFileFacts(d)}
       ${d.parent ? `<p class="note">${esc(t('team_parent'))}: <a href="#/post/${esc(d.parent.ref)}">${esc(d.parent.ref)}</a> · ${esc(d.parent.public_text || '')}</p>` : ''}
-      ${d.duplicates && d.duplicates.length ? `<div class="note is-warn"><b>${esc(t('team_dup'))}</b><ul>${d.duplicates.map((x) => `<li><a href="#/team/${esc(x.ref)}">${esc(x.ref)}</a> · ${esc(x.how)} · ${esc(fmtDate(x.created_at))} · ${esc(t('ts_' + x.status))}</li>`).join('')}</ul></div>` : ''}
+      ${d.duplicates && d.duplicates.length ? `<div class="note is-warn"><b>${esc(t('team_dup'))}</b><ul>${d.duplicates.map((x) => `<li><a href="#/admin/complaints/${esc(x.ref)}">${esc(x.ref)}</a> · ${esc(x.how)} · ${esc(fmtDate(x.created_at))} · ${esc(t('ts_' + x.status))}</li>`).join('')}</ul></div>` : ''}
       ${d.events && d.events.length ? `<div class="label">${esc(t('team_history'))}</div><ul class="tm-hist">${d.events.map((e) => `<li><b>${esc(t('ts_' + e.status))}</b> · ${esc(fmtDate(e.at))}${e.by ? ' · ' + esc(e.by) : ''}${e.note ? `<br><span class="muted">${esc(e.note)}</span>` : ''}</li>`).join('')}</ul>` : ''}
       <div class="field"><label class="label" for="tm-assessment">Human review assessment</label>
         <select class="select" id="tm-assessment">${['unreviewed','needs_information','limited_support','corroborated','contradicted','unsafe_to_publish'].map((a) => `<option value="${a}" ${d.review_assessment === a ? 'selected' : ''}>${esc(a.replaceAll('_',' '))}</option>`).join('')}</select>
@@ -908,35 +1049,177 @@
       <div class="field"><div class="label">${esc(t('team_check'))}</div>${[1, 2, 3, 4, 5].map((i) => `<label class="check"><input type="checkbox" data-tm-ck><span>${esc(t('team_ck' + i))}</span></label>`).join('')}</div>
     </details>`;
   };
-  const vTeam = (ref) => {
-    if (!isTeamUser()) return `<div class="view enter">${backBar('#/me', t('nav_team'))}<p class="note">${esc(ME.signedIn ? t('team_only') : t('acc_off_team'))}</p></div>${tabs('team')}`;
+  /* ---------- v033: the admin dashboard (replaces the old Team screen). #/admin/overview · complaints · users · activity · team
+     Team members see the overview and the complaint queue; admins see everything. Every look at personal details is
+     written to the activity log on the server. ---------- */
+  const A = { ov: null, users: null, uq: '', user: {}, act: null, actMore: false, actKind: '', actQ: '', actLoading: false, actErr: '' };
+  const ASECT = () => (isAdmin() ? ['overview', 'complaints', 'users', 'activity', 'team'] : ['overview', 'complaints']);
+  const fmtWhen = (iso) => {
+    try { return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(iso)); }
+    catch (e) { return String(iso || '').slice(0, 16).replace('T', ' '); }
+  };
+  const ACT_LABEL = {
+    'complaint.sent': 'Sent a complaint', 'correction.sent': 'Asked for a correction', 'auth.code_sent': 'Asked for a sign-in email',
+    'auth.code_failed': 'Entered a wrong sign-in code', 'auth.signed_in': 'Signed in', 'auth.signin_failed': 'Sign-in didn’t work', 'auth.signed_out': 'Signed out',
+    'account.linked': 'Linked a complaint to their account', 'account.deleted': 'Deleted their account', 'team.complaint_opened': 'Opened a complaint',
+    'team.file_opened': 'Opened a file', 'team.complaint_saved': 'Saved a review', 'admin.role_changed': 'Changed a role', 'admin.users_opened': 'Opened the list of users',
+    'admin.user_opened': 'Opened an account', 'admin.activity_opened': 'Opened the activity log',
+  };
+  const ACT_KIND = (a) => (/^(complaint|correction)\./.test(a) ? 'complaint' : /^(auth|account)\./.test(a) ? 'signin' : /^team\./.test(a) ? 'team' : 'admin');
+  const actWho = (r) => {
+    if (r.actor) return `<a href="#/admin/users/${esc(r.actor_id)}">${esc(r.actor.name || r.actor.email)}</a>${r.actor.role && r.actor.role !== 'public' ? ` <span class="muted">(${esc(r.actor.role)})</span>` : ''}`;
+    if (r.actor_role === 'anonymous') return `<span class="muted">${esc('someone not signed in')}</span>`;
+    if (r.actor_role === 'deleted account' || !r.actor_id) return `<span class="muted">${esc('a deleted account')}</span>`;
+    return `<span class="muted">${esc('an unknown account')}</span>`;
+  };
+  const actWhat = (r) => {
+    const d = r.detail || {};
+    if (r.action === 'complaint.sent') return [d.channel === 'app' ? 'app' : 'website', d.category, d.district, d.files ? d.files + (d.files === 1 ? ' file' : ' files') : 'no files', d.voice ? 'voice note' : '', d.update_of ? 'update to ' + d.update_of : ''].filter(Boolean).join(' · ');
+    if (r.action === 'team.complaint_saved' || r.action === 'admin.role_changed') return `${d.from || '?'} → ${d.to || '?'}${d.assessment ? ' · ' + String(d.assessment).replace(/_/g, ' ') : ''}`;
+    return Object.entries(d).map(([k, v]) => `${k.replace(/_/g, ' ')}: ${v === true ? 'yes' : v === false ? 'no' : v}`).join(' · ');
+  };
+  const actTarget = (r) => {
+    if (!r.target_ref) return '';
+    if (r.target_type === 'complaint') return `<a class="mono" href="#/admin/complaints/${esc(r.target_ref)}">${esc(r.target_ref)}</a>`;
+    if (r.target_type === 'user') return `<a href="#/admin/users/${esc(r.target_ref)}">${esc(r.target_user ? r.target_user.name || r.target_user.email : 'an account')}</a>`;
+    return esc(r.target_ref);
+  };
+  const actRow = (r, mine) => `<li class="act-row is-${ACT_KIND(r.action)}">
+      <time datetime="${esc(r.at)}">${esc(fmtWhen(r.at))}</time>
+      <div class="act-main"><div><b>${esc(ACT_LABEL[r.action] || r.action)}</b>${actTarget(r) ? ' · ' + actTarget(r) : ''}${mine ? '' : ` <span class="act-who">by ${actWho(r)}</span>`}</div>
+        ${actWhat(r) ? `<div class="act-sub">${esc(actWhat(r))}</div>` : ''}
+        <div class="act-sub muted">${[r.country, r.agent, r.ip_hash ? 'connection ' + String(r.ip_hash).slice(0, 8) : ''].filter(Boolean).map(esc).join(' · ')}</div></div></li>`;
+  const actList = (rows, mine) => (rows && rows.length ? `<ol class="act-list">${rows.map((r) => actRow(r, mine)).join('')}</ol>` : `<p class="note">${esc('Nothing yet.')}</p>`);
+
+  const admLoad = async (what, path, set) => {
+    try { set(await api(path)); } catch (e) { set({ error: e.message }); }
+    if (route.name === 'admin') render();
+  };
+  const aOverview = () => {
+    if (A.ov === null) { A.ov = { loading: true }; admLoad('ov', 'admin/overview', (j) => { A.ov = j; }); }
+    const o = A.ov;
+    if (o.loading) return `<p class="hint">${esc(t('loading'))}</p>`;
+    if (o.error) return `<p class="note is-warn">${esc(o.error)}</p>`;
+    const s = o.status || {};
+    const card = (n, label, href, tone) => `<a class="stat ${tone || ''}" href="${href}"><b>${esc(String(n))}</b><span>${esc(label)}</span></a>`;
+    const max = Math.max(1, ...o.last14.map((d) => d.n));
+    return `<div class="adm-stats">
+        ${card(o.waiting, 'Waiting for review', '#/admin/complaints', o.waiting ? 'is-hot' : '')}
+        ${card(s.approved || 0, 'Approved, not posted', '#/admin/complaints')}
+        ${card(s.posted || 0, 'Posted', '#/admin/complaints')}
+        ${card(s.fixed || 0, 'Fixed', '#/admin/complaints', 'is-good')}
+        ${card(o.total, 'All complaints', '#/admin/complaints')}
+        ${o.admin ? card(o.users, 'Accounts', '#/admin/users') : ''}
+        ${o.admin ? card(o.actions_24h || 0, 'Actions in 24 hours', '#/admin/activity') : ''}
+      </div>
+      ${o.waiting_no_files ? `<p class="note">${esc(o.waiting_no_files === 1 ? '1 complaint waiting has no files: it is the reporter’s account only.' : o.waiting_no_files + ' complaints waiting have no files: they are the reporter’s account only.')}</p>` : ''}
+      <section class="box"><h2>Complaints in the last 14 days</h2>
+        <div class="bars" role="img" aria-label="${esc(o.last14.map((d) => d.day + ': ' + d.n).join(', '))}">${o.last14.map((d) => `<div class="bar-col" title="${esc(d.day + ': ' + d.n)}"><i style="height:${Math.round((d.n / max) * 100)}%"></i><small>${esc(d.day.slice(8))}</small></div>`).join('')}</div>
+        <p class="hint">${esc((() => { const n = o.last14.reduce((a, d) => a + d.n, 0); return !n ? 'None in these 14 days.' : o.from_app === n ? `All ${n} from the app. Sri Lanka time.` : !o.from_app ? `All ${n} from the website. Sri Lanka time.` : `${o.from_app} from the app, ${n - o.from_app} from the website. Sri Lanka time.`; })())}</p></section>
+      ${o.admin ? `<section class="box"><div class="sec-head"><h2>Latest activity</h2><a href="#/admin/activity">See all</a></div>${actList(o.recent)}</section>` : ''}`;
+  };
+  const aComplaints = (ref) => {
     if (T.list === null) teamLoad();
     const wide = WIDE();
     const list = T.list || [];
     const sel = ref || (wide && list[0] ? list[0].ref : '');
-    if (ref && !wide) return `<div class="view enter">${backBar('#/team', t('nav_team'))}${teamDetail(ref)}</div>${tabs('team')}`;
-    const listHtml = T.list === null ? `<p class="hint">${esc(t('g_loading'))}</p>` : T.err ? `<p class="note is-warn">${esc(T.err)}</p>`
+    if (ref && !wide) return `${backBar('#/admin/complaints', t('nav_queue'))}${teamDetail(ref)}`;
+    const listHtml = T.list === null ? `<p class="hint">${esc(t('loading'))}</p>` : T.err ? `<p class="note is-warn">${esc(T.err)}</p>`
       : list.length ? `<div class="glist">${list.map((c) => teamRow(c, wide && c.ref === sel)).join('')}</div>` : `<div class="empty"><p>${esc(t('team_empty'))}</p></div>`;
-    return `<div class="view enter team">
-      <div class="top"><h1 class="h page-title">${esc(t('nav_team'))}</h1>${topActions()}</div>
-      <div class="hscroll" role="group" aria-label="${esc(t('team_status'))}">${['new', 'reviewing', 'approved', 'posted', 'fixed', 'rejected', 'duplicate', 'all'].map((x) => `<button class="chip" type="button" data-act="tm-filter" data-s="${x}" aria-pressed="${T.status === x}">${esc(t('ts_' + x))}${x !== 'all' && T.counts[x] != null ? ` <span class="muted">${T.counts[x]}</span>` : ''}</button>`).join('')}</div>
+    return `<div class="hscroll" role="group" aria-label="${esc(t('team_status'))}">${['new', 'reviewing', 'approved', 'posted', 'fixed', 'rejected', 'duplicate', 'all'].map((x) => `<button class="chip" type="button" data-act="tm-filter" data-s="${x}" aria-pressed="${T.status === x}">${esc(t('ts_' + x))}${x !== 'all' && T.counts[x] != null ? ` <span class="muted">${T.counts[x]}</span>` : ''}</button>`).join('')}</div>
       <label class="search">${ico('search', 20)}<span class="sr-only">${esc(t('team_search'))}</span><input type="search" data-tmq value="${esc(T.q)}" placeholder="${esc(t('team_search'))}" enterkeyhint="search"></label>
-      ${wide ? `<div class="split"><div class="pane-list">${listHtml}</div><div class="pane-detail">${sel ? teamDetail(sel) : `<p class="note">${esc(t('team_pick'))}</p>`}</div></div>` : listHtml}
-      ${isAdmin() ? `<a class="linkish" href="#/members">${esc(t('team_members'))} →</a>` : ''}
-    </div>${tabs('team')}`;
+      ${wide ? `<div class="split"><div class="pane-list">${listHtml}</div><div class="pane-detail">${sel ? teamDetail(sel) : `<p class="note">${esc(t('team_pick'))}</p>`}</div></div>` : listHtml}`;
+  };
+  const roleName = (r) => t('role_' + r);
+  const aUsers = () => {
+    if (A.users === null) { A.users = { loading: true }; admLoad('users', 'admin/users', (j) => { A.users = j; }); }
+    const u = A.users;
+    if (u.loading) return `<p class="hint">${esc(t('loading'))}</p>`;
+    if (u.error) return `<p class="note is-warn">${esc(u.error)}</p>`;
+    const q = A.uq.trim().toLowerCase();
+    const list = (u.items || []).filter((x) => !q || x.email.toLowerCase().includes(q) || (x.name || '').toLowerCase().includes(q) || x.role === q);
+    const row = (x) => `<a class="urow" href="#/admin/users/${esc(x.id)}">
+        <span class="u-name"><b>${esc(x.name || x.email.split('@')[0])}</b><small>${esc(x.email)}</small></span>
+        <span class="u-role"><span class="pill ${x.role === 'public' ? 'is-plain' : 'is-sent'}">${esc(roleName(x.role))}</span></span>
+        <span class="u-meta"><small class="muted">Signs in with</small>${esc((x.methods || []).join(', ') || '—')}</span>
+        <span class="u-meta"><small class="muted">Joined</small>${esc(fmtDate(x.created_at))}</span>
+        <span class="u-meta"><small class="muted">Last sign-in</small>${esc(x.last_sign_in_at ? fmtWhen(x.last_sign_in_at) : '—')}</span>
+        <span class="u-meta u-num"><small class="muted">Complaints</small>${esc(String(x.complaints))}${x.fixed ? ` <span class="muted">(${x.fixed} fixed)</span>` : ''}</span></a>`;
+    return `<label class="search">${ico('search', 20)}<span class="sr-only">Search accounts</span><input type="search" data-aq value="${esc(A.uq)}" placeholder="Search name, email or role" enterkeyhint="search" autocomplete="off"></label>
+      <p class="hint" aria-live="polite">${esc(`${list.length} of ${u.total} ${u.total === 1 ? 'account' : 'accounts'}. ${u.anonymous_complaints === 1 ? '1 complaint was' : u.anonymous_complaints + ' complaints were'} sent without an account (only what those people chose to give is kept with the complaint).`)}</p>
+      <div class="ulist">${list.map(row).join('') || `<p class="note">${esc('No account matches.')}</p>`}</div>`;
+  };
+  const aUser = (id) => {
+    const d = A.user[id];
+    if (!d) { A.user[id] = { loading: true }; admLoad('user', 'admin/user/' + id, (j) => { A.user[id] = j; }); }
+    const back = backBar('#/admin/users', 'Users');
+    if (!d || d.loading) return `${back}<p class="hint">${esc(t('loading'))}</p>`;
+    if (d.error) return `${back}<p class="note is-warn">${esc(d.error)}</p>`;
+    const u = d.user, self = ME.user && ME.user.id === u.id;
+    return `${back}<section class="box">
+        <div class="track-top"><div style="min-width:0"><h2 class="h" style="font-size:26px">${esc(u.name || u.email.split('@')[0])}</h2><small class="muted" style="overflow-wrap:anywhere">${esc(u.email)}</small></div>
+          <span class="pill ${u.role === 'public' ? 'is-plain' : 'is-sent'}">${esc(roleName(u.role))}</span></div>
+        <dl class="tm-facts">
+          <dt>Account id</dt><dd class="mono">${esc(u.id)}</dd>
+          <dt>Joined</dt><dd>${esc(fmtWhen(u.created_at))}</dd>
+          <dt>Last sign-in</dt><dd>${esc(u.last_sign_in_at ? fmtWhen(u.last_sign_in_at) : '—')}</dd>
+          <dt>Signs in with</dt><dd>${esc((u.methods || []).join(', ') || '—')}${u.confirmed ? ' · email confirmed' : ''}</dd>
+          ${u.phone ? `<dt>Phone</dt><dd>${esc(u.phone)}</dd>` : ''}
+          <dt>Complaints</dt><dd>${esc(String(d.complaints.length))}</dd>
+        </dl>
+        <div class="field"><label class="label" for="au-role">${esc(t('team_role'))}</label>
+          <div class="row-inline"><select class="select" id="au-role" ${self ? 'disabled' : ''}>${['public', 'team', 'admin'].map((r) => `<option value="${r}" ${u.role === r ? 'selected' : ''}>${esc(roleName(r))}</option>`).join('')}</select>
+          <button class="btn" type="button" data-act="au-role" data-id="${esc(u.id)}" ${self ? 'disabled' : ''}>${esc('Save role')}</button></div>
+          <p class="hint">${esc(self ? 'You can’t change your own role here.' : 'Team can review complaints. Admin can also see accounts and the activity log, and give roles.')}</p></div>
+      </section>
+      <section class="box"><h2>Complaints they sent</h2>${d.complaints.length ? `<div class="glist">${d.complaints.map((c) => `<a class="row" href="#/admin/complaints/${esc(c.ref)}"><div class="row-ico">${ico(TYPES.includes(c.category) ? c.category : 'other', 22)}</div><div class="row-main"><div class="row-title">${esc(t('t_' + (TYPES.includes(c.category) ? c.category : 'other')))}${c.district ? ' · ' + esc(c.district) : ''}</div><div class="row-sub">${esc(c.ref)} · ${esc(fmtDate(c.created_at))} · ${esc(c.channel)}</div></div><span class="pill ${c.status === 'fixed' ? 'is-fixed' : c.status === 'rejected' || c.status === 'duplicate' ? 'is-off' : 'is-sent'}">${esc(t('ts_' + c.status))}</span></a>`).join('')}</div>` : `<p class="note">${esc('None yet.')}</p>`}</section>
+      <section class="box"><h2>What they did</h2>${actList(d.activity, true)}</section>
+      ${d.about && d.about.length ? `<section class="box"><h2>Changes to this account</h2>${actList(d.about)}</section>` : ''}`;
+  };
+  const actLoad = async (more) => {
+    if (A.actLoading) return;
+    A.actLoading = true;
+    const last = more && A.act && A.act.length ? A.act[A.act.length - 1].id : 0;
+    try {
+      const j = await api(`admin/activity?kind=${A.actKind}&q=${encodeURIComponent(A.actQ.trim())}${last ? '&before=' + last : ''}`);
+      A.act = more ? (A.act || []).concat(j.items) : j.items; A.actMore = j.more; A.actErr = j.off ? 'The activity log isn’t switched on yet (database step 008).' : '';
+    } catch (e) { A.actErr = e.message; if (!more) A.act = []; }
+    A.actLoading = false;
+    if (route.name === 'admin') render();
+  };
+  const aActivity = () => {
+    if (A.act === null) actLoad(false);
+    const kinds = [['', 'All'], ['complaint', 'Complaints'], ['signin', 'Sign-in and accounts'], ['team', 'Team'], ['admin', 'Admin']];
+    return `<div class="hscroll" role="group" aria-label="Kind of action">${kinds.map(([k, l]) => `<button class="chip" type="button" data-act="act-kind" data-k="${k}" aria-pressed="${A.actKind === k}">${esc(l)}</button>`).join('')}</div>
+      <label class="search">${ico('search', 20)}<span class="sr-only">Search the activity log</span><input type="search" data-actq value="${esc(A.actQ)}" placeholder="A complaint ref (A050EA98) or an email" enterkeyhint="search" autocomplete="off"></label>
+      ${A.actErr ? `<p class="note is-warn">${esc(A.actErr)}</p>` : ''}
+      ${A.act === null ? `<p class="hint">${esc(t('loading'))}</p>` : actList(A.act)}
+      ${A.actMore ? `<button class="btn btn-block" type="button" data-act="act-more">${esc('Show older')}</button>` : ''}
+      <p class="hint">${esc('Kept for 12 months. No passwords, codes, complaint words, contact details or exact places are kept here, and nobody’s reading of public pages is tracked. “Connection” is a scrambled code: the same internet connection gives the same code, but the address can’t be read from it.')}</p>`;
   };
   let MEM = null;
-  const vMembers = () => {
-    if (!isAdmin()) return `<div class="view enter">${backBar('#/me', t('team_members'))}<p class="note">${esc(t('team_only'))}</p></div>${tabs('me')}`;
-    if (MEM === null) { MEM = []; api('team/members').then((j) => { MEM = j.items; render(); }).catch((e) => { MEM = []; toast(e.message); }); }
-    return `<div class="view enter">${backBar('#/team', t('team_members'))}
-      <div class="group">${(MEM || []).map((m) => `<div class="item"><span class="grow-1">${esc(m.name || m.email)}<br><small>${esc(m.email)}</small></span><span class="pill is-sent">${esc(t('role_' + m.role))}</span></div>`).join('') || `<div class="item"><span class="muted">${esc(t('g_loading'))}</span></div>`}</div>
+  const aTeam = () => {
+    if (MEM === null) { MEM = []; api('team/members').then((j) => { MEM = j.items; if (route.name === 'admin') render(); }).catch((e) => { MEM = []; toast(e.message); }); }
+    return `<div class="group">${(MEM || []).map((m) => `<a class="item" href="${m.id ? '#/admin/users/' + esc(m.id) : '#/admin/team'}"><span class="grow-1">${esc(m.name || m.email)}<br><small>${esc(m.email)}</small></span><span class="pill is-sent">${esc(roleName(m.role))}</span></a>`).join('') || `<div class="item"><span class="muted">${esc(t('loading'))}</span></div>`}</div>
       <div class="group-title">${esc(t('team_add'))}</div>
       <div class="field"><label class="label" for="mb-email">${esc(t('team_email'))}</label><input class="input" id="mb-email" type="email" autocomplete="off"></div>
       <div class="field"><label class="label" for="mb-role">${esc(t('team_role'))}</label><select class="select" id="mb-role"><option value="team">${esc(t('role_team'))}</option><option value="admin">${esc(t('role_admin'))}</option><option value="public">${esc(t('role_public'))}</option></select></div>
       <p class="hint">${esc(t('team_members_hint'))}</p>
-      <button class="btn btn-primary" type="button" data-act="mb-save">${esc(t('team_save'))}</button>
-    </div>${tabs('me')}`;
+      <button class="btn btn-primary" type="button" data-act="mb-save">${esc(t('team_save'))}</button>`;
+  };
+  const ATITLE = { overview: 'Overview', complaints: 'Complaints', users: 'Users', activity: 'Activity log', team: 'Team and roles' };
+  const vAdmin = (sect, id) => {
+    if (!isTeamUser()) return `<div class="view enter">${backBar('#/me', t('nav_admin'))}<p class="note">${esc(ME.signedIn ? t('team_only') : t('acc_off_team'))}</p>
+      ${ME.signedIn ? '' : `<a class="btn btn-primary btn-block" href="#/signin">${esc(t('acc_signin'))}</a>`}</div>${tabs('admin')}`;
+    if (!ASECT().includes(sect)) sect = 'overview';
+    const nav = `<nav class="adm-nav" aria-label="${esc(t('nav_admin'))}">${ASECT().map((s) => `<a href="#/admin/${s}" ${s === sect ? 'aria-current="page"' : ''}>${esc(ATITLE[s])}${s === 'complaints' && T.counts.new ? ` <span class="adm-n">${T.counts.new}</span>` : ''}</a>`).join('')}</nav>`;
+    const body = sect === 'complaints' ? aComplaints(id) : sect === 'users' ? (id ? aUser(id) : aUsers()) : sect === 'activity' ? aActivity() : sect === 'team' ? aTeam() : aOverview();
+    const refreshable = ['overview', 'users', 'activity'].includes(sect) && !id;
+    return `<div class="view enter team admin">
+      <div class="top"><h1 class="h page-title">${esc(t('nav_admin'))}<span class="adm-sub"> · ${esc(ATITLE[sect])}</span></h1>
+        ${topActions(refreshable ? `<button class="icon-btn" type="button" data-act="adm-refresh" data-s="${sect}" aria-label="Refresh">${ico('refresh', 20)}</button>` : '')}</div>
+      ${nav}${body}
+    </div>${tabs('admin')}`;
   };
 
   /* ---------- welcome (v023): shown the first time the app opens, then never again ---------- */
@@ -978,22 +1261,30 @@
   const finishWelcome = () => { store.set('onboarded', true); };
 
   /* ---------- drawing ---------- */
-  const VIEWS = { home: vHome, guides: (a) => (a ? vGuide(a) : vGuides()), report: (a) => (a === 'done' ? vDone() : vReport(a)), mine: (a) => (a ? vMineOne(a) : vMine()), near: vNear, me: vMe, install: vInstall, signin: vSignin, team: vTeam, members: vMembers, welcome: vWelcome, post: vPost, rules: vRules };
+  const VIEWS = { home: vHome, guides: (a) => (a ? vGuide(a) : vGuides()), report: (a) => (a === 'done' ? vDone() : vReport(a)), mine: (a) => (a ? vMineOne(a) : vMine()), near: vNear, me: vMe, install: vInstall, signin: vSignin, admin: (a) => vAdmin(a, route.sub), welcome: vWelcome, post: vPost, rules: vRules };
   function render() {
     applyLook();
-    m3Kill();   // the map lives in the page being replaced; it is made again for the new page (afterRender)
+    if (route.name !== 'near') LKM.el = null;
     const v = VIEWS[route.name] || vHome;
+    // v033: typing in a search box must not lose its place when the list under it is redrawn
+    const ae = document.activeElement;
+    const keepAttr = ae && root.contains(ae) ? ['data-aq', 'data-actq', 'data-tmq', 'data-gq'].find((x) => ae.hasAttribute(x)) : null;
+    const keepPos = keepAttr ? ae.selectionStart : null;
     root.innerHTML = v(route.arg);
+    if (keepAttr) { const n = $('[' + keepAttr + ']', root); if (n) { n.focus({ preventScroll: true }); try { n.setSelectionRange(keepPos, keepPos); } catch (e) { /* search inputs in some browsers */ } } }
     root.classList.toggle('has-side', !!$('.tabs', root));
     afterRender();
   }
   function show(fromPop) {
     if (recState) stopRec();
     route = parse();
+    // v033: the old Team and Team members screens now live in the admin dashboard
+    if (route.name === 'team') { go('#/admin/complaints' + (route.arg ? '/' + route.arg : ''), true); return; }
+    if (route.name === 'members') { go('#/admin/team', true); return; }
     if (!VIEWS[route.name]) route = { name: 'home', arg: '' };
     if (route.name === 'install' && isApp()) { go('#/home', true); return; }
     // fresh status when opening Mine or the team queue (at most every 15 seconds)
-    if (['mine', 'team', 'members', 'me'].includes(route.name) && Date.now() - lastSync > 15000) sync();
+    if (['mine', 'admin', 'me'].includes(route.name) && Date.now() - lastSync > 15000) sync();
     if (route.name === 'report' && route.arg !== 'done' && !route.arg) { go('#/report/' + (R.step || 1), true); return; }
     render();
     const y = fromPop ? scrolls[location.hash] || 0 : 0;
@@ -1004,7 +1295,7 @@
   }
   function afterRender() {
     if (route.name === 'home' && FEED.items === null && !FEED.loading) loadFeed();
-    if (route.name === 'near' && $('[data-map3d]', root)) setTimeout(m3Init, 0);
+    if (route.name === 'near') lkmInit();
     if ((route.name === 'report' && route.arg === '4') || (route.name === 'signin' && ME.enabled && !ME.signedIn && SI.step === 'email')) tsSetup();
     if ((route.name === 'guides' || route.name === 'home') && !G && !gErr && !gHook) {
       gHook = true;
@@ -1229,7 +1520,9 @@
         try { if (navigator.share) await navigator.share({ title: 'aiyo!', url }); else { await navigator.clipboard.writeText(url); toast(t('post_copied')); } } catch (x) { /* closed */ }
         break;
       }
-      case 'map-mode': M3.mode = el.dataset.m; store.set('mapMode', M3.mode); render(); break;
+      case 'lkm-zoom': { if (!LKM.vb) break; lkmFlat(true); const v = LKM.vb; lkmZoomAt(el.dataset.z === '1' ? 1.8 : 1 / 1.8, v.x + v.w / 2, v.y + v.h / 2); break; }
+      case 'lkm-reset': lkmClose(); lkmFlat(false); lkmTo(lkmFull()); break;
+      case 'lkm-close': { const g = LKM.sel && $(`.lkm-dot[data-ref="${LKM.sel}"]`, root); lkmClose(); if (g) g.focus(); break; }
       case 'tm-spot': $$('[data-act="tm-spot"]', root).forEach((b) => b.setAttribute('aria-pressed', b === el)); break;
       case 'w-rules': finishWelcome(); break;
       case 'r-edit': rErr = ''; R.step = 1; go('#/report/1'); break;
@@ -1290,9 +1583,20 @@
         break;
       }
       case 'mb-save':
-        try { await api('team/members', { email: $('#mb-email', root).value, role: $('#mb-role', root).value }); MEM = null; toast(t('team_saved')); render(); }
+        try { await api('team/members', { email: $('#mb-email', root).value, role: $('#mb-role', root).value }); MEM = null; A.users = null; A.user = {}; toast(t('team_saved')); render(); }
         catch (x) { toast(x.message); }
         break;
+      case 'au-role': {
+        const sel = $('#au-role', root);
+        if (!sel) break;
+        if (!(await ask(`Make this account “${t('role_' + sel.value)}”?`, sel.value === 'admin' ? 'Admins can see every account and the activity log, and give roles.' : sel.value === 'team' ? 'Team members can read complaints, with contact details and files, and post them.' : 'They will lose any team access.', 'Save role'))) break;
+        try { await api('admin/user/' + el.dataset.id, { role: sel.value }); delete A.user[el.dataset.id]; A.users = null; MEM = null; toast(t('team_saved')); render(); }
+        catch (x) { toast(x.message); }
+        break;
+      }
+      case 'act-kind': A.actKind = el.dataset.k; A.act = null; render(); break;
+      case 'act-more': actLoad(true); break;
+      case 'adm-refresh': { const s2 = el.dataset.s; if (s2 === 'overview') A.ov = null; if (s2 === 'users') A.users = null; if (s2 === 'activity') A.act = null; T.list = null; render(); break; }
       case 'm-copy': {
         const ref = el.dataset.ref;
         try { await navigator.clipboard.writeText(ref); toast(t('m_copied')); } catch (x) { toast(ref); }
@@ -1300,7 +1604,6 @@
       }
       case 'm-fixed': setMine(mine().map((c) => (c.ref === el.dataset.ref ? Object.assign({}, c, { fixedAt: c.fixedAt ? null : new Date().toISOString() }) : c))); render(); break;
       case 'm-remove': if (await ask(t('m_remove_q'), t('m_remove_t'), t('remove'))) { setMine(mine().filter((c) => c.ref !== el.dataset.ref)); go('#/mine', true); } break;
-      case 'near-d': S.district = el.dataset.d; saveSettings(); render(); break;
       case 'p-lang': S.lang = el.dataset.v; saveSettings(); applyLang(); render(); break;
       case 'p-look': S.theme = el.dataset.v; saveSettings(); render(); break;
       case 'p-clear':
@@ -1322,6 +1625,8 @@
     const el = e.target;
     if (el.dataset.bind) { R[el.dataset.bind] = el.value; if (rErr) setErr(''); if (el.dataset.bind === 'evidenceReason') $('[data-evidence]', root).innerHTML = noEvidenceHtml(); saveDraft(); return; }
     if (el.matches('[data-gq]')) { gq = el.value; $('[data-gres]', root).innerHTML = gResults(); return; }
+    if (el.matches('[data-aq]')) { A.uq = el.value; clearTimeout(A.qt); A.qt = setTimeout(render, 200); return; }
+    if (el.matches('[data-actq]')) { A.actQ = el.value; clearTimeout(A.qt); A.qt = setTimeout(() => { A.act = null; actLoad(false); }, 450); return; }
     if (el.matches('[data-tmq]')) { T.q = el.value; clearTimeout(T.qt); T.qt = setTimeout(() => { T.list = null; teamLoad(); }, 350); return; }
     if (el.dataset.act === 'p-contact') { S.contact = el.value.trim(); saveSettings(); }
   });
@@ -1337,7 +1642,7 @@
       $('[data-evidence]', root).innerHTML = noEvidenceHtml();
       saveDraft();
     } else if (el.matches('[data-true]')) { R.sure = el.checked; if (el.checked) setErr(''); }
-    else if (el.dataset.act === 'near-sel') { S.district = el.value; saveSettings(); render(); }
+    else if (el.dataset.act === 'near-sel') { S.district = el.value; saveSettings(); LKM.sel = ''; LKM.fly = S.district; render(); }
   });
   let swipeX = null;
   root.addEventListener('pointerdown', (e) => { swipeX = route.name === 'welcome' && e.target.closest('[data-swipe]') && !e.target.closest('button, a') ? e.clientX : null; });

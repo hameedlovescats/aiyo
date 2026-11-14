@@ -11,6 +11,7 @@
 
 import { stripLocation } from '../../lib/strip.js';
 import { sniff } from '../../lib/files.js';
+import { logActivity } from '../../lib/activity.js';
 import { ready, currentUser, randomToken, sha256, rateLimit, clientIp, sameOrigin, turnstileHostOk, validRef } from '../../lib/auth.js';
 import { CATEGORIES, readMeta, mediaLevel, evidenceLevel } from '../../lib/evidence.js';
 
@@ -31,7 +32,8 @@ const reply = (body, status = 200) => new Response(JSON.stringify(body), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
 });
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(ctx) {
+  const { request, env } = ctx;
   // only accept the form from this site
   // (v030: a browser always says where a form comes from; no origin, or another site, is refused)
   if (!sameOrigin(request)) return reply({ error: 'This form only works on the aiyo website.' }, 403);
@@ -159,10 +161,11 @@ export async function onRequestPost({ request, env }) {
   const dist = String(fd.get('district') || '');
   if (CATEGORIES.includes(cat)) row0.category = cat;
   if (DISTRICTS.includes(dist)) row0.district = dist;
-  let claim = null, cookies = [];
+  let claim = null, cookies = [], sender = null;
   if (ready(env)) {
     const me = await currentUser(request, env).catch(() => ({ user: null, cookies: [] }));
     cookies = me.cookies || [];
+    sender = me.user;
     if (me.user) row0.user_id = me.user.id;
     else { claim = randomToken(); row0.claim_hash = await sha256(claim); }
   }
@@ -221,6 +224,8 @@ export async function onRequestPost({ request, env }) {
     }).catch(() => null);
     if (updated && updated.ok) evidenceBasis = desired;
   }
+  await logActivity(ctx, { user: sender, action: 'complaint.sent', type: 'complaint', ref, detail: {
+    channel: row0.channel, category: row0.category || '', district: row0.district || '', files: items.length - failed, voice: hasVoice, evidence: evidenceBasis, level, update_of: follow || '' } });
   const out = reply({ ok: true, ref, received_at: row.created_at, status: 'new', reviewed: false,
     evidence_basis: evidenceBasis, evidence: level, files: items.length - failed, failed, ...(claim ? { claim } : {}), linked: !!row0.user_id });
   cookies.forEach((c) => out.headers.append('set-cookie', c));
