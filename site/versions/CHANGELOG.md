@@ -285,3 +285,10 @@ Meta Pixel 1160409472991011 switched on in consent.js (loads only after Accept, 
 - New corrections page (correct, reply, take down; urgent), linked from every footer and guide. Privacy and terms wording updated.
 - Notes: _build\v030-notes.md
 
+## v031 - 2026-11-14  Guide wording, About page, passport rule
+- From the search and AI-visibility audit: every guide now says plainly that it is a research draft; new About page; clearer page titles and descriptions for Google.
+- Passport guide: since 29 October 2026 only people who have held a passport before can apply online; first-timers apply in person (checked against the Immigration notice).
+- Fixed: two audit uploads had gone live without the server code, so sending complaints and signing in were down for about 40 minutes. Redeployed with it; working again.
+- Notes: _build\v031-notes.md
+
+

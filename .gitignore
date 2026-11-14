@@ -28,3 +28,8 @@ _build/backup-*/
 _build/*.png
 # Social media source files (large; kept on the laptop)
 social/
+
+# Audit copies and zips (kept on the laptop, 2026-11-14)
+deploy-*.zip
+_build/aeo-audit-*/*.zip
+_build/aeo-audit-*/backup-*/

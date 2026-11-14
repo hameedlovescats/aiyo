@@ -1,0 +1,2828 @@
+[
+  {
+    "id": "OFF-001",
+    "title": "Tell IGP Police Complaint System",
+    "type": "official",
+    "url": "https://telligp.police.lk/",
+    "access_state": "read_live",
+    "date_signal": "undated",
+    "note": "Live public complaint form, police-station selector and complaint tracking; no submission tested",
+    "checked_on": "opened/read 2026-11-09",
+    "used_by": [
+      "G01"
+    ]
+  },
+  {
+    "id": "OFF-002",
+    "title": "Tell IGP instruction sheet (PDF)",
+    "type": "official_pdf",
+    "url": "https://telligp.police.lk/Info/Info-English-TellIGP.pdf",
+    "access_state": "pdf_read",
+    "date_signal": "undated",
+    "note": "Official instructions, identity/mobile and incident fields, attachments and expected police routing",
+    "checked_on": "opened/read 2026-11-09",
+    "used_by": [
+      "G01",
+      "G02"
+    ]
+  },
+  {
+    "id": "OFF-003",
+    "title": "118 Public Security Help Desk",
+    "type": "official",
+    "url": "https://118.pubsec.gov.lk/",
+    "access_state": "read_live",
+    "date_signal": "undated",
+    "note": "Separate public complaints portal with multiple categories and status check",
+    "checked_on": "opened/read 2026-11-09",
+    "used_by": [
+      "G01",
+      "G02"
+    ]
+  },
+  {
+    "id": "OFF-004",
+    "title": "Police Clearance Certificate application",
+    "type": "official",
+    "url": "https://eservices.police.lk/ClearanceCertificate/apply",
+    "access_state": "read_live",
+    "date_signal": "undated",
+    "note": "Official Police e-service displays sign-in and official instructions link",
+    "checked_on": "opened/read 2026-11-09",
+    "used_by": [
+      "G03"
+    ]
+  },
+  {
+    "id": "OFF-005",
+    "title": "Police clearance guidance landing page",
+    "type": "official",
+    "url": "https://www.police.lk/?page_id=907",
+    "access_state": "browser_access_uncertain",
+    "date_signal": "undated",
+    "note": "Browser reading was interrupted by tool safety/timeout; no procedural claims captured",
+    "checked_on": "opened/read 2026-11-09",
+    "used_by": [
+      "G03"
+    ]
+  },
+  {
+    "id": "OFF-006",
+    "title": "Immigration passport issuance",
+    "type": "official",
+    "url": "https://www.immigration.gov.lk/pages_e.php?id=8",
+    "access_state": "read_live",
+    "date_signal": "site_footer_2026-11-06",
+    "note": "Official passport document requirements, office routes, published fees and processing targets; page update date may be site-wide",
+    "checked_on": "opened/read 2026-11-09",
+    "used_by": [
+      "G04",
+      "G05",
+      "G100",
+      "G101",
+      "G102",
+      "G95",
+      "G96",
+      "G98"
+    ]
+  },
+  {
+    "id": "OFF-007",
+    "title": "Immigration application forms",
+    "type": "official",
+    "url": "https://www.immigration.gov.lk/pages_e.php?id=24",
+    "access_state": "read_live",
+    "date_signal": "site_footer_2026-11-06",
+    "note": "Downloadable Form K-35A, language instructions and other forms",
+    "checked_on": "opened/read 2026-11-09",
+    "used_by": [
+      "G04",
+      "G30"
+    ]
+  },
+  {
+    "id": "OFF-008",
+    "title": "Immigration online passport application",
+    "type": "official",
+    "url": "https://eservices.immigration.gov.lk/onlinetd/OnlineTD/",
+    "access_state": "search_discovered",
+    "date_signal": "undated",
+    "note": "Official portal found; application process not exercised",
+    "checked_on": "discovered 2026-11-09",
+    "used_by": [
+      "G04",
+      "G05"
+    ]
+  },
+  {
+    "id": "OFF-009",
+    "title": "Online tourist visa extension",
+    "type": "official",
+    "url": "https://www.immigration.gov.lk/pages_e.php?id=58",
+    "access_state": "read_live",
+    "date_signal": "site_footer_2026-11-06",
+    "note": "Lists specific visa categories/extension policies; independent of legacy how-to process",
+    "checked_on": "opened/read 2026-11-09",
+    "used_by": [
+      "G06"
+    ]
+  },
+  {
+    "id": "OFF-010",
+    "title": "Legacy online visa-extension instructions",
+    "type": "official",
+    "url": "https://eservices.immigration.gov.lk/vs/how-to-apply.php",
+    "access_state": "read_live_stale_flags",
+    "date_signal": "footer_2018",
+    "note": "Eight-step application and appointment flow includes COVID-era rules: requires current operational check",
+    "checked_on": "opened/read 2026-11-09",
+    "used_by": [
+      "G06"
+    ]
+  },
+  {
+    "id": "OFF-011",
+    "title": "NIC first issuance and other NIC services",
+    "type": "official",
+    "url": "https://drp.gov.lk/en/normal.php",
+    "access_state": "read_live",
+    "date_signal": "site_footer_2026-11-09",
+    "note": "First issuance, lost NIC and amendment entry points, certifiers, base documents and fees; duplicate fee entries require reconciliation",
+    "checked_on": "opened/read 2026-11-09",
+    "used_by": [
+      "G07"
+    ]
+  },
+  {
+    "id": "OFF-012",
+    "title": "NIC FAQs",
+    "type": "official",
+    "url": "https://drp.gov.lk/en/faq.php",
+    "access_state": "read_live",
+    "date_signal": "undated",
+    "note": "Normal issuance target stated as within 3 months subject to documentation exceptions",
+    "checked_on": "opened/read 2026-11-09",
+    "used_by": [
+      "G07"
+    ]
+  },
+  {
+    "id": "OFF-013",
+    "title": "Registrar General eBMD certificates",
+    "type": "official",
+    "url": "https://www.rgd.gov.lk/web/index.php/en/e-services/e-bmd/request-certified-copies-of-birth-marriage-and-death-certificates-online",
+    "access_state": "read_live",
+    "date_signal": "page_last_modified_2026-11-09",
+    "note": "Online certified B/M/D copies, eBMD availability branching, local vs overseas handling",
+    "checked_on": "opened/read 2026-11-09",
+    "used_by": [
+      "G08"
+    ]
+  },
+  {
+    "id": "OFF-014",
+    "title": "Registrar General eBMD user manual PDF",
+    "type": "official_pdf",
+    "url": "https://www.rgd.gov.lk/web/images/ebmd/UserManual/User%20Manual_eBMD%20Local%20Online%20Portal.pdf",
+    "access_state": "pdf_read",
+    "date_signal": "pdf_metadata_created_2026-03-31",
+    "note": "35-page official eBMD local user manual; contains figures/screenshots and online application/payment instructions. Actual workflow and current design still require review.",
+    "checked_on": "opened/read 2026-11-09",
+    "used_by": [
+      "G08"
+    ]
+  },
+  {
+    "id": "OFF-015",
+    "title": "DMT driving licence renewal",
+    "type": "official",
+    "url": "https://dmt.gov.lk/index.php?option=com_content&view=article&id=49&Itemid=165&lang=en",
+    "access_state": "read_live",
+    "date_signal": "site_last_update_2026-11-04",
+    "note": "Current licence, NIC/passport showing NIC number, and medical fitness certificate issued within prior six months",
+    "checked_on": "opened/read 2026-11-09",
+    "used_by": [
+      "G09"
+    ]
+  },
+  {
+    "id": "OFF-016",
+    "title": "DMT licence fees",
+    "type": "official",
+    "url": "https://dmt.gov.lk/index.php?option=com_content&view=article&id=85&Itemid=170&lang=en",
+    "access_state": "search_discovered",
+    "date_signal": "undated",
+    "note": "Published fee schedule; exact category-specific price not confirmed",
+    "checked_on": "discovered 2026-11-09",
+    "used_by": [
+      "G09"
+    ]
+  },
+  {
+    "id": "OFF-017",
+    "title": "DMT appointment system",
+    "type": "official",
+    "url": "https://dmtappointments.dmt.gov.lk/",
+    "access_state": "search_discovered",
+    "date_signal": "undated",
+    "note": "Appointment portal; actual booking availability/process not executed",
+    "checked_on": "discovered 2026-11-09",
+    "used_by": [
+      "G09"
+    ]
+  },
+  {
+    "id": "OFF-018",
+    "title": "eRL 2.0 revenue licence",
+    "type": "official",
+    "url": "https://web.erl2.gov.lk/",
+    "access_state": "read_live",
+    "date_signal": "undated",
+    "note": "Documents/insurance/emissions, Google/Facebook/account login, vehicle number and chassis suffix, OTP, online payment",
+    "checked_on": "opened/read 2026-11-09",
+    "used_by": [
+      "G10",
+      "G54"
+    ]
+  },
+  {
+    "id": "OFF-019",
+    "title": "IRD TIN registration overview",
+    "type": "official",
+    "url": "https://www.ird.gov.lk/en/eservices/sitepages/registration.aspx",
+    "access_state": "read_live",
+    "date_signal": "undated",
+    "note": "Process overview and detailed e-service quick guide links",
+    "checked_on": "opened/read 2026-11-09",
+    "used_by": [
+      "G11"
+    ]
+  },
+  {
+    "id": "OFF-020",
+    "title": "IRD 2026 tax registration guidelines PDF",
+    "type": "official_pdf",
+    "url": "https://www.ird.gov.lk/en/Downloads/SiteAssets/TPR_Guidelines_2026_E.pdf",
+    "access_state": "pdf_read",
+    "date_signal": "document_2026",
+    "note": "2026 taxpayer identification and tax registration guidelines",
+    "checked_on": "opened/read 2026-11-09",
+    "used_by": [
+      "G11"
+    ]
+  },
+  {
+    "id": "OFF-021",
+    "title": "Ombudsman complaint instructions",
+    "type": "official",
+    "url": "http://www.ombudsman.gov.lk/index.php/submission-of-complaints/",
+    "access_state": "read_live",
+    "date_signal": "undated",
+    "note": "Written complaint in Sinhala/Tamil/English, documentation, scope exclusions, submission channels",
+    "checked_on": "opened/read 2026-11-09",
+    "used_by": [
+      "G12"
+    ]
+  },
+  {
+    "id": "OFF-022",
+    "title": "Labour Department online complaint",
+    "type": "official",
+    "url": "https://cms.labourdept.gov.lk/new-register",
+    "access_state": "read_live",
+    "date_signal": "undated",
+    "note": "Public labour complaint form with categories: salary, EPF, overtime, dismissal, safety, etc.",
+    "checked_on": "opened/read 2026-11-09",
+    "used_by": [
+      "G13"
+    ]
+  },
+  {
+    "id": "COM-001",
+    "title": "2026 Werahera one-day driving licence renewal",
+    "type": "reddit",
+    "url": "https://www.reddit.com/r/srilanka/comments/1wim9do/sri_lankan_driving_licence_oneday_renewal_guide/",
+    "access_state": "read_live",
+    "date_signal": "displayed_2_months_ago",
+    "note": "Detailed account of appointments, medical, fingerprints, payment and waiting; location, time and cost are anecdotal",
+    "checked_on": "opened/read 2026-11-09",
+    "used_by": [
+      "G09"
+    ]
+  },
+  {
+    "id": "COM-002",
+    "title": "2026 online passport urgent service walkthrough",
+    "type": "reddit",
+    "url": "https://www.reddit.com/r/srilanka/comments/1w0s6v2/sri_lankan_passport_online_application_guide_2026/",
+    "access_state": "read_live",
+    "date_signal": "displayed_2_months_ago",
+    "note": "Detailed online journey and biometrics visit; stated fees/Counter 14/15 are anecdotes, source notes AI-aided editing",
+    "checked_on": "opened/read 2026-11-09",
+    "used_by": [
+      "G05"
+    ]
+  },
+  {
+    "id": "COM-003",
+    "title": "National police clearance personal experience",
+    "type": "reddit",
+    "url": "https://www.reddit.com/r/srilanka/comments/1r5grlk/how_to_get_national_police_certificate_in_sri/",
+    "access_state": "read_live",
+    "date_signal": "displayed_9_months_ago",
+    "note": "Online application experience and different reported delivery periods; bribery allegation is unverified",
+    "checked_on": "opened/read 2026-11-09",
+    "used_by": [
+      "G03"
+    ]
+  },
+  {
+    "id": "COM-004",
+    "title": "eBMD certificate delivery experiences",
+    "type": "reddit",
+    "url": "https://www.reddit.com/r/srilanka/comments/1ib8646/i_ordered_birth_certificate_copy_online_and_got/",
+    "access_state": "read_live",
+    "date_signal": "original_older_2026_comments",
+    "note": "Some reports of quick delivery; 2026 follow-up highlights rejected requests and variation by DS office",
+    "checked_on": "opened/read 2026-11-09",
+    "used_by": [
+      "G08"
+    ]
+  },
+  {
+    "id": "COM-005",
+    "title": "2025 passport queue account",
+    "type": "reddit",
+    "url": "https://www.reddit.com/r/srilanka/comments/1ks2kee/getting_a_passport_in_2025_heres_my_experience/",
+    "access_state": "read_live",
+    "date_signal": "historical_2025",
+    "note": "Very long waiting experience, should not be represented as a 2026 current queue requirement",
+    "checked_on": "opened/read 2026-11-09",
+    "used_by": [
+      "G04"
+    ]
+  },
+  {
+    "id": "COM-006",
+    "title": "NIC renewal question",
+    "type": "reddit",
+    "url": "https://www.reddit.com/r/srilanka/comments/1j3whz9/how_to_renew_the_nic_in_sri_lanka/",
+    "access_state": "read_live",
+    "date_signal": "historical",
+    "note": "Potential photo identification mismatch at passport counter; anecdotal, not a published NIC renewal criterion",
+    "checked_on": "opened/read 2026-11-09",
+    "used_by": [
+      "G07"
+    ]
+  },
+  {
+    "id": "COM-007",
+    "title": "Quora lost NIC advice",
+    "type": "quora",
+    "url": "https://www.quora.com/I-am-from-Sri-Lanka-and-I-lost-my-ID-card-What-can-I-do-now",
+    "access_state": "read_live",
+    "date_signal": "mixed_older_answers",
+    "note": "Multiple older answers include potentially irrelevant or incorrect jurisdictional advice; never use without checking DRP",
+    "checked_on": "opened/read 2026-11-09",
+    "used_by": [
+      "G07"
+    ]
+  },
+  {
+    "id": "COM-008",
+    "title": "2026 driving licence experience question",
+    "type": "reddit",
+    "url": "https://www.reddit.com/r/srilanka/comments/1viq2rt/what_is_the_drivers_license_renewal_process_like/",
+    "access_state": "search_discovered",
+    "date_signal": "2026",
+    "note": "Alternative community experience to inspect",
+    "checked_on": "discovered 2026-11-09",
+    "used_by": [
+      "G09"
+    ]
+  },
+  {
+    "id": "COM-009",
+    "title": "2026 online passport discussions",
+    "type": "reddit",
+    "url": "https://www.reddit.com/r/srilanka/comments/1tejbbq/getting_the_passport_in_2026_how_goodbad_is_it_now/",
+    "access_state": "search_discovered",
+    "date_signal": "2026",
+    "note": "Alternative queue and timing accounts to inspect",
+    "checked_on": "discovered 2026-11-09",
+    "used_by": []
+  },
+  {
+    "id": "COM-010",
+    "title": "2026 NIC replacement experiences",
+    "type": "reddit",
+    "url": "https://www.reddit.com/r/srilanka/comments/1sgvf6w/lost_nic_and_drivers_license/",
+    "access_state": "search_discovered",
+    "date_signal": "2026",
+    "note": "Lost identity documents experience, not inspected",
+    "checked_on": "discovered 2026-11-09",
+    "used_by": []
+  },
+  {
+    "id": "COM-011",
+    "title": "2026 Reddit police reports for work",
+    "type": "reddit",
+    "url": "https://www.reddit.com/r/srilanka/comments/1nu9qcp/police_report_request_for_work/",
+    "access_state": "search_discovered",
+    "date_signal": "2025_or_2026",
+    "note": "Potential distinction police report vs national clearance certificate",
+    "checked_on": "discovered 2026-11-09",
+    "used_by": []
+  },
+  {
+    "id": "MEDIA-001",
+    "title": "eBMD how-to video",
+    "type": "youtube",
+    "url": "https://www.youtube.com/watch?v=__risodIcSU",
+    "access_state": "search_discovered",
+    "date_signal": "2025",
+    "note": "Creator video; no transcript review yet",
+    "checked_on": "discovered 2026-11-09",
+    "used_by": []
+  },
+  {
+    "id": "MEDIA-002",
+    "title": "2026 passport how-to video",
+    "type": "youtube",
+    "url": "https://www.youtube.com/watch?v=JdBvVVyPIa0",
+    "access_state": "search_discovered",
+    "date_signal": "2026",
+    "note": "Creator video; no transcript review yet",
+    "checked_on": "discovered 2026-11-09",
+    "used_by": []
+  },
+  {
+    "id": "OFF-023",
+    "title": "Police clearance instructions landing",
+    "type": "official",
+    "url": "https://police.lk/clearance-certificates/",
+    "access_state": "read_live",
+    "date_signal": "2026_page",
+    "note": "Live police.lk page links current hosted instruction PDFs EN/SI/TA, application and branch contacts",
+    "checked_on": "2026-11-09",
+    "used_by": []
+  },
+  {
+    "id": "OFF-024",
+    "title": "Police clearance English instruction PDF",
+    "type": "official_pdf",
+    "url": "https://police.lk/wp-content/uploads/2026/02/English_clearance_instruction_2024-12-03.pdf",
+    "access_state": "pdf_read",
+    "date_signal": "2024-12-03_content",
+    "note": "Seven-page PDF linked on the 2026 police.lk page, online-only instructions; process and fees require flow check",
+    "checked_on": "2026-11-09",
+    "used_by": []
+  },
+  {
+    "id": "OFF-025",
+    "title": "DRP official NIC fees notice",
+    "type": "official_pdf",
+    "url": "https://drp.gov.lk/en/assets/downloads/fees-english.pdf",
+    "access_state": "pdf_read",
+    "date_signal": "effective_2022-11-01",
+    "note": "Official fee notice first card Rs200, amend Rs500, lost Rs1000, one-day Rs2000 additional; check later revisions",
+    "checked_on": "2026-11-09",
+    "used_by": []
+  },
+  {
+    "id": "OFF-026",
+    "title": "Immigration Visit Visa Extension by class",
+    "type": "official",
+    "url": "https://www.immigration.gov.lk/pages_e.php?id=15",
+    "access_state": "read_live",
+    "date_signal": "site_footer_2026-11-06",
+    "note": "Four category branches, route limitations, documentation and online login links; internally conflicting business-visa wording",
+    "checked_on": "2026-11-09",
+    "used_by": []
+  },
+  {
+    "id": "OFF-027",
+    "title": "DMT charges for driving licence services",
+    "type": "official",
+    "url": "https://dmt.gov.lk/index.php?option=com_content&view=article&id=85&Itemid=170&lang=en",
+    "access_state": "read_live",
+    "date_signal": "amendments_through_2025-11-17",
+    "note": "Published regulation fees including normal and same-day renewal",
+    "checked_on": "2026-11-09",
+    "used_by": [
+      "G50",
+      "G52",
+      "G53"
+    ]
+  },
+  {
+    "id": "OFF-028",
+    "title": "RGD online deed and extract requests",
+    "type": "official",
+    "url": "https://www.rgd.gov.lk/web/index.php/en/e-services/e-bmd/request-deed-and-extract-copies-via-online-platform",
+    "access_state": "read_live",
+    "date_signal": "page_modified_2026-11-09",
+    "note": "Land registry routing, online application, remote payment and delivery",
+    "checked_on": "2026-11-09",
+    "used_by": [
+      "G14"
+    ]
+  },
+  {
+    "id": "OFF-029",
+    "title": "RGD general marriage registration",
+    "type": "official",
+    "url": "https://www.rgd.gov.lk/web/index.php/en/services/civil-registration/marriage/marriage-registration",
+    "access_state": "read_live",
+    "date_signal": "site_modified_2026-11-09",
+    "note": "General marriages under ordinance, residence, notice, age, exceptional licence; separate legal regimes need their own branches",
+    "checked_on": "2026-11-09",
+    "used_by": [
+      "G15"
+    ]
+  },
+  {
+    "id": "OFF-030",
+    "title": "RGD late registration of unregistered birth",
+    "type": "official",
+    "url": "https://www.rgd.gov.lk/web/index.php/en/services/civil-registration/birth/registration-of-unregistered-birth",
+    "access_state": "read_live",
+    "date_signal": "page_modified_2026-11-09",
+    "note": "3 months to 1 year vs over 1 year different evidentiary requirements",
+    "checked_on": "2026-11-09",
+    "used_by": [
+      "G16"
+    ]
+  },
+  {
+    "id": "OFF-031",
+    "title": "Human Rights Commission complaint instructions",
+    "type": "official",
+    "url": "https://hrcsl.lk/make-a-complaint/",
+    "access_state": "read_live",
+    "date_signal": "live_2026-11-09",
+    "note": "Multilingual complaint, who can complain, scope, remedies, referral and in-person/email/online channels",
+    "checked_on": "2026-11-09",
+    "used_by": [
+      "G17"
+    ]
+  },
+  {
+    "id": "OFF-032",
+    "title": "Sri Lanka Right to Information forms library",
+    "type": "official",
+    "url": "https://rti.gov.lk/rti-forms/",
+    "access_state": "read_live",
+    "date_signal": "live_2026-11-09",
+    "note": "RTI-01 initial application, RTI-10 designated officer appeal, commission appeal forms in multiple languages",
+    "checked_on": "2026-11-09",
+    "used_by": [
+      "G18"
+    ]
+  },
+  {
+    "id": "OFF-033",
+    "title": "Sri Lanka CERT report incident",
+    "type": "official",
+    "url": "https://cert.gov.lk/report_incident",
+    "access_state": "read_live",
+    "date_signal": "live_2026-11-09",
+    "note": "Urgent cyber incident hotline 101, online support; note excludes social-media incidents and financial scams from general mailbox",
+    "checked_on": "2026-11-09",
+    "used_by": [
+      "G19"
+    ]
+  },
+  {
+    "id": "OFF-034",
+    "title": "Sri Lanka Police lost phone report",
+    "type": "official",
+    "url": "https://ineed.police.lk/",
+    "access_state": "read_live",
+    "date_signal": "live_2026-11-09",
+    "note": "Lost Phone Police Complaint System public form; no submission performed",
+    "checked_on": "2026-11-09",
+    "used_by": [
+      "G20"
+    ]
+  },
+  {
+    "id": "OFF-035",
+    "title": "Urban Development Authority permits and approval process",
+    "type": "official",
+    "url": "https://www.uda.gov.lk/approval-process.html",
+    "access_state": "read_live",
+    "date_signal": "undated",
+    "note": "Building plans, subdivision approvals, CMC vs non-CMC process and documented authority workflow",
+    "checked_on": "2026-11-09",
+    "used_by": [
+      "G21"
+    ]
+  },
+  {
+    "id": "OFF-036",
+    "title": "SLBFE new or renewal registration",
+    "type": "official",
+    "url": "https://www.slbfe.lk/new-renew-registration/",
+    "access_state": "read_live",
+    "date_signal": "live_2026-11-09",
+    "note": "Overseas worker documentation and separate initial/re-entry renewal fees posted; changing taxes and requirements need revalidation",
+    "checked_on": "2026-11-09",
+    "used_by": [
+      "G22"
+    ]
+  },
+  {
+    "id": "OFF-037",
+    "title": "Labour Dept EPF division and forms",
+    "type": "official",
+    "url": "https://labourdept.gov.lk/epf-division-new/",
+    "access_state": "read_live",
+    "date_signal": "live_2026-11-09",
+    "note": "EPF registration, claim K, death claim L, partial withdrawal S, M medical forms; eligibility varies",
+    "checked_on": "2026-11-09",
+    "used_by": [
+      "G23"
+    ]
+  },
+  {
+    "id": "OFF-038",
+    "title": "ETF Board statutory benefits",
+    "type": "official",
+    "url": "https://etfb.lk/statutory-benefits/",
+    "access_state": "read_live",
+    "date_signal": "live_2026-11-09",
+    "note": "ETF withdrawal and 5-year rule exceptions and documentary requirements",
+    "checked_on": "2026-11-09",
+    "used_by": [
+      "G24"
+    ]
+  },
+  {
+    "id": "OFF-039",
+    "title": "Foreign Affairs online consular services",
+    "type": "official",
+    "url": "https://www.mfa.gov.lk/online-consular-services",
+    "access_state": "read_live",
+    "date_signal": "live_2026-11-09",
+    "note": "Attestation appointment, branch attestation, birth/marriage/death certification authentication and deferred document status",
+    "checked_on": "2026-11-09",
+    "used_by": [
+      "G25"
+    ]
+  },
+  {
+    "id": "OFF-040",
+    "title": "Department of Examinations certificate service",
+    "type": "official",
+    "url": "https://certificate.doenets.lk/",
+    "access_state": "read_live",
+    "date_signal": "live_2026-11-09",
+    "note": "Online examination certificates or verification results, for examinations year 2001 or later",
+    "checked_on": "2026-11-09",
+    "used_by": [
+      "G26"
+    ]
+  },
+  {
+    "id": "OFF-041",
+    "title": "Water Board online complaint intake",
+    "type": "official",
+    "url": "https://ebis.waterboard.lk/smartzone/English/CaptureComplaints",
+    "access_state": "read_live",
+    "date_signal": "live_2026-11-09",
+    "note": "Water outages, leaks, low pressure, sewerage, billing-related classes; public form observed only",
+    "checked_on": "2026-11-09",
+    "used_by": [
+      "G27"
+    ]
+  },
+  {
+    "id": "OFF-042",
+    "title": "TRCSL formal complaint escalation",
+    "type": "official",
+    "url": "https://www.trc.gov.lk/complaint/pages_e.php?id=134",
+    "access_state": "read_live",
+    "date_signal": "live_2026-11-09",
+    "note": "Escalate after service provider failure, complaint in writing; TRCSL operator response procedure",
+    "checked_on": "2026-11-09",
+    "used_by": [
+      "G28"
+    ]
+  },
+  {
+    "id": "OFF-043",
+    "title": "Sri Lanka Railways reservation FAQ",
+    "type": "official",
+    "url": "https://seatreservation.railway.gov.lk/mtktwebslr/faq",
+    "access_state": "read_live",
+    "date_signal": "live_2026-11-09",
+    "note": "Login, reservation window, five seats per booking, separate return tickets in some cases; more FAQ material exists",
+    "checked_on": "2026-11-09",
+    "used_by": [
+      "G29"
+    ]
+  },
+  {
+    "id": "OFF-044",
+    "title": "Immigration dual citizenship requirements",
+    "type": "official",
+    "url": "https://www.immigration.gov.lk/pages_e.php?id=4",
+    "access_state": "read_live",
+    "date_signal": "site_footer_2026-11-06",
+    "note": "Resumption vs retention, affidavits, birth, foreign citizenship proof; personalized eligibility required",
+    "checked_on": "2026-11-09",
+    "used_by": [
+      "G101",
+      "G30"
+    ]
+  },
+  {
+    "id": "OFF-045",
+    "title": "CEB contact and electricity service support",
+    "type": "official",
+    "url": "https://www.ceb.lk/contactus/en",
+    "access_state": "read_live",
+    "date_signal": "live_2026-11-09",
+    "note": "CEB call centre 1987 and office locator; contact only not full complaint submission verified",
+    "checked_on": "2026-11-09",
+    "used_by": [
+      "G31"
+    ]
+  },
+  {
+    "id": "OFF-046",
+    "title": "Ombudsman OMB01 form page",
+    "type": "official",
+    "url": "https://www.ombudsman.gov.lk/index.php/application-2/",
+    "access_state": "read_live",
+    "date_signal": "live_2026-11-09",
+    "note": "OMB01 application download and contact details",
+    "checked_on": "2026-11-09",
+    "used_by": []
+  },
+  {
+    "id": "OFF-047",
+    "title": "Official RGD land portal",
+    "type": "official",
+    "url": "https://online.land.rgd.gov.lk/",
+    "access_state": "search_discovered",
+    "date_signal": "unreviewed",
+    "note": "Deed and extract application portal; destination link from official RGD",
+    "checked_on": "2026-11-09",
+    "used_by": [
+      "G14"
+    ]
+  },
+  {
+    "id": "OFF-048",
+    "title": "DMT appointment system",
+    "type": "official",
+    "url": "https://dmtappointments.dmt.gov.lk/",
+    "access_state": "read_live",
+    "date_signal": "live_2026-11-09",
+    "note": "NIC, name, phone, service, district and date/time form, but booking not submitted",
+    "checked_on": "2026-11-09",
+    "used_by": []
+  },
+  {
+    "id": "OFF-049",
+    "title": "RTI-01 English request form PDF",
+    "type": "official_pdf",
+    "url": "https://rti.gov.lk/wp-content/uploads/2022/09/Information-Application-RTI-01E.pdf",
+    "access_state": "search_discovered",
+    "date_signal": "document_2022",
+    "note": "RTI forms page links the first-request form; form text not yet checked",
+    "checked_on": "2026-11-09",
+    "used_by": [
+      "G18"
+    ]
+  },
+  {
+    "id": "OFF-050",
+    "title": "UGC university online admissions portal",
+    "type": "official",
+    "url": "https://admission.ugc.ac.lk/",
+    "access_state": "search_discovered",
+    "date_signal": "unreviewed",
+    "note": "Application route found in search; no eligibility or date verified",
+    "checked_on": "2026-11-09",
+    "used_by": []
+  },
+  {
+    "id": "OFF-051",
+    "title": "Welfare Benefits Board application forms",
+    "type": "official",
+    "url": "https://wbb.gov.lk/web/form",
+    "access_state": "read_live",
+    "date_signal": "form_labeled_2024",
+    "note": "Old 2024 Aswesuma form and appeals forms shown; NOT safe for 2026 workflow without newer notices",
+    "checked_on": "2026-11-09",
+    "used_by": []
+  },
+  {
+    "id": "OFF-052",
+    "title": "Registrar of Companies eROC",
+    "type": "official",
+    "url": "https://eroc.drc.gov.lk/",
+    "access_state": "browser_access_uncertain",
+    "date_signal": "2026-11-09",
+    "note": "Page navigation was slow and not interpreted; incorporation guide separate and unreviewed",
+    "checked_on": "2026-11-09",
+    "used_by": []
+  },
+  {
+    "id": "OFF-053",
+    "title": "eROC incorporation guide PDF",
+    "type": "official_pdf",
+    "url": "https://erocapiv2.drc.gov.lk/pdf/3.6.1(a)Incorporation_Frontend.pdf",
+    "access_state": "search_discovered",
+    "date_signal": "unreviewed",
+    "note": "Version-dependent portal user guide requires matching actual eROC",
+    "checked_on": "2026-11-09",
+    "used_by": []
+  },
+  {
+    "id": "OFF-054",
+    "title": "Consumers Affairs Authority legacy complaint URL",
+    "type": "official",
+    "url": "https://caa.gov.lk/web/index.php?option=com_content&view=article&id=114&Itemid=563&lang=en",
+    "access_state": "error_page_observed",
+    "date_signal": "2026-11-09",
+    "note": "Browser showed 404 Component not found; not proof consumer complaint service unavailable",
+    "checked_on": "2026-11-09",
+    "used_by": []
+  },
+  {
+    "id": "OFF-055",
+    "title": "Examinations e-certificate English PDF",
+    "type": "official_pdf",
+    "url": "https://certificate.doenets.lk/assets/docs/english_instruction.pdf",
+    "access_state": "search_discovered",
+    "date_signal": "unreviewed",
+    "note": "Search discovered how-to PDF; inspect before publication",
+    "checked_on": "2026-11-09",
+    "used_by": [
+      "G26"
+    ]
+  },
+  {
+    "id": "OFF-056",
+    "title": "RGD eBMD customer portal",
+    "type": "official",
+    "url": "https://online.ebmd.rgd.gov.lk/",
+    "access_state": "read_live",
+    "date_signal": "live_2026-11-09",
+    "note": "Trilingual landing and request selection available; personal order/payment not tested",
+    "checked_on": "2026-11-09",
+    "used_by": []
+  },
+  {
+    "id": "COM-012",
+    "title": "One-day passport 2026 applicant field account",
+    "type": "reddit",
+    "url": "https://www.reddit.com/r/srilanka/comments/1ten8jq/one_day_passport_renewal_experience_details/",
+    "access_state": "read_live",
+    "date_signal": "2026_post_and_August_comment",
+    "note": "Reported morning queues/biometrics/payment and some comments on optional certified birth extract. Nonstandard document-age and arrival time anecdotes not policy.",
+    "checked_on": "2026-11-09",
+    "used_by": []
+  },
+  {
+    "id": "COM-013",
+    "title": "Driving licence renewal location comparisons",
+    "type": "reddit",
+    "url": "https://www.reddit.com/r/srilanka/comments/1viq2rt/what_is_the_drivers_license_renewal_process_like/",
+    "access_state": "read_live",
+    "date_signal": "2026_post",
+    "note": "Reports paper temporary vs card, Nugegoda and Werahera differences; timings and medical fee subjective.",
+    "checked_on": "2026-11-09",
+    "used_by": []
+  },
+  {
+    "id": "COM-014",
+    "title": "Police clearance processing-time discussion",
+    "type": "reddit",
+    "url": "https://www.reddit.com/r/srilanka/comments/1r73ba1/how_long_does_it_take_to_get_a_police_clearance/",
+    "access_state": "read_live",
+    "date_signal": "2026_post_2024_case_recalled",
+    "note": "Mixed retrospective and speculative timelines; unofficial sender address mentioned in thread must not be recommended.",
+    "checked_on": "2026-11-09",
+    "used_by": []
+  },
+  {
+    "id": "COM-015",
+    "title": "eBMD delayed delivery and DS backlog discussion",
+    "type": "reddit",
+    "url": "https://www.reddit.com/r/srilanka/comments/1lif8h8/any_info_on_current_state_of_online_certificates/",
+    "access_state": "read_live",
+    "date_signal": "2025_post_2026_followup",
+    "note": "One author reports delay from DS backlog and later fulfillment; 2026 followup reports variable DS processing, corroborates not promising 5-day delivery.",
+    "checked_on": "2026-11-09",
+    "used_by": []
+  },
+  {
+    "id": "OFF-057",
+    "title": "DRP Internal Affairs Unit reporting",
+    "url": "https://drp.gov.lk/en/iau.php",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "observed_live_2026-11-09",
+    "note": "Internal complaint channels: service, officer, corruption, suggestions; no complaint filed.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller; RGD/DMT/DRP extracted in deep review batch files",
+    "used_by": [
+      "G32"
+    ]
+  },
+  {
+    "id": "OFF-058",
+    "title": "DRP registered ICAO studios and photo standards",
+    "url": "https://drp.gov.lk/en/icao.php",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "observed_live_2026-11-09",
+    "note": "Studio application and renewal, six-month photo validity, displayed maximum Rs400 customer charge from 2023 notice.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller; RGD/DMT/DRP extracted in deep review batch files",
+    "used_by": [
+      "G33"
+    ]
+  },
+  {
+    "id": "OFF-059",
+    "title": "DRP GN circulars and exceptions",
+    "url": "https://drp.gov.lk/en/GN.php",
+    "type": "official",
+    "access_state": "read_live_index_not_full_instruction",
+    "date_signal": "index_only_live",
+    "note": "Links to NIC alternative birth evidence, police complaint guidance, same-day referral, temporary addresses; circular contents not read.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller; RGD/DMT/DRP extracted in deep review batch files",
+    "used_by": []
+  },
+  {
+    "id": "OFF-060",
+    "title": "RGD regular birth registration",
+    "url": "https://www.rgd.gov.lk/web/index.php/en/services/civil-registration/birth/birth-registration",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "observed_live_2026-11-09",
+    "note": "GN B23, Form CR01, local registrars, three-month free window and parental identity documents.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller; RGD/DMT/DRP extracted in deep review batch files",
+    "used_by": [
+      "G34"
+    ]
+  },
+  {
+    "id": "OFF-061",
+    "title": "RGD regular death registration",
+    "url": "https://www.rgd.gov.lk/web/index.php/en/services/civil-registration/death/death-registration",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "observed_live_2026-11-09",
+    "note": "GN B24, Form CR02, five-day notification and three-month free window.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller; RGD/DMT/DRP extracted in deep review batch files",
+    "used_by": [
+      "G35"
+    ]
+  },
+  {
+    "id": "OFF-062",
+    "title": "RGD late death registration",
+    "url": "https://www.rgd.gov.lk/web/index.php/en/services/civil-registration/death/registration-of-unregistered-death",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "observed_live_2026-11-09",
+    "note": "Late death declaration at Additional District Registrar; period constraints/exceptions require legal check.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller; RGD/DMT/DRP extracted in deep review batch files",
+    "used_by": [
+      "G36"
+    ]
+  },
+  {
+    "id": "OFF-063",
+    "title": "RGD marriage register error correction",
+    "url": "https://www.rgd.gov.lk/web/index.php/en/services/civil-registration/marriage/correction-of-errors-in-certificates",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "observed_live_2026-11-09",
+    "note": "Ordinary substantive correction via lawyer and District Court; clerical discrepancy review at DS.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller; RGD/DMT/DRP extracted in deep review batch files",
+    "used_by": [
+      "G37"
+    ]
+  },
+  {
+    "id": "OFF-064",
+    "title": "RGD translate certified birth document",
+    "url": "https://www.rgd.gov.lk/web/index.php/en/services/civil-registration/translation/translate-certificate-of-birth",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "observed_live_2026-11-09",
+    "note": "Service locations, originals/certified copy, form, stamped post envelope, displayed Rs600 fee/three working days.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller; RGD/DMT/DRP extracted in deep review batch files",
+    "used_by": [
+      "G38"
+    ]
+  },
+  {
+    "id": "OFF-065",
+    "title": "RGD registration of deeds and land documents",
+    "url": "https://www.rgd.gov.lk/web/index.php/en/services/document-land-registration/movable-and-immovable-properties/document-registration1",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "observed_live_2026-11-09",
+    "note": "Land registry by property location, eligible submitting persons, normal and expedited document classes.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller; RGD/DMT/DRP extracted in deep review batch files",
+    "used_by": [
+      "G39"
+    ]
+  },
+  {
+    "id": "OFF-066",
+    "title": "RGD registering Power of Attorney",
+    "url": "https://www.rgd.gov.lk/web/index.php/en/services/document-land-registration/power-of-attorney/registration-of-power-of-attorney",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "observed_live_2026-11-09",
+    "note": "One/three-month submission thresholds, notary/witness requirements, original/certified and identity documents.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller; RGD/DMT/DRP extracted in deep review batch files",
+    "used_by": [
+      "G40"
+    ]
+  },
+  {
+    "id": "OFF-067",
+    "title": "RGD obtaining divorce certificate general and special regimes",
+    "url": "https://www.rgd.gov.lk/web/index.php/en/services/civil-registration/marriage/obtain-certificate-of-divorce",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "observed_live_2026-11-09",
+    "note": "Judicial processes vary by marriage law; page describes appeal waiting for some divorce certificates.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller; RGD/DMT/DRP extracted in deep review batch files",
+    "used_by": [
+      "G41"
+    ]
+  },
+  {
+    "id": "OFF-068",
+    "title": "RGD translate certified marriage document",
+    "url": "https://www.rgd.gov.lk/web/index.php/en/services/civil-registration/translation/translate-certificate-of-marriage",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "observed_live_2026-11-09",
+    "note": "No one-day service listed; application, original/certified document, stamped postal envelope, displayed fees and timing.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller; RGD/DMT/DRP extracted in deep review batch files",
+    "used_by": [
+      "G42"
+    ]
+  },
+  {
+    "id": "OFF-069",
+    "title": "RGD search land registration documents",
+    "url": "https://www.rgd.gov.lk/web/index.php/en/services/document-land-registration/movable-and-immovable-properties/document-search1",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "observed_live_2026-11-09",
+    "note": "Notary/authorized representative, A33A/B forms, cash search fee, registry routing.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller; RGD/DMT/DRP extracted in deep review batch files",
+    "used_by": [
+      "G43"
+    ]
+  },
+  {
+    "id": "OFF-070",
+    "title": "RGD cancel Power of Attorney",
+    "url": "https://www.rgd.gov.lk/web/index.php/en/services/document-land-registration/power-of-attorney/cancellation-of-registered-power-of-attorney",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "observed_live_2026-11-09",
+    "note": "Notice to other party, notary-prepared cancellation, registry office and identity evidence.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller; RGD/DMT/DRP extracted in deep review batch files",
+    "used_by": [
+      "G44"
+    ]
+  },
+  {
+    "id": "OFF-071",
+    "title": "DMT first registration of vehicle",
+    "url": "https://dmt.gov.lk/index.php?option=com_content&view=article&id=23&Itemid=147&lang=en",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "observed_live_2026-11-09",
+    "note": "MTA-2 vehicle registration, originals/import documents, vehicle photos, TIN evidence; head office and bicycle branches.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller; RGD/DMT/DRP extracted in deep review batch files",
+    "used_by": [
+      "G45"
+    ]
+  },
+  {
+    "id": "OFF-072",
+    "title": "DMT transfer vehicle ownership",
+    "url": "https://dmt.gov.lk/index.php?option=com_content&view=article&id=24&Itemid=148&lang=en",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "observed_live_2026-11-09",
+    "note": "MTA-6 A/A1/B/B1 and MTA-8 C/C1 roles; registered post transferor; buyer submission; one-day limits.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller; RGD/DMT/DRP extracted in deep review batch files",
+    "used_by": [
+      "G46"
+    ]
+  },
+  {
+    "id": "OFF-073",
+    "title": "DMT vehicle first registration fee schedule",
+    "url": "https://dmt.gov.lk/index.php?option=com_content&view=article&id=39&Itemid=156&lang=en",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "observed_live_2026-11-09",
+    "note": "Class-based charge table including first registration, plates, inspection and late fees; check latest gazettes.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller; RGD/DMT/DRP extracted in deep review batch files",
+    "used_by": [
+      "G45"
+    ]
+  },
+  {
+    "id": "OFF-074",
+    "title": "DMT vehicle ownership transfer fees",
+    "url": "https://dmt.gov.lk/index.php?option=com_content&view=article&id=40&Itemid=157&lang=en",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "observed_live_2026-11-09",
+    "note": "Normal/one-day class-based fees; old gazette 2022 referenced, possible later changes.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller; RGD/DMT/DRP extracted in deep review batch files",
+    "used_by": [
+      "G46"
+    ]
+  },
+  {
+    "id": "OFF-075",
+    "title": "DMT change vehicle particulars and vehicle CR replacement",
+    "url": "https://dmt.gov.lk/index.php?option=com_content&view=article&id=42&Itemid=159&lang=en",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "observed_live_2026-11-09",
+    "note": "CMT72 change of details; CMT65 lost certificate, police report, leasing no-objection; cancellation MTA67.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller; RGD/DMT/DRP extracted in deep review batch files",
+    "used_by": [
+      "G47",
+      "G48",
+      "G55"
+    ]
+  },
+  {
+    "id": "OFF-076",
+    "title": "DMT vehicle class and driver's licence classes",
+    "url": "https://dmt.gov.lk/index.php?option=com_content&view=article&id=46&Itemid=163&lang=en",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "observed_live_2026-11-09",
+    "note": "Licence classes A,A1,B,B1,C,C1,etc. This is information not itself an application.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller; RGD/DMT/DRP extracted in deep review batch files",
+    "used_by": [
+      "G49",
+      "G51"
+    ]
+  },
+  {
+    "id": "OFF-077",
+    "title": "DMT first driving licence and learner permit",
+    "url": "https://dmt.gov.lk/index.php?option=com_content&view=article&id=48&Itemid=164&lang=en",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "observed_live_2026-11-09",
+    "note": "Age restrictions, learner permit, written and practical tests, medical, online/offline offices.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller; RGD/DMT/DRP extracted in deep review batch files",
+    "used_by": [
+      "G49",
+      "G51"
+    ]
+  },
+  {
+    "id": "OFF-078",
+    "title": "DMT duplicate driving licence and change of particulars",
+    "url": "https://dmt.gov.lk/index.php?option=com_content&view=article&id=50&Itemid=166&lang=en",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "observed_live_2026-11-09",
+    "note": "Police report dated within six months for loss, ID; birth/marriage/divorce proof or GN address record for corrections.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller; RGD/DMT/DRP extracted in deep review batch files",
+    "used_by": [
+      "G50"
+    ]
+  },
+  {
+    "id": "OFF-079",
+    "title": "DMT add licence vehicle class",
+    "url": "https://dmt.gov.lk/index.php?option=com_content&view=article&id=51&Itemid=167&lang=en",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "observed_live_2026-11-09",
+    "note": "Different written/practical test requirements for adding light versus heavy class.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller; RGD/DMT/DRP extracted in deep review batch files",
+    "used_by": [
+      "G51"
+    ]
+  },
+  {
+    "id": "OFF-080",
+    "title": "DMT convert old driving licence to new",
+    "url": "https://dmt.gov.lk/index.php?option=com_content&view=article&id=52&Itemid=168&lang=en",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "observed_live_2026-11-09",
+    "note": "Old licence, NIC/passport with NIC, medical within six months.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller; RGD/DMT/DRP extracted in deep review batch files",
+    "used_by": [
+      "G52"
+    ]
+  },
+  {
+    "id": "OFF-081",
+    "title": "DMT conversion of foreign driver's licence",
+    "url": "https://dmt.gov.lk/index.php?option=com_content&view=article&id=53&Itemid=169&lang=en",
+    "type": "official",
+    "access_state": "read_live_index_not_full_instruction",
+    "date_signal": "index_only_live",
+    "note": "Refers to English and Sinhala circular. Circular not yet read, therefore conversion eligibility unverified.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller; RGD/DMT/DRP extracted in deep review batch files",
+    "used_by": [
+      "G53"
+    ]
+  },
+  {
+    "id": "OFF-082",
+    "title": "DMT vehicle emissions testing",
+    "url": "https://dmt.gov.lk/index.php?option=com_content&view=article&id=57&Itemid=174&lang=en",
+    "type": "official",
+    "access_state": "read_live_staleness_risk",
+    "date_signal": "observed_live_legacy_flags",
+    "note": "Vehicle CR, warm engine, no oil/water leaks; historical fee numbers and emissions exemptions need current confirmation.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller; RGD/DMT/DRP extracted in deep review batch files",
+    "used_by": [
+      "G54"
+    ]
+  },
+  {
+    "id": "OFF-083",
+    "title": "DMT registered vehicle information service",
+    "url": "https://dmt.gov.lk/index.php?option=com_content&view=article&id=55&Itemid=171&lang=en",
+    "type": "official",
+    "access_state": "read_live_landing",
+    "date_signal": "landing_only",
+    "note": "Landing page points to a service for vehicle records; target route not yet opened.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller; RGD/DMT/DRP extracted in deep review batch files",
+    "used_by": [
+      "G56"
+    ]
+  },
+  {
+    "id": "OFF-084",
+    "title": "DMT form downloads and notices",
+    "url": "https://dmt.gov.lk/index.php?option=com_content&view=article&id=17&Itemid=133&lang=en",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "observed_live_mixed_vintages",
+    "note": "MTA2, MTA6/8, CMT65, CMT72, traffic regulations; page contains historical 2016 procurement material.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller; RGD/DMT/DRP extracted in deep review batch files",
+    "used_by": [
+      "G48",
+      "G55"
+    ]
+  },
+  {
+    "id": "OFF-085",
+    "title": "DMT registering ownership and transfer one-day exclusions",
+    "url": "https://dmt.gov.lk/index.php?option=com_content&view=article&id=24&Itemid=148&lang=en",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "observed_live_2026-11-09",
+    "note": "Dedicated one-day service rules nested within transfer page, some cases explicitly excluded.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller; RGD/DMT/DRP extracted in deep review batch files",
+    "used_by": [
+      "G46"
+    ]
+  },
+  {
+    "id": "OFF-086",
+    "title": "DMT foreign driving licence conversion circular 2022/14",
+    "url": "https://dmt.gov.lk/images/PDF/Downloads/Forms/circulars/2022_14e.pdf",
+    "type": "official_pdf",
+    "access_state": "pdf_read",
+    "date_signal": "document_2022-11-14_page_still_linked_2026",
+    "note": "Two-page official circular: eligible issuing states, full licence at least one year validity, A/B classes, NTMI medical and practical test, foreigner 1-year Sri Lankan visa; old circular needs supersession review.",
+    "checked_on": "2026-11-09",
+    "used_by": [
+      "G53"
+    ]
+  },
+  {
+    "id": "OFF-087",
+    "title": "DRP download forms and NIC exceptions index",
+    "url": "https://drp.gov.lk/en/downloads.php",
+    "note": "Current DRP downloads list NIC, English translation, temporary residence, dual citizenship and deceased-card forms; individual PDFs unreviewed.",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "browser_checked_2026-11-09_page_footer_2026",
+    "checked_on": "2026-11-09",
+    "used_by": []
+  },
+  {
+    "id": "OFF-088",
+    "title": "DRP NIC lookup record missing at bank",
+    "url": "https://drp.gov.lk/en/nicverification.php",
+    "note": "Consent-based NIC lookup for registered institutions; if bank says NIC record missing, branch accepts last NIC + original birth certificate and contact via email or provincial office; digital privacy risk.",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "browser_checked_2026-11-09_page_footer_2026",
+    "checked_on": "2026-11-09",
+    "used_by": [
+      "G57"
+    ]
+  },
+  {
+    "id": "OFF-089",
+    "title": "RGD e-services contact/complaints form",
+    "url": "https://www.rgd.gov.lk/web/index.php/en/component/complaints/?view=complaint&Itemid=234",
+    "note": "Inquiry/complaint/suggestion form has name, email, contact, type, area and message; no submission or acknowledgment tested.",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "browser_checked_2026-11-09_page_footer_2026",
+    "checked_on": "2026-11-09",
+    "used_by": [
+      "G58"
+    ]
+  },
+  {
+    "id": "OFF-090",
+    "title": "RGD notary services index",
+    "url": "https://www.rgd.gov.lk/web/index.php/en/services/document-land-registration/notary",
+    "note": "Notary first licence, new language, jurisdiction, non-lawyer notary and directory links; index only.",
+    "type": "official",
+    "access_state": "read_live_index_only",
+    "date_signal": "browser_checked_2026-11-09_page_footer_2026",
+    "checked_on": "2026-11-09",
+    "used_by": []
+  },
+  {
+    "id": "OFF-091",
+    "title": "RGD Bim Saviya title registration overview",
+    "url": "https://www.rgd.gov.lk/web/index.php/en/services/document-land-registration/title/title-registration",
+    "note": "Registration of Title Act No 21 of 1998; Survey, Title Settlement and RGD responsibilities, different from deed registration.",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "browser_checked_2026-11-09_page_footer_2026",
+    "checked_on": "2026-11-09",
+    "used_by": [
+      "G59"
+    ]
+  },
+  {
+    "id": "OFF-092",
+    "title": "RGD subsequent title transactions",
+    "url": "https://www.rgd.gov.lk/web/index.php/en/services/document-land-registration/title/transactions",
+    "note": "Title certificate transactions, notary instrument, stamp duties, title-based registration, Ti.Re.31, seven working day submission and Gazette 2308/27.",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "browser_checked_2026-11-09_page_footer_2026",
+    "checked_on": "2026-11-09",
+    "used_by": [
+      "G59"
+    ]
+  },
+  {
+    "id": "OFF-093",
+    "title": "RGD first notary licence",
+    "url": "https://www.rgd.gov.lk/web/index.php/en/services/document-land-registration/notary/obtaining-license-at-first-time",
+    "note": "Attorney enrollment certificate, notarial apprenticeship certificate, application, NIC, fee; eligibility limited to qualifying notaries.",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "browser_checked_2026-11-09_page_footer_2026",
+    "checked_on": "2026-11-09",
+    "used_by": [
+      "G60"
+    ]
+  },
+  {
+    "id": "OFF-094",
+    "title": "RGD notary additional languages",
+    "url": "https://www.rgd.gov.lk/web/index.php/en/services/document-land-registration/notary/obtaining-license-for-additional-languages-closed",
+    "note": "Additional language licensure: GCE O/L credit, original notary licence, documents, paid fee. Publication page path ends 'closed' but page content active; check service status.",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "browser_checked_2026-11-09_page_footer_2026",
+    "checked_on": "2026-11-09",
+    "used_by": [
+      "G61"
+    ]
+  },
+  {
+    "id": "OFF-095",
+    "title": "RGD change notary judicial zone",
+    "url": "https://www.rgd.gov.lk/web/index.php/en/services/document-land-registration/notary/changing-of-jurisdiction-zone-of-a-notary-public",
+    "note": "Transfer requires original notary licence and recommendation or affidavit, annual High Court licence, per-language fee.",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "browser_checked_2026-11-09_page_footer_2026",
+    "checked_on": "2026-11-09",
+    "used_by": [
+      "G62"
+    ]
+  },
+  {
+    "id": "OFF-096",
+    "title": "RGD non-lawyer notaries entry",
+    "url": "https://www.rgd.gov.lk/web/index.php/en/services/document-land-registration/notary/recruiting-persons-as-notaries-who-are-not-attorney-at-law",
+    "note": "Page cites Gazette Extraordinary 1977/16 dated 2016 but no actionable current application details; do not create full instruction guide.",
+    "type": "official",
+    "access_state": "read_live_index_only",
+    "date_signal": "browser_checked_2026-11-09_page_footer_2026",
+    "checked_on": "2026-11-09",
+    "used_by": []
+  },
+  {
+    "id": "OFF-097",
+    "title": "DMT overview index not procedure",
+    "url": "https://dmt.gov.lk/index.php?option=com_content&view=article&id=9&Itemid=124&lang=en",
+    "note": "About/mission only, not guide.",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "browser_checked_2026-11-09_page_footer_2026",
+    "checked_on": "2026-11-09",
+    "used_by": []
+  },
+  {
+    "id": "OFF-098",
+    "title": "DMT 2026 motorcycle registration data notice",
+    "url": "https://dmt.gov.lk/index.php?option=com_content&view=article&id=106:2026-10-30-02-25-43&catid=8&Itemid=140&lang=en",
+    "note": "Recent DMT notice dated 2026-10-30 about currently used unregistered motorcycles; Sinhala/Tamil files linked but not read.",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "browser_checked_2026-11-09_page_footer_2026",
+    "checked_on": "2026-11-09",
+    "used_by": []
+  },
+  {
+    "id": "OFF-099",
+    "title": "DMT FAQ page placeholder",
+    "url": "https://dmt.gov.lk/index.php?option=com_content&view=article&id=18&Itemid=134&lang=en",
+    "note": "Actual webpage reads 'This page is under constructions'; no FAQ advice available from page.",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "browser_checked_2026-11-09_page_footer_2026",
+    "checked_on": "2026-11-09",
+    "used_by": []
+  },
+  {
+    "id": "OFF-100",
+    "title": "Consumer Affairs Authority - Consumer Complaints",
+    "url": "https://caa.gov.lk/web/index.php?option=com_content&view=article&id=114&Itemid=563&lang=en",
+    "note": "CAA receives complaints about goods and services, warranty/guarantee breaches; postal Director General route and 1977 hotline.",
+    "access_state": "read_live",
+    "date_signal": "site_footer_2026-11-06",
+    "type": "official",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller observation, source text or notes saved in MULTI_AGENCY* review batches",
+    "used_by": [
+      "G63"
+    ]
+  },
+  {
+    "id": "OFF-101",
+    "title": "CAA FAQs and consumer complaint submission",
+    "url": "https://caa.gov.lk/web/index.php?option=com_content&view=article&id=75&Itemid=496",
+    "note": "CAA FAQ mentions written complaint with supporting documents within 3 months, no charge, district office option; deadline needs legal recheck.",
+    "access_state": "read_live",
+    "date_signal": "site_footer_2026-11-06",
+    "type": "official",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller observation, source text or notes saved in MULTI_AGENCY* review batches",
+    "used_by": [
+      "G63"
+    ]
+  },
+  {
+    "id": "OFF-102",
+    "title": "PUCSL Electricity Consumer overview",
+    "url": "https://www.pucsl.gov.lk/electricity/consumer/",
+    "note": "Supplier complaint first, retain reference, response within 14 days; page ambiguously refers to 14/28-day escalation.",
+    "access_state": "read_live",
+    "date_signal": "copyright_2026_no_document_update_date",
+    "type": "official",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller observation, source text or notes saved in MULTI_AGENCY* review batches",
+    "used_by": [
+      "G64",
+      "G65"
+    ]
+  },
+  {
+    "id": "OFF-103",
+    "title": "PUCSL electricity complaint options",
+    "url": "https://www.pucsl.gov.lk/electricity/consumer/complaints/",
+    "note": "PUCSL DRS, post, phone, email, fax listed after supplier complaint; defines complaint versus dispute.",
+    "access_state": "read_live",
+    "date_signal": "copyright_2026",
+    "type": "official",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller observation, source text or notes saved in MULTI_AGENCY* review batches",
+    "used_by": [
+      "G65",
+      "G66"
+    ]
+  },
+  {
+    "id": "OFF-104",
+    "title": "PUCSL making electricity complaint steps",
+    "url": "https://www.pucsl.gov.lk/electricity/consumer/complaints/making-a-complaint/",
+    "note": "Step 1 says write to Area Engineer; other steps headings appear empty in extracted text.",
+    "access_state": "read_live_partial",
+    "date_signal": "copyright_2026",
+    "type": "official",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller observation, source text or notes saved in MULTI_AGENCY* review batches",
+    "used_by": [
+      "G64"
+    ]
+  },
+  {
+    "id": "OFF-105",
+    "title": "PUCSL complaint handling procedure",
+    "url": "https://www.pucsl.gov.lk/electricity/consumer/complaints/complaint-handling-procedure-chp/",
+    "note": "Commission may seek supplier observations; later steps unpopulated in extracted text.",
+    "access_state": "read_live_partial",
+    "date_signal": "copyright_2026",
+    "type": "official",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller observation, source text or notes saved in MULTI_AGENCY* review batches",
+    "used_by": [
+      "G65"
+    ]
+  },
+  {
+    "id": "OFF-106",
+    "title": "PUCSL dispute-resolution procedure",
+    "url": "https://www.pucsl.gov.lk/electricity/consumer/complaints/dispute-resolution-procedure-drp/",
+    "note": "PUCSL discusses pre-mediation assessment between mediation/arbitration/courts; details missing in text.",
+    "access_state": "read_live_partial",
+    "date_signal": "copyright_2026",
+    "type": "official",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller observation, source text or notes saved in MULTI_AGENCY* review batches",
+    "used_by": [
+      "G66"
+    ]
+  },
+  {
+    "id": "OFF-107",
+    "title": "PUCSL electricity complaints FAQ",
+    "url": "https://www.pucsl.gov.lk/electricity/consumer/complaints/faqs/",
+    "note": "Defines complaint and dispute; FAQ content partly collapsed, not all answers read.",
+    "access_state": "read_live_partial",
+    "date_signal": "copyright_2026",
+    "type": "official",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller observation, source text or notes saved in MULTI_AGENCY* review batches",
+    "used_by": []
+  },
+  {
+    "id": "OFF-108",
+    "title": "Welfare Benefits Board home Aswesuma",
+    "url": "https://wbb.gov.lk/",
+    "note": "WBB home shows 1924, 2025 appeal submission, 2025 personal information updates and 2026 upload link; no 2026 new eligibility guarantee.",
+    "access_state": "read_live",
+    "date_signal": "site_content_2025_2026",
+    "type": "official",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller observation, source text or notes saved in MULTI_AGENCY* review batches",
+    "used_by": [
+      "G78"
+    ]
+  },
+  {
+    "id": "OFF-109",
+    "title": "WBB forms including old Aswesuma application",
+    "url": "https://wbb.gov.lk/web/form",
+    "note": "Form catalogue displays 2024 beneficiary application and appeals forms; NOT current 2026 application guarantee.",
+    "access_state": "read_live_legacy_flags",
+    "date_signal": "forms_labeled_2024",
+    "type": "official",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller observation, source text or notes saved in MULTI_AGENCY* review batches",
+    "used_by": [
+      "G78"
+    ]
+  },
+  {
+    "id": "OFF-110",
+    "title": "WBB eServices landing",
+    "url": "https://eservices.wbb.gov.lk/",
+    "note": "Multilingual Social Registry 2025 landing; applicant form/appeal was not exercised.",
+    "access_state": "read_live_landing",
+    "date_signal": "landing_2025",
+    "type": "official",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller observation, source text or notes saved in MULTI_AGENCY* review batches",
+    "used_by": [
+      "G78"
+    ]
+  },
+  {
+    "id": "OFF-111",
+    "title": "UGC official admissions and 2025/26 registration",
+    "url": "https://www.ugc.ac.lk/",
+    "note": "UGC homepage with current 2025/26 instructions, dated registration/appeals deadlines; 2026-11-09 website.",
+    "access_state": "read_live",
+    "date_signal": "website_2026-11-09",
+    "type": "official",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller observation, source text or notes saved in MULTI_AGENCY* review batches",
+    "used_by": [
+      "G70"
+    ]
+  },
+  {
+    "id": "OFF-112",
+    "title": "UGC university admissions criteria overview",
+    "url": "https://www.ugc.ac.lk/index.php?option=com_content&view=article&id=25&Itemid=11&lang=en",
+    "note": "UGC explains statutory university admission role, district selection, foreign qualification admission and contacts.",
+    "access_state": "read_live",
+    "date_signal": "website_2026-11-09",
+    "type": "official",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller observation, source text or notes saved in MULTI_AGENCY* review batches",
+    "used_by": []
+  },
+  {
+    "id": "OFF-113",
+    "title": "UGC university handbooks 2025/26",
+    "url": "https://www.ugc.ac.lk/index.php?option=com_content&view=article&id=1801&Itemid=258&lang=en",
+    "note": "English/Sinhala/Tamil 2025/26 handbooks linked; PDFs not individually reviewed.",
+    "access_state": "read_live_index",
+    "date_signal": "academic_year_2025_2026",
+    "type": "official",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller observation, source text or notes saved in MULTI_AGENCY* review batches",
+    "used_by": []
+  },
+  {
+    "id": "OFF-114",
+    "title": "UGC selection letter login portal",
+    "url": "https://admission.ugc.ac.lk/selection-letter/#/",
+    "note": "2025/26 trilingual portal offers Login to obtain selection letters, login transaction not attempted.",
+    "access_state": "read_live_landing",
+    "date_signal": "academic_year_2025_2026",
+    "type": "official",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller observation, source text or notes saved in MULTI_AGENCY* review batches",
+    "used_by": [
+      "G70"
+    ]
+  },
+  {
+    "id": "OFF-115",
+    "title": "UGC ragging and SGBV complaint portal",
+    "url": "https://eugc.ugc.ac.lk/complaint-portal/",
+    "note": "Official trilingual portal says Ragging / Sexual and Gender-based Violence complaints, public entry login.",
+    "access_state": "read_live_landing",
+    "date_signal": "undated_live_2026_11_09",
+    "type": "official",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller observation, source text or notes saved in MULTI_AGENCY* review batches",
+    "used_by": [
+      "G69"
+    ]
+  },
+  {
+    "id": "OFF-116",
+    "title": "UGC University Services Appeals Board",
+    "url": "https://www.ugc.ac.lk/index.php?option=com_content&view=article&id=52&Itemid=22&lang=en",
+    "note": "Staff appointments, promotions and disciplinary appeals under Universities Act sections 86-88; NOT student admission appeal.",
+    "access_state": "read_live",
+    "date_signal": "website_2026-11-09",
+    "type": "official",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller observation, source text or notes saved in MULTI_AGENCY* review batches",
+    "used_by": [
+      "G71"
+    ]
+  },
+  {
+    "id": "OFF-117",
+    "title": "Department of Examinations home",
+    "url": "https://www.doenets.lk/",
+    "note": "DOE links examination results, admission cards, forms, 1911 hotline, re-scrutiny notices; specific form not inspected.",
+    "access_state": "read_live",
+    "date_signal": "2026_notices_page",
+    "type": "official",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller observation, source text or notes saved in MULTI_AGENCY* review batches",
+    "used_by": []
+  },
+  {
+    "id": "OFF-118",
+    "title": "SLMC professional practitioner complaints",
+    "url": "https://www.slmc.gov.lk/en/services/public/complaint",
+    "note": "Formal written complaint to Registrar, certain affidavit requirement under 1990 regulations; staged assessment; site contains unresolved [X]-member placeholder.",
+    "access_state": "read_live",
+    "date_signal": "copyright_2026",
+    "type": "official",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller observation, source text or notes saved in MULTI_AGENCY* review batches",
+    "used_by": [
+      "G67",
+      "G68"
+    ]
+  },
+  {
+    "id": "OFF-119",
+    "title": "SLMC patient rights and responsibilities",
+    "url": "https://www.slmc.gov.lk/en/services/public/patient-rights",
+    "note": "Official statements about registered care, second opinion, consent, confidentiality, and complaints; privacy caveats.",
+    "access_state": "read_live",
+    "date_signal": "copyright_2026",
+    "type": "official",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller observation, source text or notes saved in MULTI_AGENCY* review batches",
+    "used_by": [
+      "G67"
+    ]
+  },
+  {
+    "id": "OFF-120",
+    "title": "SLMC support ticket service",
+    "url": "https://www.slmc.gov.lk/en/support-ticket",
+    "note": "Ticket category selection, reference number and status tracking for complaints and professional queries; ticket submission not tested.",
+    "access_state": "read_live",
+    "date_signal": "copyright_2026",
+    "type": "official",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller observation, source text or notes saved in MULTI_AGENCY* review batches",
+    "used_by": [
+      "G68"
+    ]
+  },
+  {
+    "id": "OFF-121",
+    "title": "IRD tax evasion reporting form",
+    "url": "https://www.ird.gov.lk/en/SitePages/TaxEvasionFeedback.aspx?menuid=1701",
+    "note": "Official tax evasion report fields and CAPTCHA; last updated 2016-04-29, strong outdatedness warning.",
+    "access_state": "read_live_staleness_risk",
+    "date_signal": "last_updated_2016-04-29",
+    "type": "official",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller observation, source text or notes saved in MULTI_AGENCY* review batches",
+    "used_by": [
+      "G76"
+    ]
+  },
+  {
+    "id": "OFF-122",
+    "title": "IRD tax calendar landing",
+    "url": "https://www.ird.gov.lk/en/publications/SitePages/Tax%20Calendar.aspx?menuid=1405",
+    "note": "Shows tax calendar 2026, attached dates were not inspected and page last updated 2025-01-02.",
+    "access_state": "read_live_index",
+    "date_signal": "page_updated_2025-01-02",
+    "type": "official",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller observation, source text or notes saved in MULTI_AGENCY* review batches",
+    "used_by": []
+  },
+  {
+    "id": "OFF-123",
+    "title": "IRD quick guides index",
+    "url": "https://www.ird.gov.lk/en/Downloads/SitePages/Quick%20Guides.aspx?menuid=1606",
+    "note": "Service guide links, page last updated 2017-09-07; service versions need updating.",
+    "access_state": "read_live_legacy_flags",
+    "date_signal": "last_updated_2017-09-07",
+    "type": "official",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller observation, source text or notes saved in MULTI_AGENCY* review batches",
+    "used_by": []
+  },
+  {
+    "id": "OFF-124",
+    "title": "CBSL 2026 financial consumer regulations page",
+    "url": "https://www.cbsl.gov.lk/en/laws/financial-consumer-protection",
+    "note": "Lists 2023 Financial Consumer Protection Regulations and two 2026 guidelines on term loan settlement and credit card operations.",
+    "access_state": "read_live",
+    "date_signal": "2026-11-05_latest_listed",
+    "type": "official",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller observation, source text or notes saved in MULTI_AGENCY* review batches",
+    "used_by": [
+      "G104"
+    ]
+  },
+  {
+    "id": "OFF-125",
+    "title": "CBSL Financial Consumer Protection Regulations No 1 of 2023 PDF",
+    "url": "https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/laws/cdg/fcrd_regulations_no_01_of_2023_e.pdf",
+    "note": "Official 19-page Gazette dated Aug 9 2023 applies to regulated financial providers; later amendments/status not checked.",
+    "access_state": "pdf_read",
+    "date_signal": "gazette_2023-08-09",
+    "type": "official_pdf",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller observation, source text or notes saved in MULTI_AGENCY* review batches",
+    "used_by": [
+      "G103"
+    ]
+  },
+  {
+    "id": "OFF-126",
+    "title": "CRIB home/credit reporting services",
+    "url": "https://www.crib.lk/en",
+    "note": "Shows legal mandate, consumer report, CRIB score, member and MyReport users and 2026 updates.",
+    "access_state": "read_live",
+    "date_signal": "copyright_2026",
+    "type": "official",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller observation, source text or notes saved in MULTI_AGENCY* review batches",
+    "used_by": [
+      "G73"
+    ]
+  },
+  {
+    "id": "OFF-127",
+    "title": "CRIB how to obtain MyReport",
+    "url": "https://www.crib.lk/en/help-desk/how-to-obtain-your-credit-report",
+    "note": "Explains individual online or in-person registration, accepted IDs, 24x7 online service, financial report ordering; credentials secure.",
+    "access_state": "read_live",
+    "date_signal": "copyright_2026",
+    "type": "official",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller observation, source text or notes saved in MULTI_AGENCY* review batches",
+    "used_by": [
+      "G73",
+      "G74"
+    ]
+  },
+  {
+    "id": "OFF-128",
+    "title": "CRIB disputes resolution process",
+    "url": "https://www.crib.lk/en/help-desk/disputes-resolution-process",
+    "note": "Owner must dispute based on recent MyReport, standard DRF and supporting proof within 30 days; 14-day minimum processing depends on lender.",
+    "access_state": "read_live",
+    "date_signal": "copyright_2026",
+    "type": "official",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller observation, source text or notes saved in MULTI_AGENCY* review batches",
+    "used_by": [
+      "G75"
+    ]
+  },
+  {
+    "id": "OFF-129",
+    "title": "CRIB FAQs",
+    "url": "https://www.crib.lk/en/help-desk/faqs",
+    "note": "FAQ questions around disputes, loan rejections, status and credit scores; answers not fully expanded.",
+    "access_state": "read_live_partial",
+    "date_signal": "copyright_2026",
+    "type": "official",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller observation, source text or notes saved in MULTI_AGENCY* review batches",
+    "used_by": [
+      "G75"
+    ]
+  },
+  {
+    "id": "OFF-130",
+    "title": "Ministry of Education Sri Lanka official home",
+    "url": "https://moe.gov.lk/en/",
+    "note": "Official landing with 2026 news, 2027 grade-one enrolment link and Public Grievance.",
+    "access_state": "read_live",
+    "date_signal": "2026_current_news",
+    "type": "official",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller observation, source text or notes saved in MULTI_AGENCY* review batches",
+    "used_by": []
+  },
+  {
+    "id": "OFF-131",
+    "title": "Ministry of Education grievance submission page",
+    "url": "https://moe.gov.lk/en/public-grievance/",
+    "note": "Online complaint form and postal/phone/email details; fields hidden from extracted text, no submission.",
+    "access_state": "read_live_partial",
+    "date_signal": "copyright_2024_page_live_2026",
+    "type": "official",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller observation, source text or notes saved in MULTI_AGENCY* review batches",
+    "used_by": [
+      "G72"
+    ]
+  },
+  {
+    "id": "OFF-132",
+    "title": "Ministry of Education grade one 2027 circulars",
+    "url": "https://moe.gov.lk/en/enrollment-of-students-in-grade-1-of-schools/",
+    "note": "June 25 2026 page links Sinhala and Tamil circular 25/2026; content in PDFs not reviewed.",
+    "access_state": "read_live_index",
+    "date_signal": "published_2026-06-25",
+    "type": "official",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller observation, source text or notes saved in MULTI_AGENCY* review batches",
+    "used_by": [
+      "G77"
+    ]
+  },
+  {
+    "id": "OFF-133",
+    "title": "Ministry of Education 2026/2027 appeal notice",
+    "url": "https://moe.gov.lk/en/notification-of-review-committee-decisions-on-annual-transfer-proposals-for-officers-in-classes-i-ii-and-iii-of-the-sri-lanka-education-administrative-service-2027/",
+    "note": "Teacher/administration transfer notices may exist; URL discovered only, not read.",
+    "access_state": "search_discovered",
+    "date_signal": "date_unknown",
+    "type": "official",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller observation, source text or notes saved in MULTI_AGENCY* review batches",
+    "used_by": []
+  },
+  {
+    "id": "OFF-134",
+    "title": "MoE 2027 Grade One Admission Sinhala Circular",
+    "url": "https://moe.gov.lk/wp-content/uploads/2026/06/25-2026-Si.pdf",
+    "note": "Official PDF 53 pages; extracted text empty, image-heavy so body not checked.",
+    "type": "official_pdf",
+    "access_state": "pdf_read_no_text",
+    "date_signal": "published_2026-06-25",
+    "checked_on": "2026-11-09",
+    "evidence": "Official page/PDF reviewed in SECOND_AGENCY_DEEP_REVIEW_2026-11-09.json or Browser PDF read",
+    "used_by": []
+  },
+  {
+    "id": "OFF-135",
+    "title": "MoE 2027 Grade One Admission Tamil Circular",
+    "url": "https://moe.gov.lk/wp-content/uploads/2026/06/25-2026-Ta.pdf",
+    "note": "Official PDF 62 pages, PDF metadata created 2026-06-25, extracted text empty; no substantive claims made.",
+    "type": "official_pdf",
+    "access_state": "pdf_read_no_text",
+    "date_signal": "pdf_created_2026-06-25",
+    "checked_on": "2026-11-09",
+    "evidence": "Official page/PDF reviewed in SECOND_AGENCY_DEEP_REVIEW_2026-11-09.json or Browser PDF read",
+    "used_by": []
+  },
+  {
+    "id": "OFF-136",
+    "title": "CIABOC official website maintenance status",
+    "url": "https://www.ciaboc.gov.lk/",
+    "note": "Official website displayed 'Website Under Maintenance' in English/Sinhala/Tamil, with RTI contact numbers; NOT grounds to say corruption complaints cannot be filed.",
+    "type": "official",
+    "access_state": "read_live_maintenance",
+    "date_signal": "2026-11-09",
+    "checked_on": "2026-11-09",
+    "evidence": "Official page/PDF reviewed in SECOND_AGENCY_DEEP_REVIEW_2026-11-09.json or Browser PDF read",
+    "used_by": [
+      "G80"
+    ]
+  },
+  {
+    "id": "OFF-137",
+    "title": "National Water Supply and Drainage Board homepage",
+    "url": "https://www.waterboard.lk/",
+    "note": "NWSDB homepage (updated Nov 9, 2026) lists 1939, new/existing customer, online bill pay, interruption notices, IAU.",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "site_updated_2026-11-09",
+    "checked_on": "2026-11-09",
+    "evidence": "Official page/PDF reviewed in SECOND_AGENCY_DEEP_REVIEW_2026-11-09.json or Browser PDF read",
+    "used_by": [
+      "G79",
+      "G83"
+    ]
+  },
+  {
+    "id": "OFF-138",
+    "title": "NWSDB How To Obtain New Water Connection",
+    "url": "https://www.waterboard.lk/new-customer/",
+    "note": "Official new connection: nearest office or online form, documents, site inspection/estimate, possible road restoration fee, payment, agreement, service.",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "site_updated_2026-11-09",
+    "checked_on": "2026-11-09",
+    "evidence": "Official page/PDF reviewed in SECOND_AGENCY_DEEP_REVIEW_2026-11-09.json or Browser PDF read",
+    "used_by": [
+      "G79"
+    ]
+  },
+  {
+    "id": "OFF-139",
+    "title": "NWSDB existing customer self service",
+    "url": "https://www.waterboard.lk/existing-customer/",
+    "note": "Lists e-bill, bill calculator, current tariff, bill payment, applications and customer care; full workflows not tested.",
+    "type": "official",
+    "access_state": "read_live_index",
+    "date_signal": "site_updated_2026-11-09",
+    "checked_on": "2026-11-09",
+    "evidence": "Official page/PDF reviewed in SECOND_AGENCY_DEEP_REVIEW_2026-11-09.json or Browser PDF read",
+    "used_by": []
+  },
+  {
+    "id": "OFF-140",
+    "title": "NWSDB Internal Affairs Unit complaints",
+    "url": "https://www.waterboard.lk/iau-en/",
+    "note": "Anti-corruption unit lists written complaint box, telephone, WhatsApp, email and QR code; anonymous complaint confidentiality claimed, not independently validated.",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "site_updated_2026-11-09",
+    "checked_on": "2026-11-09",
+    "evidence": "Official page/PDF reviewed in SECOND_AGENCY_DEEP_REVIEW_2026-11-09.json or Browser PDF read",
+    "used_by": [
+      "G80"
+    ]
+  },
+  {
+    "id": "OFF-141",
+    "title": "RTI Sri Lanka full form and appeal library",
+    "url": "https://rti.gov.lk/rti-forms/",
+    "note": "RTI-01 first request, RTI-10 Designated Officer appeal, separate RTI Commission appeal, trilingual PDF/Docx, acknowledgments and refusal forms.",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "site_copyright_2022",
+    "checked_on": "2026-11-09",
+    "evidence": "Official page/PDF reviewed in SECOND_AGENCY_DEEP_REVIEW_2026-11-09.json or Browser PDF read",
+    "used_by": [
+      "G18",
+      "G81",
+      "G82",
+      "G86"
+    ]
+  },
+  {
+    "id": "OFF-142",
+    "title": "RTI Sri Lanka home and official contacts",
+    "url": "https://rti.gov.lk/",
+    "note": "Official Ministry RTI Unit contact, 10 Steps Process banner and language options; exact statutory timing not checked.",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "site_copyright_2022",
+    "checked_on": "2026-11-09",
+    "evidence": "Official page/PDF reviewed in SECOND_AGENCY_DEEP_REVIEW_2026-11-09.json or Browser PDF read",
+    "used_by": [
+      "G18",
+      "G86"
+    ]
+  },
+  {
+    "id": "COM-016",
+    "title": "Reddit: Ja-Ela water connection quoted cost discussion",
+    "url": "https://www.reddit.com/r/srilanka/comments/1vp39sa/average_water_connection_cost/",
+    "note": "One person asks about new water connection price in Ja-Ela; one reply says usually Rs12K or less and road reinstatement not paid by applicant. This CONTRADICTS NWSDB's public statement that applicants may pay local/road authority when road is cut. Not verified.",
+    "type": "reddit",
+    "access_state": "read_live",
+    "date_signal": "displayed_3_months_ago",
+    "checked_on": "2026-11-09",
+    "evidence": "COMMUNITY_READ_2026-11-09.json",
+    "used_by": [
+      "G79"
+    ]
+  },
+  {
+    "id": "COM-017",
+    "title": "Reddit: stolen Sri Lankan credit card abroad and bank dispute",
+    "url": "https://www.reddit.com/r/srilanka/comments/1v0nxu0/sri_lankan_sampath_bank_credit_card_stolen_abroad/",
+    "note": "Individual says card stolen abroad, unauthorized transactions before report, bank disputed chargeback, report to CBSL without clear resolution, other commenters give conflicting lay legal advice. No finding of bank liability or policy confirmed.",
+    "type": "reddit",
+    "access_state": "read_live",
+    "date_signal": "displayed_4_months_ago",
+    "checked_on": "2026-11-09",
+    "evidence": "COMMUNITY_READ_2026-11-09.json",
+    "used_by": [
+      "G104"
+    ]
+  },
+  {
+    "id": "COM-018",
+    "title": "Reddit: education agency service and alleged review intimidation",
+    "url": "https://www.reddit.com/r/srilanka/comments/1x2nvle/education_agent_in_sri_lankauk_threatening_legal/",
+    "note": "Anonymous author reports unsatisfactory agent service and threats of legal action after negative review; asks about complaint authority, comments mostly unverified opinions. Do not assert misconduct as proven or encourage public naming.",
+    "type": "reddit",
+    "access_state": "read_live",
+    "date_signal": "displayed_1_month_ago",
+    "checked_on": "2026-11-09",
+    "evidence": "COMMUNITY_READ_2026-11-09.json",
+    "used_by": []
+  },
+  {
+    "id": "OFF-143",
+    "title": "Right to Information Act No. 12 of 2016 English",
+    "url": "https://rti.gov.lk/wp-content/uploads/2022/09/RTI_Act_Sri_Lanka_E-1.pdf",
+    "type": "official_pdf",
+    "access_state": "pdf_read",
+    "date_signal": "act_certified_2016-08-04",
+    "note": "Act ss 25,31,32: initial decision within 14 working days; some access provided within 14 days after decision; 14-day DO appeal and three-week decision; 2-month Commission appeal; statutory exceptions and amendments must be checked.",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller live text or PDF extraction in current research pass; community text saved separately",
+    "used_by": [
+      "G18",
+      "G81",
+      "G82"
+    ]
+  },
+  {
+    "id": "OFF-144",
+    "title": "RTI-10 Appeal to the Designated Officer English form",
+    "url": "https://rti.gov.lk/wp-content/uploads/2022/09/Appeal-to-the-Designated-Officer-RTI-10E.pdf",
+    "type": "official_pdf",
+    "access_state": "pdf_read",
+    "date_signal": "form_hosted_2022",
+    "note": "2-page first appeal form requests original application date/reference, reply, appeal grounds, reason for late filing.",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller live text or PDF extraction in current research pass; community text saved separately",
+    "used_by": [
+      "G18",
+      "G81"
+    ]
+  },
+  {
+    "id": "OFF-145",
+    "title": "RTI Commission Appeal English Form",
+    "url": "https://rti.gov.lk/wp-content/uploads/2022/09/Appeal-to-RTI-CommissionE.pdf",
+    "type": "official_pdf",
+    "access_state": "pdf_read",
+    "date_signal": "form_hosted_2022",
+    "note": "2-page Commission appeal form requests original RTI application, Information Officer and Designated Officer decision dates and copies, requested remedy, late appeal reason.",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller live text or PDF extraction in current research pass; community text saved separately",
+    "used_by": [
+      "G18",
+      "G82"
+    ]
+  },
+  {
+    "id": "OFF-146",
+    "title": "RTI Information Officer directory",
+    "url": "https://rti.gov.lk/io-list/",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "site_2026-11-09",
+    "note": "Searchable ministries/departments RTI officers; individual officer details are changeable and not approved for bulk public cache.",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller live text or PDF extraction in current research pass; community text saved separately",
+    "used_by": [
+      "G18",
+      "G86"
+    ]
+  },
+  {
+    "id": "OFF-147",
+    "title": "NWSDB Online Payment portal",
+    "url": "https://ebis.waterboard.lk/smartzone/English/OnlinePayments",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "site_2026-11-09",
+    "note": "Public page has payment types Bill Payment, New Connection Charges, Other Services; account/mobile verification. No payment executed.",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller live text or PDF extraction in current research pass; community text saved separately",
+    "used_by": [
+      "G83"
+    ]
+  },
+  {
+    "id": "OFF-148",
+    "title": "SLMC public verification services",
+    "url": "https://www.slmc.gov.lk/en/services/public/verify",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "site_2026-11-09",
+    "note": "Medical certificate verification for foreign employment requires original medical certificate bearing doctor SLMC stamp/number, passport, counter visit and card payment; separate employment registration verification route.",
+    "checked_on": "2026-11-09",
+    "evidence": "Browser Controller live text or PDF extraction in current research pass; community text saved separately",
+    "used_by": [
+      "G84",
+      "G85"
+    ]
+  },
+  {
+    "id": "OFF-149",
+    "title": "NCPA child protection homepage",
+    "url": "https://childprotection.gov.lk/en/",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "2026-11-09",
+    "note": "National Child Protection Authority site provides multilingual 1929 help and links to child protection resources; online abuse reports mentioned but full form not inspected.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller, dated source batches in guidance folder",
+    "used_by": [
+      "G87"
+    ]
+  },
+  {
+    "id": "OFF-150",
+    "title": "NCPA 1929 ChildLine help and reporting",
+    "url": "https://childprotection.gov.lk/index.php/en/what-we-do/1929-call-centre-helpline",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "2026-11-09",
+    "note": "NCPA describes free 24h Sinhala/Tamil/English calls nationwide, child/adult callers, child abuse/inquiry/support intake, and claimed confidentiality.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller, dated source batches in guidance folder",
+    "used_by": [
+      "G87"
+    ]
+  },
+  {
+    "id": "OFF-151",
+    "title": "National Transport Commission website",
+    "url": "https://www.ntc.gov.lk/",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "2026-11-09",
+    "note": "NTC website links 1955 public complaint hotline, online complaint portal and rights. NTC jurisdiction versus provincial operators needs per-route check.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller, dated source batches in guidance folder",
+    "used_by": [
+      "G88"
+    ]
+  },
+  {
+    "id": "OFF-152",
+    "title": "NTC complaint management portal",
+    "url": "https://cms.ntc.gov.lk/complaint",
+    "type": "official",
+    "access_state": "read_live_landing",
+    "date_signal": "2026-11-09",
+    "note": "NTC public assistant begins by asking bus number (examples NB-1234), includes trilingual UI, complaint status search and WhatsApp. No complaint/test identifier sent.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller, dated source batches in guidance folder",
+    "used_by": [
+      "G88"
+    ]
+  },
+  {
+    "id": "OFF-153",
+    "title": "NTC bus passenger rights",
+    "url": "https://www.ntc.gov.lk/Passenger_guide/passenger_rights.php",
+    "type": "official",
+    "access_state": "read_live_Sinhala",
+    "date_signal": "2016_site_copyright_2026_observation",
+    "note": "Sinhala passenger rights page includes ticket, safe driving, smoke free bus, appropriate stop, fares, women/children security. Translation/legal review required.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller, dated source batches in guidance folder",
+    "used_by": [
+      "G88"
+    ]
+  },
+  {
+    "id": "OFF-154",
+    "title": "SLBFE foreign worker complaint management",
+    "url": "https://www.slbfe.lk/complaint-management/",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "2026-11-09",
+    "note": "Registered workers or their representatives may complain through SLBFE HQ/local branches, mission labour sections, hotline and online portal. Website says unregistered workers to approach MFA consular route.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller, dated source batches in guidance folder",
+    "used_by": [
+      "G89"
+    ]
+  },
+  {
+    "id": "OFF-155",
+    "title": "SLBFE main recruitment and complaint links",
+    "url": "https://www.slbfe.lk/",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "2026-11-09",
+    "note": "SLBFE site lists complaint services, licensed agencies, registration, insurance claims, current public hotlines and online portal links.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller, dated source batches in guidance folder",
+    "used_by": [
+      "G89",
+      "G92"
+    ]
+  },
+  {
+    "id": "OFF-156",
+    "title": "SLBFE licensed recruitment agency guidance",
+    "url": "https://www.slbfe.lk/licensed-recruitment-agencies-in-sri-lanka/",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "2026-11-09",
+    "note": "Official agency-licensing overview says one-year renewable licences; actual agency directory lookup was not tested.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller, dated source batches in guidance folder",
+    "used_by": [
+      "G92"
+    ]
+  },
+  {
+    "id": "OFF-157",
+    "title": "SLBFE local insurance claims instructions",
+    "url": "https://www.slbfe.lk/claim-insurance/",
+    "type": "official",
+    "access_state": "read_live_staleness_risk",
+    "date_signal": "2026-11-09",
+    "note": "Lists sickness/accident and death claims, six-month timelines, documents and numerous policy exclusions; policy currentness and insurance contract must be reviewed.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller, dated source batches in guidance folder",
+    "used_by": [
+      "G90",
+      "G91"
+    ]
+  },
+  {
+    "id": "OFF-158",
+    "title": "SLBFE official online complaint link",
+    "url": "https://services.slbfe.lk/OnlineCMPL/index",
+    "type": "official",
+    "access_state": "search_discovered",
+    "date_signal": "2026-11-09",
+    "note": "Official SLBFE site links to online complaint entry, but actual form and eligibility not read; link query artifacts stripped.",
+    "checked_on": "2026-11-09",
+    "evidence": "Opera Neon Browser Controller, dated source batches in guidance folder",
+    "used_by": [
+      "G89"
+    ]
+  },
+  {
+    "id": "OFF-159",
+    "title": "SLBFE current licensed recruitment agency search and directory",
+    "url": "https://applications.slbfe.lk/feb/la/la_main.asp?&LID=1",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "as_at_2026-11-09",
+    "note": "Official lookup can search licence number, agency name/address, district and destination country, and links valid and suspended/cancelled lists; exact applicant-specific agency status requires current search.",
+    "checked_on": "2026-11-09",
+    "evidence": "SLBFE_PUBLIC_PORTALS_REVIEW_2026-11-09.json and SLBFE_AGENCY_VALID_SUSPENDED_CHECK_2026-11-09.json",
+    "used_by": [
+      "G92"
+    ]
+  },
+  {
+    "id": "OFF-160",
+    "title": "SLBFE online complaint public entry",
+    "url": "https://services.slbfe.lk/OnlineCMPL/index",
+    "type": "official",
+    "access_state": "read_live_landing",
+    "date_signal": "checked_2026-11-09",
+    "note": "Official online complaint portal provides New Complaint and Check Progress links. No form filled or complaint filed.",
+    "checked_on": "2026-11-09",
+    "evidence": "SLBFE_PUBLIC_PORTALS_REVIEW_2026-11-09.json and SLBFE_AGENCY_VALID_SUSPENDED_CHECK_2026-11-09.json",
+    "used_by": [
+      "G89"
+    ]
+  },
+  {
+    "id": "OFF-161",
+    "title": "SLBFE valid licence agency list 9 Nov 2026",
+    "url": "https://applications.slbfe.lk/feb/la/la_detailsvalid.asp",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "list_as_at_2026-11-09",
+    "note": "Public directory explicitly says 1028 agencies found as at 9 November 2026, with per-agency licence expiry; no completeness audit or individual agency recommendation.",
+    "checked_on": "2026-11-09",
+    "evidence": "SLBFE_PUBLIC_PORTALS_REVIEW_2026-11-09.json and SLBFE_AGENCY_VALID_SUSPENDED_CHECK_2026-11-09.json",
+    "used_by": [
+      "G92"
+    ]
+  },
+  {
+    "id": "OFF-162",
+    "title": "SLBFE temporarily suspended or cancelled recruitment agency directory",
+    "url": "https://applications.slbfe.lk/feb/la/la_suspended.asp",
+    "type": "official",
+    "access_state": "read_live",
+    "date_signal": "list_as_at_2026-11-09",
+    "note": "Public directory with per-agency cancelled/suspended status current to its displayed 9 Nov 2026 date; full list not audited, treat as lookup.",
+    "checked_on": "2026-11-09",
+    "evidence": "SLBFE_PUBLIC_PORTALS_REVIEW_2026-11-09.json and SLBFE_AGENCY_VALID_SUSPENDED_CHECK_2026-11-09.json",
+    "used_by": [
+      "G92"
+    ]
+  },
+  {
+    "id": "OFF-163",
+    "title": "DRP official public contact and inquiry hours",
+    "type": "official",
+    "url": "https://drp.gov.lk/en/contact.php",
+    "access_state": "read_live_public_text_only",
+    "date_signal": "site_footer_2026-11-09",
+    "note": "NIC query and general inquiry telephone numbers, public email and office address; weekday hours observed on source, but live telephone response not tested.",
+    "checked_on": "Opera Neon Browser MCP 2026-11-09",
+    "evidence_file": "CRAWL_REVIEW_UNREAD_DRP_2026-11-09.json",
+    "used_by": [
+      "G07"
+    ]
+  },
+  {
+    "id": "OFF-164",
+    "title": "RGD public service contact and RTI officer directory",
+    "type": "official",
+    "url": "https://www.rgd.gov.lk/web/index.php/en/contact-us/contact-details",
+    "access_state": "read_live_public_text_only",
+    "date_signal": "site_footer_2026-11-09",
+    "note": "General lines and key service branches publicly listed; contact identity and response not called/tested.",
+    "checked_on": "Opera Neon Browser MCP 2026-11-09",
+    "evidence_file": "CRAWL_REVIEW_UNREAD_RGD_B_2026-11-09.json",
+    "used_by": [
+      "G58"
+    ]
+  },
+  {
+    "id": "OFF-165",
+    "title": "RGD e-services index",
+    "type": "official",
+    "url": "https://www.rgd.gov.lk/web/index.php/en/e-services",
+    "access_state": "read_live_public_text_only",
+    "date_signal": "site_footer_2026-11-09",
+    "note": "Displays e-Population, e-BMD and e-Land descriptions; landing page alone does not prove operational scope.",
+    "checked_on": "Opera Neon Browser MCP 2026-11-09",
+    "evidence_file": "CRAWL_REVIEW_UNREAD_RGD_B_2026-11-09.json",
+    "used_by": [
+      "G08",
+      "G14"
+    ]
+  },
+  {
+    "id": "OFF-166",
+    "title": "RGD e-BMD program and record-search context",
+    "type": "official",
+    "url": "https://www.rgd.gov.lk/web/index.php/en/e-services/e-bmd",
+    "access_state": "read_live_public_text_only",
+    "date_signal": "site_footer_2026-11-09",
+    "note": "Explains BMD record copies, search difficulty without number/date, and digitization history; not transactional success evidence.",
+    "checked_on": "Opera Neon Browser MCP 2026-11-09",
+    "evidence_file": "CRAWL_REVIEW_UNREAD_RGD_B_2026-11-09.json",
+    "used_by": [
+      "G08"
+    ]
+  },
+  {
+    "id": "OFF-167",
+    "title": "DMT Sinhala driving licence validity renewal page",
+    "type": "official",
+    "url": "https://dmt.gov.lk/index.php?option=com_content&view=article&id=49&Itemid=165&lang=si",
+    "access_state": "read_live_public_text_only",
+    "date_signal": "site_last_update_2026-11-04_not_article_revision",
+    "note": "Sinhala page lists current licence, NIC/passport and NTMI medical certificate within six months; wording differs from Tamil locale; original language preserved and no human legal translation review.",
+    "checked_on": "Opera Neon Browser MCP 2026-11-09",
+    "evidence_file": "CRAWL_REVIEW_UNREAD_DMT_A_2026-11-09.json",
+    "used_by": [
+      "G09"
+    ]
+  },
+  {
+    "id": "OFF-168",
+    "title": "DMT Tamil driving licence validity renewal page",
+    "type": "official",
+    "url": "https://dmt.gov.lk/index.php?option=com_content&view=article&id=49&Itemid=165&lang=ta",
+    "access_state": "read_live_public_text_only",
+    "date_signal": "site_last_update_2026-11-04_not_article_revision",
+    "note": "Tamil text differentiates light vehicle medical certificate from a registered practitioner from heavy vehicle NTMI certificate; English/Sinhala currently worded differently. Requires official reconciliation.",
+    "checked_on": "Opera Neon Browser MCP 2026-11-09",
+    "evidence_file": "CRAWL_REVIEW_UNREAD_DMT_A_2026-11-09.json",
+    "used_by": [
+      "G09"
+    ]
+  },
+  {
+    "id": "OFF-169",
+    "title": "DMT official WhatsApp complaints and appeals notice",
+    "type": "official",
+    "url": "https://dmt.gov.lk/index.php?option=com_content&view=article&id=103:071-4033300-whats-app&catid=8&Itemid=140&lang=en",
+    "access_state": "read_live_public_text_only",
+    "date_signal": "news_list_2025-01-29_site_footer_2026-11-04",
+    "note": "Sinhala notice indicates DMT appeals/complaints may be directed to WhatsApp 071-4033300; dated 2025-01-29 in news feed, channel, privacy and receipt are untested.",
+    "checked_on": "Opera Neon Browser MCP 2026-11-09",
+    "evidence_file": "CRAWL_REVIEW_UNREAD_DMT_B_2026-11-09.json",
+    "used_by": [
+      "G93",
+      "G94"
+    ]
+  },
+  {
+    "id": "OFF-170",
+    "title": "DMT online inquiry contact form",
+    "type": "official",
+    "url": "https://dmt.gov.lk/index.php?option=com_contact&view=contact&id=1&Itemid=137&lang=en",
+    "access_state": "read_live_public_text_only",
+    "date_signal": "site_last_update_2026-11-04",
+    "note": "Public inquiry form with required Name, Email, Subject, Message and an anti-bot challenge; no form submission performed.",
+    "checked_on": "Opera Neon Browser MCP 2026-11-09",
+    "evidence_file": "CRAWL_REVIEW_UNREAD_DMT_A_2026-11-09.json",
+    "used_by": [
+      "G93",
+      "G94"
+    ]
+  },
+  {
+    "id": "OFF-171",
+    "title": "DMT offices and contact details",
+    "type": "official",
+    "url": "https://dmt.gov.lk/index.php?option=com_content&view=article&id=19&Itemid=138&lang=en",
+    "access_state": "read_live_public_text_only",
+    "date_signal": "site_last_update_2026-11-04",
+    "note": "Public Head Office, Werahera and departmental telephone details; should be rechecked before real escalation.",
+    "checked_on": "Opera Neon Browser MCP 2026-11-09",
+    "evidence_file": "CRAWL_REVIEW_UNREAD_DMT_A_2026-11-09.json",
+    "used_by": [
+      "G93",
+      "G94"
+    ]
+  },
+  {
+    "id": "OFF-172",
+    "title": "DMT three-wheeler accessories and vehicle decoration 2023 circular-based notice",
+    "type": "official",
+    "url": "https://dmt.gov.lk/index.php?option=com_content&view=article&id=98:2023-07-13-11-08-43&catid=8&Itemid=140&lang=en",
+    "access_state": "read_live_public_text_only",
+    "date_signal": "2023-07-13_notice_context",
+    "note": "Sinhala itemization and fee schedule with 2022/2023 reference dates, not validated with 2026 amendments or specialist translation; do not publish numeric prices.",
+    "checked_on": "Opera Neon Browser MCP 2026-11-09",
+    "evidence_file": "CRAWL_REVIEW_UNREAD_DMT_B_2026-11-09.json",
+    "used_by": []
+  },
+  {
+    "id": "OFF-173",
+    "title": "DMT driving instructor qualification interview extension historical notice",
+    "type": "official",
+    "url": "https://dmt.gov.lk/index.php?option=com_content&view=article&id=102:extension-of-the-date-of-examine-certificates-and-basic-qualifications-in-the-interview-of-registration-of-driving-instructors-and-assistant-driving-instructors-of-the-department-of-motor-traffic&catid=8&Itemid=140&lang=en",
+    "access_state": "read_live_public_text_only",
+    "date_signal": "historical_2022_to_2024",
+    "note": "Refers to gazette 2265 and eligibility context dated 2022 and follow-up around 2024, not a fresh 2026 application notice.",
+    "checked_on": "Opera Neon Browser MCP 2026-11-09",
+    "evidence_file": "CRAWL_REVIEW_UNREAD_DMT_B_2026-11-09.json",
+    "used_by": []
+  },
+  {
+    "id": "OFF-174",
+    "title": "DMT assistant driving instructor written examination 2022 results",
+    "type": "official",
+    "url": "https://dmt.gov.lk/index.php?option=com_content&view=article&id=91:examination-results&catid=8&Itemid=140&lang=en",
+    "access_state": "read_live_public_text_only",
+    "date_signal": "2022_results",
+    "note": "Links 2022 written examination result lists. Historical only; not a current registration/open application guide.",
+    "checked_on": "Opera Neon Browser MCP 2026-11-09",
+    "evidence_file": "CRAWL_REVIEW_UNREAD_DMT_B_2026-11-09.json",
+    "used_by": []
+  },
+  {
+    "id": "OFF-175",
+    "title": "DRP homepage and provincial office summaries",
+    "type": "official",
+    "url": "https://drp.gov.lk/en/home.php",
+    "access_state": "read_live_public_text_only",
+    "date_signal": "site_footer_2026-11-09",
+    "note": "Lists provincial office locations and contacts; repeated entries on homepage and no office-hours/telephone verification.",
+    "checked_on": "Opera Neon Browser MCP 2026-11-09",
+    "evidence_file": "CRAWL_REVIEW_UNREAD_DRP_2026-11-09.json",
+    "used_by": [
+      "G07"
+    ]
+  },
+  {
+    "id": "OFF-176",
+    "title": "Immigration overseas Sri Lankan passport application and biometric instructions",
+    "url": "https://www.immigration.gov.lk/pages_e.php?id=9",
+    "type": "official",
+    "access_state": "read_live_public_text_only",
+    "date_signal": "copyright_2022_footer_updated_2026-11-06_not_per_procedure",
+    "note": "Overseas mission Form K-35A and client undertaking, biometrics upon first Sri Lanka visit; 2017/2018 references, currency unverified.",
+    "checked_on": "2026-11-09",
+    "evidence_file": "IMMIGRATION_PASSPORT_SPECIAL_ROUTES_2026-11-09.json",
+    "used_by": [
+      "G100",
+      "G97"
+    ]
+  },
+  {
+    "id": "OFF-177",
+    "title": "Immigration passport copy certification and Arabic translation service",
+    "url": "https://www.immigration.gov.lk/pages_e.php?id=11",
+    "type": "official",
+    "access_state": "read_live_public_text_only",
+    "date_signal": "copyright_2022_footer_updated_2026-11-06_not_per_procedure",
+    "note": "Lists original passport and data-page copies, overseas missions branch certification; historic listed fees require fresh validation.",
+    "checked_on": "2026-11-09",
+    "evidence_file": "IMMIGRATION_PASSPORT_SPECIAL_ROUTES_2026-11-09.json",
+    "used_by": [
+      "G99"
+    ]
+  },
+  {
+    "id": "OFF-178",
+    "title": "Immigration lost or stolen Sri Lankan passport instructions",
+    "url": "https://www.immigration.gov.lk/pages_e.php?id=12",
+    "type": "official",
+    "access_state": "read_live_public_text_only",
+    "date_signal": "copyright_2022_footer_updated_2026-11-06_not_per_procedure",
+    "note": "Distinguishes Sri Lanka versus overseas reports; police complaint and cancellation warning, actual agency confirmation untested.",
+    "checked_on": "2026-11-09",
+    "evidence_file": "IMMIGRATION_PASSPORT_SPECIAL_ROUTES_2026-11-09.json",
+    "used_by": [
+      "G100",
+      "G96"
+    ]
+  },
+  {
+    "id": "OFF-179",
+    "title": "Immigration overseas birth and Sri Lankan citizenship registration",
+    "url": "https://www.immigration.gov.lk/pages_e.php?id=5",
+    "type": "official",
+    "access_state": "read_live_public_text_only",
+    "date_signal": "copyright_2022_footer_updated_2026-11-06_not_per_procedure",
+    "note": "Children born abroad with Sri Lankan parent, one-year period, citizenship document bundle, late-fee table; applicability/current fees not separately reconciled.",
+    "checked_on": "2026-11-09",
+    "evidence_file": "IMMIGRATION_PASSPORT_SPECIAL_ROUTES_2026-11-09.json",
+    "used_by": [
+      "G98"
+    ]
+  },
+  {
+    "id": "OFF-180",
+    "title": "Immigration overseas passport Form K-35A PDF",
+    "url": "http://www.immigration.gov.lk/content/files/applications/new_om_application_form.pdf",
+    "type": "official_pdf",
+    "access_state": "linked_pdf_not_read",
+    "date_signal": "linked_document_date_varies",
+    "note": "Form K-35A linked from official overseas application page; Client Undertaking requirement is confirmed by HTML page, but PDF contents not inspected.",
+    "checked_on": "2026-11-09",
+    "evidence_file": "IMMIGRATION_PASSPORT_LINK_EVIDENCE_2026-11-09.json",
+    "used_by": [
+      "G97"
+    ]
+  },
+  {
+    "id": "OFF-181",
+    "title": "Immigration lost/stolen passport complaint form PDF",
+    "url": "http://www.immigration.gov.lk/content/files/applications/complaint_form%20_stolen_and_lost_sri%20lankan_passport.pdf",
+    "type": "official_pdf",
+    "access_state": "linked_pdf_not_read",
+    "date_signal": "linked_document_date_varies",
+    "note": "PDF linked from official lost/stolen page; form content and currentness not independently read.",
+    "checked_on": "2026-11-09",
+    "evidence_file": "IMMIGRATION_PASSPORT_LINK_EVIDENCE_2026-11-09.json",
+    "used_by": [
+      "G96"
+    ]
+  },
+  {
+    "id": "OFF-182",
+    "title": "Immigration overseas birth citizenship application PDF",
+    "url": "https://www.immigration.gov.lk/content/files/citizenship/birthregistration.pdf",
+    "type": "official_pdf",
+    "access_state": "linked_pdf_not_read",
+    "date_signal": "linked_document_date_varies",
+    "note": "PDF linked from official overseas-birth registration page; original version and content not inspected.",
+    "checked_on": "2026-11-09",
+    "evidence_file": "IMMIGRATION_PASSPORT_LINK_EVIDENCE_2026-11-09.json",
+    "used_by": [
+      "G98"
+    ]
+  },
+  {
+    "id": "OFF-183",
+    "title": "Immigration Overseas Mission passport circular OM/2021/01 PDF",
+    "url": "http://www.immigration.gov.lk/content/files/circulars/circular_om_2021_01.pdf",
+    "type": "official_pdf",
+    "access_state": "linked_pdf_not_read",
+    "date_signal": "linked_document_date_varies",
+    "note": "2021 circular linked by official overseas passport page; amendments/supersession unknown.",
+    "checked_on": "2026-11-09",
+    "evidence_file": "IMMIGRATION_PASSPORT_LINK_EVIDENCE_2026-11-09.json",
+    "used_by": [
+      "G97"
+    ]
+  },
+  {
+    "id": "OFF-184",
+    "title": "Immigration biometrics circular DIE/OM/CIR/2017/01 PDF",
+    "url": "http://www.immigration.gov.lk/content/files/circulars/die_om_cir_2017_01.pdf",
+    "type": "official_pdf",
+    "access_state": "linked_pdf_not_read",
+    "date_signal": "linked_document_date_varies",
+    "note": "2017 circular linked by overseas passport page describing 2018 biometric process; currentness not established.",
+    "checked_on": "2026-11-09",
+    "evidence_file": "IMMIGRATION_PASSPORT_LINK_EVIDENCE_2026-11-09.json",
+    "used_by": [
+      "G97"
+    ]
+  },
+  {
+    "id": "OFF-185",
+    "title": "Immigration overseas passport fee circular OM/01/2019 PDF",
+    "url": "http://www.immigration.gov.lk/content/files/circulars/om_01_2019.pdf",
+    "type": "official_pdf",
+    "access_state": "linked_pdf_not_read",
+    "date_signal": "linked_document_date_varies",
+    "note": "2019 fee circular link visible, document not inspected; do not use to quote present fees.",
+    "checked_on": "2026-11-09",
+    "evidence_file": "IMMIGRATION_PASSPORT_LINK_EVIDENCE_2026-11-09.json",
+    "used_by": [
+      "G97"
+    ]
+  },
+  {
+    "id": "OFF-186",
+    "title": "Immigration general passport application PDF",
+    "url": "https://www.immigration.gov.lk/content/files/applications/passport_application.pdf",
+    "type": "official_pdf",
+    "access_state": "linked_pdf_not_read",
+    "date_signal": "linked_document_date_varies",
+    "note": "Passport application form linked on the official issue-of-passports page; linked PDF not content-reviewed.",
+    "checked_on": "2026-11-09",
+    "evidence_file": "IMMIGRATION_PASSPORT_LINK_EVIDENCE_2026-11-09.json",
+    "used_by": [
+      "G101",
+      "G95"
+    ]
+  },
+  {
+    "id": "OFF-187",
+    "title": "CBSL Financial Consumer Relations Department complaint instructions",
+    "url": "https://www.cbsl.gov.lk/en/fcrd",
+    "type": "official",
+    "access_state": "read_live_public_text_only",
+    "date_signal": "browser_checked_2026-11-09",
+    "note": "Official public page specifies CBSL-regulated entities, PDF complaint form linked, submission by email/post/fax, CRN after receipt, triage, financial institution response and review after further complainant update.",
+    "checked_on": "2026-11-09",
+    "evidence_file": "CBSL_FCRD_COMPLAINT_REVIEW_2026-11-09.json",
+    "used_by": [
+      "G103",
+      "G104"
+    ]
+  },
+  {
+    "id": "OFF-188",
+    "title": "CBSL FCRD 2021 complaint form and inquiry introduction notice",
+    "url": "https://www.cbsl.gov.lk/en/news/fcrd-streamlining-complaint-handling-procedure",
+    "type": "official",
+    "access_state": "read_live_historical_2021",
+    "date_signal": "published_2021-08-10",
+    "note": "CBSL news dated 10 August 2021 establishes complaint form and routing; historical context only, not 2026 current rule.",
+    "checked_on": "2026-11-09",
+    "evidence_file": "CBSL_FCRD_COMPLAINT_REVIEW_2026-11-09.json",
+    "used_by": [
+      "G103"
+    ]
+  },
+  {
+    "id": "OFF-189",
+    "title": "CBSL FCRD complaint submission form PDF",
+    "url": "https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/fcrd_complaint_submission_form_e.pdf",
+    "type": "official_pdf",
+    "access_state": "linked_pdf_not_read",
+    "date_signal": "browser_checked_2026-11-09",
+    "note": "Official FCRD HTML directly links complaint submission form; PDF bytes, required fields, signature conditions and newest version not reviewed.",
+    "checked_on": "2026-11-09",
+    "evidence_file": "CBSL_FCRD_COMPLAINT_REVIEW_2026-11-09.json",
+    "used_by": [
+      "G103"
+    ]
+  },
+  {
+    "id": "OFF-190",
+    "title": "CBSL FCRD two-stage complaints process 2022 notice PDF",
+    "url": "https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/press/notices/notice_20221101_two_stage_complaint_resolution_process_fcrd_e.pdf",
+    "type": "official_pdf",
+    "access_state": "linked_pdf_not_read",
+    "date_signal": "browser_checked_2026-11-09",
+    "note": "Official FCRD HTML links two-stage procedure PDF dated 2022; not read; no timelines derived from it.",
+    "checked_on": "2026-11-09",
+    "evidence_file": "CBSL_FCRD_COMPLAINT_REVIEW_2026-11-09.json",
+    "used_by": [
+      "G103"
+    ]
+  },
+  {
+    "id": "OFF-191",
+    "title": "CBSL 2026 credit card operations guideline PDF",
+    "url": "https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/laws/cdg/fcrd_regulations_no_01_of_2026_e.pdf",
+    "type": "official_pdf",
+    "access_state": "linked_pdf_not_read",
+    "date_signal": "index_date_2026-09-15",
+    "note": "CBSL financial consumer protection index lists guideline No.01 of 2026 on Credit Card Operations dated 15 Sep 2026. PDF content not read, so no liability/refund conclusions.",
+    "checked_on": "2026-11-09",
+    "evidence_file": "CBSL_2026_FINANCIAL_CONSUMER_GUIDELINES_INDEX_2026-11-09.json",
+    "used_by": [
+      "G104"
+    ]
+  }
+]

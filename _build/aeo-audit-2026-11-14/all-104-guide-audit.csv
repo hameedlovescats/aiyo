@@ -1,0 +1,105 @@
+﻿id,name,category,publication,reviewed,confidence,steps,prerequisites,sources,official_sources,sources_read_live,sources_pdf_read,sources_search_only,sources_uncertain,public_page,issues,source_ids
+G01,Report a police complaint via Tell IGP,police,HOLD,2026-11-09,"SOURCE-CAPTURED, CURRENT EXECUTION UNVERIFIED",6,4,3,3,2,1,0,0,True,,OFF-001;OFF-002;OFF-003
+G02,Submit a Public Security Help Desk 118 complaint,police,HOLD,2026-11-09,"SOURCE-CAPTURED, CURRENT EXECUTION UNVERIFIED",4,3,2,2,1,1,0,0,True,,OFF-002;OFF-003
+G03,Apply for a national police clearance certificate,police,HOLD,2026-11-09,"SOURCE-CAPTURED, CURRENT EXECUTION UNVERIFIED",5,3,3,2,2,0,0,1,True,SOURCE_ACCESS_UNCERTAIN,COM-003;OFF-004;OFF-005
+G04,New or renewed ordinary Sri Lankan passport,passports,HOLD,2026-11-09,"SOURCE-CAPTURED, CURRENT EXECUTION UNVERIFIED",6,5,4,3,3,0,1,0,True,SOURCE_ACCESS_UNCERTAIN,COM-005;OFF-006;OFF-007;OFF-008
+G05,Online urgent passport biometrics visit: community field notes,passports,COMMUNITY_NOT_POLICY,2026-11-09,"SOURCE-CAPTURED, CURRENT EXECUTION UNVERIFIED",5,2,3,2,2,0,1,0,True,DRAFT_WARNING_MISSING;SOURCE_ACCESS_UNCERTAIN,COM-002;OFF-006;OFF-008
+G06,Tourist visa extension,immigration,BLOCK_FROM_PUBLICATION_UNTIL_RECHECK,2026-11-09,"SOURCE-CAPTURED, CURRENT EXECUTION UNVERIFIED",5,2,2,2,1,0,0,0,True,DRAFT_WARNING_MISSING,OFF-009;OFF-010
+G07,"First NIC, lost NIC and amended NIC",identity,HOLD,2026-11-09,"SOURCE-CAPTURED, CURRENT EXECUTION UNVERIFIED",5,5,6,4,4,0,0,0,True,,COM-006;COM-007;OFF-011;OFF-012;OFF-163;OFF-175
+G08,"Obtain certified birth, marriage or death certificate",certificates,HOLD,2026-11-09,"SOURCE-CAPTURED, CURRENT EXECUTION UNVERIFIED",5,3,5,4,2,1,0,0,True,,COM-004;OFF-013;OFF-014;OFF-165;OFF-166
+G09,Renew or extend Sri Lankan driving licence,licences,HOLD,2026-11-09,"SOURCE-CAPTURED, CURRENT EXECUTION UNVERIFIED",5,3,7,5,2,0,3,0,True,SOURCE_ACCESS_UNCERTAIN,COM-001;COM-008;OFF-015;OFF-016;OFF-017;OFF-167;OFF-168
+G10,Renew vehicle revenue licence online,vehicles,HOLD,2026-11-09,"SOURCE-CAPTURED, CURRENT EXECUTION UNVERIFIED",6,4,1,1,1,0,0,0,True,,OFF-018
+G11,Register for TIN,tax,HOLD,2026-11-09,"SOURCE-CAPTURED, CURRENT EXECUTION UNVERIFIED",5,2,2,2,1,1,0,0,True,,OFF-019;OFF-020
+G12,Submit a public-service complaint to the Ombudsman,grievances,HOLD,2026-11-09,"SOURCE-CAPTURED, CURRENT EXECUTION UNVERIFIED",6,3,1,1,1,0,0,0,True,,OFF-021
+G13,Submit a Department of Labour complaint,employment,HOLD,2026-11-09,"SOURCE-CAPTURED, CURRENT EXECUTION UNVERIFIED",4,2,1,1,1,0,0,0,True,,OFF-022
+G14,Request land deed or extract copies,land,REVIEW_REQUIRED,2026-11-09,OFFICIAL_PUBLIC_SOURCE_OBSERVED__WORKFLOW_UNVERIFIED,5,3,3,3,1,0,1,0,True,SOURCE_ACCESS_UNCERTAIN,OFF-028;OFF-047;OFF-165
+G15,Register a general marriage,civil-registration,REVIEW_REQUIRED,2026-11-09,OFFICIAL_PUBLIC_SOURCE_OBSERVED__WORKFLOW_UNVERIFIED,5,4,1,1,1,0,0,0,True,,OFF-029
+G16,Register a birth after the normal deadline,civil-registration,REVIEW_REQUIRED,2026-11-09,OFFICIAL_PUBLIC_SOURCE_OBSERVED__WORKFLOW_UNVERIFIED,5,4,1,1,1,0,0,0,True,,OFF-030
+G17,Submit a complaint to Human Rights Commission,human-rights,REVIEW_REQUIRED,2026-11-09,OFFICIAL_PUBLIC_SOURCE_OBSERVED__WORKFLOW_UNVERIFIED,4,4,1,1,1,0,0,0,True,,OFF-031
+G18,Request public information under RTI Act,right-to-information,REVIEW_REQUIRED,2026-11-09,OFFICIAL_PUBLIC_SOURCE_OBSERVED__WORKFLOW_UNVERIFIED,5,2,8,8,4,3,1,0,True,SOURCE_ACCESS_UNCERTAIN,OFF-032;OFF-049;OFF-141;OFF-142;OFF-143;OFF-144;OFF-145;OFF-146
+G19,Report a cybersecurity incident to Sri Lanka CERT,cybersecurity,REVIEW_REQUIRED,2026-11-09,OFFICIAL_PUBLIC_SOURCE_OBSERVED__WORKFLOW_UNVERIFIED,4,3,1,1,1,0,0,0,True,,OFF-033
+G20,Report a lost phone to Sri Lanka Police,police,REVIEW_REQUIRED,2026-11-09,OFFICIAL_PUBLIC_SOURCE_OBSERVED__WORKFLOW_UNVERIFIED,4,3,1,1,1,0,0,0,True,,OFF-034
+G21,Obtain building development or subdivision approval,urban-development,REVIEW_REQUIRED,2026-11-09,OFFICIAL_PUBLIC_SOURCE_OBSERVED__WORKFLOW_UNVERIFIED,5,3,1,1,1,0,0,0,True,,OFF-035
+G22,Register or renew with the Foreign Employment Bureau,foreign-employment,REVIEW_REQUIRED,2026-11-09,OFFICIAL_PUBLIC_SOURCE_OBSERVED__WORKFLOW_UNVERIFIED,5,4,1,1,1,0,0,0,True,,OFF-036
+G23,Claim Employees Provident Fund benefits,employment,REVIEW_REQUIRED,2026-11-09,OFFICIAL_PUBLIC_SOURCE_OBSERVED__WORKFLOW_UNVERIFIED,4,3,1,1,1,0,0,0,True,,OFF-037
+G24,Withdraw ETF balance after leaving employment,employment,REVIEW_REQUIRED,2026-11-09,OFFICIAL_PUBLIC_SOURCE_OBSERVED__WORKFLOW_UNVERIFIED,5,4,1,1,1,0,0,0,True,,OFF-038
+G25,Obtain consular document attestation,consular,REVIEW_REQUIRED,2026-11-09,OFFICIAL_PUBLIC_SOURCE_OBSERVED__WORKFLOW_UNVERIFIED,4,3,1,1,1,0,0,0,True,,OFF-039
+G26,Request examination certificates online,education,REVIEW_REQUIRED,2026-11-09,OFFICIAL_PUBLIC_SOURCE_OBSERVED__WORKFLOW_UNVERIFIED,4,2,2,2,1,0,1,0,True,SOURCE_ACCESS_UNCERTAIN,OFF-040;OFF-055
+G27,File a water supply or sewage complaint,utilities,REVIEW_REQUIRED,2026-11-09,OFFICIAL_PUBLIC_SOURCE_OBSERVED__WORKFLOW_UNVERIFIED,4,3,1,1,1,0,0,0,True,,OFF-041
+G28,Escalate a telecommunications complaint,utilities,REVIEW_REQUIRED,2026-11-09,OFFICIAL_PUBLIC_SOURCE_OBSERVED__WORKFLOW_UNVERIFIED,4,3,1,1,1,0,0,0,True,,OFF-042
+G29,Reserve a train seat on Sri Lanka Railways,transport,REVIEW_REQUIRED,2026-11-09,OFFICIAL_PUBLIC_SOURCE_OBSERVED__WORKFLOW_UNVERIFIED,5,3,1,1,1,0,0,0,True,,OFF-043
+G30,Apply for Sri Lankan dual citizenship,citizenship,REVIEW_REQUIRED,2026-11-09,OFFICIAL_PUBLIC_SOURCE_OBSERVED__WORKFLOW_UNVERIFIED,5,4,2,2,2,0,0,0,True,,OFF-007;OFF-044
+G31,Report an electricity service issue to CEB,utilities,REVIEW_REQUIRED,2026-11-09,OFFICIAL_PUBLIC_SOURCE_OBSERVED__WORKFLOW_UNVERIFIED,4,2,1,1,1,0,0,0,True,,OFF-045
+G32,Report a problem with DRP/NIC services to Internal Affairs,grievances,REVIEW_REQUIRED,2026-11-09,OFFICIAL_PAGE_OBSERVED_NOT_END_TO_END,4,3,1,1,1,0,0,0,True,,OFF-057
+G33,Get a compliant NIC studio photograph reference,identity,REVIEW_REQUIRED,2026-11-09,OFFICIAL_PAGE_OBSERVED_NOT_END_TO_END,4,2,1,1,1,0,0,0,True,,OFF-058
+G34,Register a birth soon after it occurs,civil-registration,REVIEW_REQUIRED,2026-11-09,OFFICIAL_PAGE_OBSERVED_NOT_END_TO_END,5,3,1,1,1,0,0,0,True,,OFF-060
+G35,Register an ordinary death,civil-registration,REVIEW_REQUIRED,2026-11-09,OFFICIAL_PAGE_OBSERVED_NOT_END_TO_END,5,3,1,1,1,0,0,0,True,,OFF-061
+G36,Register a death after three months,civil-registration,REVIEW_REQUIRED,2026-11-09,OFFICIAL_PAGE_OBSERVED_NOT_END_TO_END,4,3,1,1,1,0,0,0,True,,OFF-062
+G37,Correct an error in a marriage registration,civil-registration,REVIEW_REQUIRED,2026-11-09,OFFICIAL_PAGE_OBSERVED_NOT_END_TO_END,4,3,1,1,1,0,0,0,True,,OFF-063
+G38,Translate a birth certificate using RGD official translators,certificates,REVIEW_REQUIRED,2026-11-09,OFFICIAL_PAGE_OBSERVED_NOT_END_TO_END,5,3,1,1,1,0,0,0,True,,OFF-064
+G39,Register a land deed or other property document,land,REVIEW_REQUIRED,2026-11-09,OFFICIAL_PAGE_OBSERVED_NOT_END_TO_END,5,4,1,1,1,0,0,0,True,,OFF-065
+G40,Register a Power of Attorney,land,REVIEW_REQUIRED,2026-11-09,OFFICIAL_PAGE_OBSERVED_NOT_END_TO_END,5,4,1,1,1,0,0,0,True,,OFF-066
+G41,Obtain divorce documentation after a legal divorce,civil-registration,REVIEW_REQUIRED,2026-11-09,PUBLIC_SOURCE_OBSERVED,4,3,1,1,1,0,0,0,True,,OFF-067
+G42,Translate a marriage certificate with RGD,certificates,REVIEW_REQUIRED,2026-11-09,PUBLIC_SOURCE_OBSERVED,5,3,1,1,1,0,0,0,True,,OFF-068
+G43,Search Land Registry records through an authorized notary,land,REVIEW_REQUIRED,2026-11-09,PUBLIC_SOURCE_OBSERVED,4,3,1,1,1,0,0,0,True,,OFF-069
+G44,Cancel a previously registered Power of Attorney,land,REVIEW_REQUIRED,2026-11-09,PUBLIC_SOURCE_OBSERVED,4,3,1,1,1,0,0,0,True,,OFF-070
+G45,Register a motor vehicle in Sri Lanka for the first time,vehicles,REVIEW_REQUIRED,2026-11-09,PUBLIC_SOURCE_OBSERVED,5,5,2,2,2,0,0,0,True,,OFF-071;OFF-073
+G46,Transfer registered vehicle ownership,vehicles,REVIEW_REQUIRED,2026-11-09,PUBLIC_SOURCE_OBSERVED,5,4,3,3,3,0,0,0,True,,OFF-072;OFF-074;OFF-085
+G47,Amend details on a vehicle's registration certificate,vehicles,REVIEW_REQUIRED,2026-11-09,PUBLIC_SOURCE_OBSERVED,4,3,1,1,1,0,0,0,True,,OFF-075
+G48,Replace lost vehicle registration certificate or number plate,vehicles,REVIEW_REQUIRED,2026-11-09,PUBLIC_SOURCE_OBSERVED,5,4,2,2,2,0,0,0,True,,OFF-075;OFF-084
+G49,Apply for first Sri Lankan driving licence,licences,REVIEW_REQUIRED,2026-11-09,PUBLIC_SOURCE_OBSERVED,5,4,2,2,2,0,0,0,True,,OFF-076;OFF-077
+G50,Replace a lost driving licence or correct its personal details,licences,REVIEW_REQUIRED,2026-11-09,PUBLIC_SOURCE_OBSERVED_NO_TRANSACTION,5,4,2,2,2,0,0,0,True,,OFF-027;OFF-078
+G51,Add another vehicle class to a driving licence,licences,REVIEW_REQUIRED,2026-11-09,PUBLIC_SOURCE_OBSERVED_NO_TRANSACTION,4,3,3,3,3,0,0,0,True,,OFF-076;OFF-077;OFF-079
+G52,Convert an old Sri Lankan driving licence to newer format,licences,REVIEW_REQUIRED,2026-11-09,PUBLIC_SOURCE_OBSERVED_NO_TRANSACTION,4,3,2,2,2,0,0,0,True,,OFF-027;OFF-080
+G53,Convert a foreign driving licence to a Sri Lankan licence,licences,REVIEW_REQUIRED,2026-11-09,PUBLIC_SOURCE_OBSERVED_NO_TRANSACTION,5,5,3,3,1,1,0,0,True,,OFF-027;OFF-081;OFF-086
+G54,Prepare for a vehicle emission test,vehicles,REVIEW_REQUIRED,2026-11-09,PUBLIC_SOURCE_OBSERVED_NO_TRANSACTION,5,3,2,2,1,0,0,0,True,,OFF-018;OFF-082
+G55,"Cancel registration of a vehicle removed, destroyed or unusable",vehicles,REVIEW_REQUIRED,2026-11-09,PUBLIC_SOURCE_OBSERVED_NO_TRANSACTION,4,3,2,2,2,0,0,0,True,,OFF-075;OFF-084
+G56,Read registered vehicle information through DMT eServices,vehicles,REVIEW_REQUIRED,2026-11-09,PUBLIC_SOURCE_OBSERVED_NO_TRANSACTION,3,2,1,1,0,0,0,0,True,,OFF-083
+G57,Resolve an NIC number missing from bank or institution lookup,identity,REVIEW_REQUIRED,2026-11-09,PUBLIC_OFFICIAL_SOURCE_OBSERVED_NO_END_TO_END,5,3,1,1,1,0,0,0,True,,OFF-088
+G58,"Submit an inquiry, complaint or suggestion to RGD",grievances,REVIEW_REQUIRED,2026-11-09,PUBLIC_OFFICIAL_SOURCE_OBSERVED_NO_END_TO_END,4,3,2,2,1,0,0,0,True,,OFF-089;OFF-164
+G59,Register a subsequent Bim Saviya title transaction,land,REVIEW_REQUIRED,2026-11-09,PUBLIC_OFFICIAL_SOURCE_OBSERVED_NO_END_TO_END,5,4,2,2,2,0,0,0,True,,OFF-091;OFF-092
+G60,Apply for a first notary licence as a qualified attorney,professional-licences,REVIEW_REQUIRED,2026-11-09,PUBLIC_OFFICIAL_SOURCE_OBSERVED_NO_END_TO_END,5,4,1,1,1,0,0,0,True,,OFF-093
+G61,Extend an existing notary licence to an additional language,professional-licences,REVIEW_REQUIRED,2026-11-09,PUBLIC_OFFICIAL_SOURCE_OBSERVED_NO_END_TO_END,5,4,1,1,1,0,0,0,True,,OFF-094
+G62,Transfer a notary's registered judicial zone,professional-licences,REVIEW_REQUIRED,2026-11-09,PUBLIC_OFFICIAL_SOURCE_OBSERVED_NO_END_TO_END,5,4,1,1,1,0,0,0,True,,OFF-095
+G63,"Complain about a defective product, service or warranty to CAA",consumer-protection,REVIEW_REQUIRED,2026-11-09,PUBLIC_SOURCE_READ__NOT_PROCEDURE_EXECUTION,5,3,2,2,2,0,0,0,True,,OFF-100;OFF-101
+G64,Complain to CEB or LECO about electricity supply,utilities,REVIEW_REQUIRED,2026-11-09,PUBLIC_SOURCE_READ__NOT_PROCEDURE_EXECUTION,4,3,2,2,1,0,0,0,True,,OFF-102;OFF-104
+G65,Escalate an unresolved electricity complaint to PUCSL,utilities,REVIEW_REQUIRED,2026-11-09,PUBLIC_SOURCE_READ__NOT_PROCEDURE_EXECUTION,5,4,3,3,2,0,0,0,True,,OFF-102;OFF-103;OFF-105
+G66,Handle an electricity complaint versus formal dispute,utilities,REVIEW_REQUIRED,2026-11-09,PUBLIC_SOURCE_READ__NOT_PROCEDURE_EXECUTION,4,3,2,2,1,0,0,0,True,,OFF-103;OFF-106
+G67,File a professional misconduct or negligence complaint against a medical practitioner,healthcare,REVIEW_REQUIRED,2026-11-09,PUBLIC_SOURCE_READ__NOT_PROCEDURE_EXECUTION,5,4,2,2,2,0,0,0,True,,OFF-118;OFF-119
+G68,Raise and track a Sri Lanka Medical Council support inquiry,healthcare,REVIEW_REQUIRED,2026-11-09,PUBLIC_SOURCE_READ__NOT_PROCEDURE_EXECUTION,4,3,2,2,2,0,0,0,True,,OFF-118;OFF-120
+G69,Report university ragging or sexual and gender-based violence to UGC,education-safety,REVIEW_REQUIRED,2026-11-09,PUBLIC_SOURCE_READ__NOT_PROCEDURE_EXECUTION,4,3,1,1,0,0,0,0,True,,OFF-115
+G70,Download a UGC university selection letter for academic year 2025/26,education,REVIEW_REQUIRED,2026-11-09,PUBLIC_OFFICIAL_SOURCE_OBSERVED__NO_TRANSACTION,4,2,2,2,1,0,0,0,True,,OFF-111;OFF-114
+G71,Check University Services Appeals Board eligibility for staff disciplinary or appointment appeals,education-employment,REVIEW_REQUIRED,2026-11-09,PUBLIC_OFFICIAL_SOURCE_OBSERVED__NO_TRANSACTION,4,3,1,1,1,0,0,0,True,,OFF-116
+G72,Submit a public grievance to the Ministry of Education,education,REVIEW_REQUIRED,2026-11-09,PUBLIC_OFFICIAL_SOURCE_OBSERVED__NO_TRANSACTION,5,3,1,1,0,0,0,0,True,,OFF-131
+G73,Obtain your individual CRIB MyReport credit report,financial-services,REVIEW_REQUIRED,2026-11-09,PUBLIC_OFFICIAL_SOURCE_OBSERVED__NO_TRANSACTION,5,3,2,2,2,0,0,0,True,,OFF-126;OFF-127
+G74,Register for corporate CRIB MyReport access,financial-services,REVIEW_REQUIRED,2026-11-09,PUBLIC_OFFICIAL_SOURCE_OBSERVED__NO_TRANSACTION,5,4,1,1,1,0,0,0,True,,OFF-127
+G75,Dispute wrong information on a CRIB credit report,financial-services,REVIEW_REQUIRED,2026-11-09,PUBLIC_OFFICIAL_SOURCE_OBSERVED__NO_TRANSACTION,5,4,2,2,1,0,0,0,True,,OFF-128;OFF-129
+G76,Report suspected tax evasion through the IRD public form,tax,REVIEW_REQUIRED,2026-11-09,PUBLIC_OFFICIAL_SOURCE_OBSERVED__NO_TRANSACTION,5,3,1,1,0,0,0,0,True,,OFF-121
+G77,Prepare for Grade 1 school admission using the 2027 circular,education,REVIEW_REQUIRED,2026-11-09,PUBLIC_OFFICIAL_SOURCE_OBSERVED__NO_TRANSACTION,4,3,1,1,0,0,0,0,True,,OFF-132
+G78,Find the correct Aswesuma welfare application or appeal channel,welfare,REVIEW_REQUIRED,2026-11-09,PUBLIC_OFFICIAL_SOURCE_OBSERVED__NO_TRANSACTION,4,3,3,3,1,0,0,0,True,,OFF-108;OFF-109;OFF-110
+G79,Apply for a new NWSDB water connection,utilities,REVIEW_REQUIRED,2026-11-09,PUBLIC_PAGE_OBSERVED__SERVICE_OUTCOME_UNVERIFIED,6,4,3,2,3,0,0,0,True,,COM-016;OFF-137;OFF-138
+G80,Report alleged corruption within the National Water Board,grievances,REVIEW_REQUIRED,2026-11-09,PUBLIC_PAGE_OBSERVED__SERVICE_OUTCOME_UNVERIFIED,5,3,2,2,1,0,0,0,True,,OFF-136;OFF-140
+G81,Appeal an RTI refusal or missed deadline to the Designated Officer,right-to-information,REVIEW_REQUIRED,2026-11-09,OFFICIAL_SOURCE_READ_NOT_END_TO_END,5,3,3,3,1,2,0,0,True,,OFF-141;OFF-143;OFF-144
+G82,Appeal an RTI Designated Officer decision to the RTI Commission,right-to-information,REVIEW_REQUIRED,2026-11-09,OFFICIAL_SOURCE_READ_NOT_END_TO_END,5,3,3,3,1,2,0,0,True,,OFF-141;OFF-143;OFF-145
+G83,Pay NWSDB water bill or new-connection charges online,utilities,REVIEW_REQUIRED,2026-11-09,OFFICIAL_SOURCE_READ_NOT_END_TO_END,5,3,2,2,2,0,0,0,True,,OFF-137;OFF-147
+G84,Verify a medical certificate for foreign employment through SLMC,healthcare,REVIEW_REQUIRED,2026-11-09,OFFICIAL_SOURCE_READ_NOT_END_TO_END,5,3,1,1,1,0,0,0,True,,OFF-148
+G85,Request formal SLMC practitioner registration verification,healthcare-professional,REVIEW_REQUIRED,2026-11-09,OFFICIAL_SOURCE_READ_NOT_END_TO_END,5,3,1,1,1,0,0,0,True,,OFF-148
+G86,Locate the correct RTI Information Officer for an agency,right-to-information,REVIEW_REQUIRED,2026-11-09,OFFICIAL_SOURCE_READ_NOT_END_TO_END,4,3,3,3,3,0,0,0,True,,OFF-141;OFF-142;OFF-146
+G87,Get immediate child-protection help through NCPA ChildLine 1929,child-protection,REVIEW_REQUIRED,2026-11-09,OFFICIAL_PUBLIC_PAGE_READ_NO_SUBMISSION,4,2,2,2,2,0,0,0,True,,OFF-149;OFF-150
+G88,Report an unsafe or unfair public bus journey to NTC,transport-complaint,REVIEW_REQUIRED,2026-11-09,OFFICIAL_PUBLIC_PAGE_READ_NO_SUBMISSION,4,3,3,3,1,0,0,0,True,,OFF-151;OFF-152;OFF-153
+G89,File overseas-employment grievance through SLBFE,foreign-employment,REVIEW_REQUIRED,2026-11-09,OFFICIAL_PUBLIC_PAGE_READ_NO_SUBMISSION,5,4,4,4,2,0,1,0,True,SOURCE_ACCESS_UNCERTAIN,OFF-154;OFF-155;OFF-158;OFF-160
+G90,Apply for SLBFE medical-benefit insurance after returning to Sri Lanka,foreign-employment,REVIEW_REQUIRED,2026-11-09,OFFICIAL_PUBLIC_PAGE_READ_NO_SUBMISSION,5,4,1,1,0,0,0,0,True,,OFF-157
+G91,Prepare an SLBFE death-related insurance claim for a deceased migrant worker,foreign-employment,REVIEW_REQUIRED,2026-11-09,OFFICIAL_PUBLIC_PAGE_READ_NO_SUBMISSION,5,4,1,1,0,0,0,0,True,,OFF-157
+G92,Check if a foreign-employment recruiting agency is licensed,foreign-employment,REVIEW_REQUIRED,2026-11-09,OFFICIAL_PUBLIC_PAGE_READ_NO_SUBMISSION,5,2,5,5,5,0,0,0,True,,OFF-155;OFF-156;OFF-159;OFF-161;OFF-162
+G93,Escalate a DMT service complaint or appeal through its published WhatsApp contact,grievances,HOLD,2026-11-09,OFFICIAL_NOTICE_OBSERVED_CURRENT_CHANNEL_UNVERIFIED,5,3,3,3,0,0,0,0,True,,OFF-169;OFF-170;OFF-171
+G94,Send a general inquiry to the Department of Motor Traffic,grievances,REVIEW_REQUIRED,2026-11-09,PUBLIC_FORM_FIELDS_OBSERVED_NO_SUBMISSION,5,3,3,3,0,0,0,0,True,,OFF-169;OFF-170;OFF-171
+G95,Apply for a Sri Lankan passport for a minor or adopted child,passports,HOLD,2026-11-09,OFFICIAL_HTML_SOURCE_READ_LEGAL_CURRENCY_AND_SERVICE_EXECUTION_UNVERIFIED,6,5,2,2,1,0,0,0,True,,OFF-006;OFF-186
+G96,Report a lost or stolen Sri Lankan passport and prepare replacement,passports,HOLD,2026-11-09,OFFICIAL_HTML_SOURCE_READ_LEGAL_CURRENCY_AND_SERVICE_EXECUTION_UNVERIFIED,6,4,3,3,1,0,0,0,True,,OFF-006;OFF-178;OFF-181
+G97,Apply for or renew a Sri Lankan passport from overseas through a Mission,passports,HOLD,2026-11-09,OFFICIAL_HTML_SOURCE_READ_LEGAL_CURRENCY_AND_SERVICE_EXECUTION_UNVERIFIED,6,4,5,5,0,0,0,0,True,,OFF-176;OFF-180;OFF-183;OFF-184;OFF-185
+G98,Register Sri Lankan citizenship for a child born outside Sri Lanka,citizenship,HOLD,2026-11-09,OFFICIAL_HTML_SOURCE_READ_LEGAL_CURRENCY_AND_SERVICE_EXECUTION_UNVERIFIED,6,5,3,3,1,0,0,0,True,,OFF-006;OFF-179;OFF-182
+G99,Request certified passport data-page copy or Arabic translation,passports,HOLD,2026-11-09,OFFICIAL_HTML_SOURCE_READ_LEGAL_CURRENCY_AND_SERVICE_EXECUTION_UNVERIFIED,5,3,1,1,0,0,0,0,True,,OFF-177
+G100,Request one-way emergency travel document to return to Sri Lanka from overseas,passports,HOLD,2026-11-09,OFFICIAL_HTML_SOURCE_READ_LEGAL_CURRENCY_AND_SERVICE_EXECUTION_UNVERIFIED,5,3,3,3,1,0,0,0,True,,OFF-006;OFF-176;OFF-178
+G101,Prepare a Sri Lankan passport application as an existing dual citizen,passports,HOLD,2026-11-09,OFFICIAL_HTML_SOURCE_READ_LEGAL_CURRENCY_AND_SERVICE_EXECUTION_UNVERIFIED,5,4,3,3,2,0,0,0,True,,OFF-006;OFF-044;OFF-186
+G102,"Seek Immigration identification certificate for a foreign national with lost, stolen or expired travel document",immigration,HOLD,2026-11-09,OFFICIAL_HTML_SOURCE_READ_LEGAL_CURRENCY_AND_SERVICE_EXECUTION_UNVERIFIED,4,3,1,1,1,0,0,0,True,,OFF-006
+G103,Submit a financial consumer complaint to CBSL Financial Consumer Relations Department,financial-complaints,HOLD,2026-11-09,OFFICIAL_PUBLIC_HTML_SOURCE_ONLY_NO_COMPLAINT_SUBMISSION,7,4,5,5,0,1,0,0,True,,OFF-125;OFF-187;OFF-188;OFF-189;OFF-190
+G104,Respond to suspected unauthorized credit-card transaction and escalate if unresolved,financial-complaints,HOLD,2026-11-09,OFFICIAL_PUBLIC_HTML_SOURCE_ONLY_NO_COMPLAINT_SUBMISSION,6,4,4,3,2,0,0,0,True,,COM-017;OFF-124;OFF-187;OFF-191

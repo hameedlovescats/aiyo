@@ -1,0 +1,263 @@
+[
+  {
+    "id": "G01",
+    "name": "Report a police complaint via Tell IGP",
+    "pub": "HOLD",
+    "prerequisites": [
+      "A valid NIC or passport number",
+      "Contactable mobile number for OTP/status",
+      "Relevant police station/area, approximate incident date/time and location",
+      "Brief factual account and any available supporting attachments"
+    ],
+    "steps": [
+      "Choose the police station area relevant to the incident",
+      "Choose the listed complaint type",
+      "Enter the incident facts, approximate time/date and place",
+      "Enter identifying/contact details; attach available supporting evidence",
+      "Review the final page carefully before submitting; preserve the acknowledgment/reference",
+      "Use the portal's status-check route; do not claim police acknowledgment unless the portal actually confirms it"
+    ],
+    "sources": [
+      {
+        "id": "OFF-001",
+        "url": "https://telligp.police.lk/",
+        "state": "read_live"
+      },
+      {
+        "id": "OFF-002",
+        "url": "https://telligp.police.lk/Info/Info-English-TellIGP.pdf",
+        "state": "pdf_read"
+      },
+      {
+        "id": "OFF-003",
+        "url": "https://118.pubsec.gov.lk/",
+        "state": "read_live"
+      }
+    ]
+  },
+  {
+    "id": "G03",
+    "name": "Apply for a national police clearance certificate",
+    "pub": "HOLD",
+    "prerequisites": [
+      "Read the linked police clearance instructions",
+      "A method of signing in to the official service",
+      "Personal, identification and history information as requested by official instructions"
+    ],
+    "steps": [
+      "Open Police Clearance Certificate portal",
+      "Read the linked instructions from Sri Lanka Police before starting",
+      "Sign in via the presented sign-in option",
+      "Follow the application workflow; verify current required documents, fee, language and delivery options within the service",
+      "Retain application reference and use Check application status or Verify a certificate as appropriate"
+    ],
+    "sources": [
+      {
+        "id": "OFF-004",
+        "url": "https://eservices.police.lk/ClearanceCertificate/apply",
+        "state": "read_live"
+      },
+      {
+        "id": "OFF-005",
+        "url": "https://www.police.lk/?page_id=907",
+        "state": "browser_access_uncertain"
+      },
+      {
+        "id": "COM-003",
+        "url": "https://www.reddit.com/r/srilanka/comments/1r5grlk/how_to_get_national_police_certificate_in_sri/",
+        "state": "read_live"
+      }
+    ]
+  },
+  {
+    "id": "G04",
+    "name": "New or renewed ordinary Sri Lankan passport",
+    "pub": "HOLD",
+    "prerequisites": [
+      "Official Form K-35A for selected service",
+      "Existing passport if any, with data-page copy",
+      "Official photo-studio acknowledgement",
+      "Original birth certificate and copy; NIC and copy",
+      "Marriage/professional supporting documents where applicable"
+    ],
+    "steps": [
+      "Determine applicant type: adult, child, dual citizen or special case",
+      "Decide between official online application and in-person/urgent routes; do not merge processing promises",
+      "Obtain the current form and applicant instructions",
+      "Check originals, copies and photo acknowledgement required for your category",
+      "Submit through an official permitted office or online portal according to route",
+      "Track the official status/delivery method; retain every receipt"
+    ],
+    "sources": [
+      {
+        "id": "OFF-006",
+        "url": "https://www.immigration.gov.lk/pages_e.php?id=8",
+        "state": "read_live"
+      },
+      {
+        "id": "OFF-007",
+        "url": "https://www.immigration.gov.lk/pages_e.php?id=24",
+        "state": "read_live"
+      },
+      {
+        "id": "OFF-008",
+        "url": "https://eservices.immigration.gov.lk/onlinetd/OnlineTD/",
+        "state": "search_discovered"
+      },
+      {
+        "id": "COM-005",
+        "url": "https://www.reddit.com/r/srilanka/comments/1ks2kee/getting_a_passport_in_2025_heres_my_experience/",
+        "state": "read_live"
+      }
+    ]
+  },
+  {
+    "id": "G07",
+    "name": "First NIC, lost NIC and amended NIC",
+    "pub": "HOLD",
+    "prerequisites": [
+      "Completed official DRP form for the service",
+      "Birth certificate or certified extract",
+      "ICAO-type photograph within six months",
+      "Fee receipt",
+      "Certifying officer, e.g. school head or Grama Niladhari countersigned by DS for certain applicants"
+    ],
+    "steps": [
+      "Choose first issue, lost/duplicate, amended, dual citizen or one-day service",
+      "Use the applicable certification route, e.g. principal or Grama Niladhari",
+      "Prepare birth evidence, photograph, form and fee receipt",
+      "Submit through authorized channels; some one-day cases use Battaramulla/Galle with completed application",
+      "For normal service, FAQ states mailing within 3 months except issues with submitted documents"
+    ],
+    "sources": [
+      {
+        "id": "OFF-011",
+        "url": "https://drp.gov.lk/en/normal.php",
+        "state": "read_live"
+      },
+      {
+        "id": "OFF-012",
+        "url": "https://drp.gov.lk/en/faq.php",
+        "state": "read_live"
+      },
+      {
+        "id": "COM-006",
+        "url": "https://www.reddit.com/r/srilanka/comments/1j3whz9/how_to_renew_the_nic_in_sri_lanka/",
+        "state": "read_live"
+      },
+      {
+        "id": "COM-007",
+        "url": "https://www.quora.com/I-am-from-Sri-Lanka-and-I-lost-my-ID-card-What-can-I-do-now",
+        "state": "read_live"
+      },
+      {
+        "id": "OFF-163",
+        "url": "https://drp.gov.lk/en/contact.php",
+        "state": "read_live_public_text_only"
+      },
+      {
+        "id": "OFF-175",
+        "url": "https://drp.gov.lk/en/home.php",
+        "state": "read_live_public_text_only"
+      }
+    ]
+  },
+  {
+    "id": "G08",
+    "name": "Obtain certified birth, marriage or death certificate",
+    "pub": "HOLD",
+    "prerequisites": [
+      "Accurate birth/marriage/death registration details",
+      "Email and mobile for local payment link",
+      "Bank card payment for local online applications, or Mission payment overseas"
+    ],
+    "steps": [
+      "Select birth, marriage or death certified copy and apply through official eBMD",
+      "If eBMD has the record, choose an applicable online or islandwide DS route",
+      "If not in eBMD, choose the original registration DS or direct online application to that office",
+      "Local: wait for payment link by email/SMS, pay securely, then select post or DS pickup",
+      "Overseas: request record availability and then follow embassy/mission instructions; payment is at the Mission; certificates are physical"
+    ],
+    "sources": [
+      {
+        "id": "OFF-013",
+        "url": "https://www.rgd.gov.lk/web/index.php/en/e-services/e-bmd/request-certified-copies-of-birth-marriage-and-death-certificates-online",
+        "state": "read_live"
+      },
+      {
+        "id": "OFF-014",
+        "url": "https://www.rgd.gov.lk/web/images/ebmd/UserManual/User%20Manual_eBMD%20Local%20Online%20Portal.pdf",
+        "state": "pdf_read"
+      },
+      {
+        "id": "COM-004",
+        "url": "https://www.reddit.com/r/srilanka/comments/1ib8646/i_ordered_birth_certificate_copy_online_and_got/",
+        "state": "read_live"
+      },
+      {
+        "id": "OFF-165",
+        "url": "https://www.rgd.gov.lk/web/index.php/en/e-services",
+        "state": "read_live_public_text_only"
+      },
+      {
+        "id": "OFF-166",
+        "url": "https://www.rgd.gov.lk/web/index.php/en/e-services/e-bmd",
+        "state": "read_live_public_text_only"
+      }
+    ]
+  },
+  {
+    "id": "G09",
+    "name": "Renew or extend Sri Lankan driving licence",
+    "pub": "HOLD",
+    "prerequisites": [
+      "Current driving licence",
+      "NIC or passport carrying NIC number",
+      "Medical fitness certificate from National Transport institute dated within six months"
+    ],
+    "steps": [
+      "Read DMT's published Renewal of Validity and Extension requirements",
+      "Check the current appointment availability and fees for normal/one-day options",
+      "If medically required, complete official medical process before licence submission",
+      "Submit documents/biometrics and fees following the chosen service process",
+      "Retain receipt/temporary document where actually issued and check collection/delivery details"
+    ],
+    "sources": [
+      {
+        "id": "OFF-015",
+        "url": "https://dmt.gov.lk/index.php?option=com_content&view=article&id=49&Itemid=165&lang=en",
+        "state": "read_live"
+      },
+      {
+        "id": "OFF-016",
+        "url": "https://dmt.gov.lk/index.php?option=com_content&view=article&id=85&Itemid=170&lang=en",
+        "state": "search_discovered"
+      },
+      {
+        "id": "OFF-017",
+        "url": "https://dmtappointments.dmt.gov.lk/",
+        "state": "search_discovered"
+      },
+      {
+        "id": "COM-001",
+        "url": "https://www.reddit.com/r/srilanka/comments/1wim9do/sri_lankan_driving_licence_oneday_renewal_guide/",
+        "state": "read_live"
+      },
+      {
+        "id": "COM-008",
+        "url": "https://www.reddit.com/r/srilanka/comments/1viq2rt/what_is_the_drivers_license_renewal_process_like/",
+        "state": "search_discovered"
+      },
+      {
+        "id": "OFF-167",
+        "url": "https://dmt.gov.lk/index.php?option=com_content&view=article&id=49&Itemid=165&lang=si",
+        "state": "read_live_public_text_only"
+      },
+      {
+        "id": "OFF-168",
+        "url": "https://dmt.gov.lk/index.php?option=com_content&view=article&id=49&Itemid=165&lang=ta",
+        "state": "read_live_public_text_only"
+      }
+    ]
+  }
+]

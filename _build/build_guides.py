@@ -222,7 +222,7 @@ def jsonld(x, desc):
         {'@type': 'ListItem', 'position': 1, 'name': 'Guides', 'item': '%SITE%/guides'},
         {'@type': 'ListItem', 'position': 2, 'name': CATNAME[x['cat']], 'item': '%SITE%/guides#gx-' + x['cat']},
         {'@type': 'ListItem', 'position': 3, 'name': x['name'], 'item': url}]}]
-    if x['state'] != 'recheck' and x['steps']:
+    if x['state'] not in ('recheck', 'people') and x['steps']:
         graph.append({'@type': 'HowTo', 'name': x['name'], 'description': desc, 'url': url,
                       'supply': [{'@type': 'HowToSupply', 'name': b} for b in x['bring']],
                       'step': [{'@type': 'HowToStep', 'position': i + 1, 'text': t} for i, (t, _) in enumerate(x['steps'])]})
@@ -235,7 +235,7 @@ def guide_page(x, prev, nxt):
     elif x['state'] == 'people':
         state = f'<p class="gd-state is-people"><i></i>From people’s experience, not an official rule. Read on {CHECKED}.</p>'
     else:
-        state = f'<p class="gd-state"><i></i>Draft. Written from the official page, read on {CHECKED}. Not tried in person yet, so check the source before you go.</p>'
+        state = f'<p class="gd-state"><i></i>Research draft. Sources were collected on {CHECKED}; not every page was read in full. Current rules and the full application process are unverified. Follow the linked official source before acting.</p>'
     who = f'<p class="gd-who"><b>For</b> {e(x["who"])}</p>' if x['who'] else ''
     if x['state'] == 'recheck':
         steps = '<p class="gd-hold">We’ll add the steps once the office confirms which rule applies. Until then, use the official sources on this page.</p>'
@@ -257,12 +257,19 @@ def guide_page(x, prev, nxt):
                    f'<span class="sr-only"> (opens in a new tab)</span></a>'
                    f'<small>{src_label(reg[s])} · {e(domain(reg[s]["url"]))}</small></li>' for s in x['src'])
 
+    # 14 November 2026 browser-checked Department of Immigration notice; retain on regeneration.
+    if x['id'] == 'G04':
+        latest_warning = "<li><b>Official update effective 29 October 2026:</b> Online passport applications are available only to people who previously obtained a passport. First-time applicants must apply in person. Appointments are required at the Kandy, Jaffna, Kurunegala, Vavuniya and Matara regional offices; the Battaramulla head office says no prior appointment is needed. <a href=\"https://www.immigration.gov.lk/pages_e.php?id=65\" target=\"_blank\" rel=\"noopener\">Read the Immigration Department notice (checked 14 November 2026)</a>.</li>"
+        latest_source = "<li><a href=\"https://www.immigration.gov.lk/pages_e.php?id=65\" target=\"_blank\" rel=\"noopener\">Official passport application and appointments notice (effective 29 October 2026)<span class=\"sr-only\"> (opens in a new tab)</span></a><small>Official page · immigration.gov.lk · checked 14 November 2026</small></li>"
+        watch = watch.replace('<ul>', '<ul>' + latest_warning, 1)
+        srcs = latest_source + srcs
+
     def pn(y, rel):
         if not y:
             return '<span></span>'
         return (f'<a class="gd-pn gd-{rel}" href="{y["slug"]}.html"><small>{"Previous" if rel == "prev" else "Next"} in '
                 f'{e(CATNAME[y["cat"]])}</small><b>{e(y["name"])}</b></a>')
-    desc = f'{x["name"]}: what to bring and the steps, from the official {x["office"]} page.'
+    desc = (f'Community field notes about urgent-passport biometrics in Sri Lanka; not an official procedure. Check current Department of Immigration instructions before acting.' if x['state'] == 'people' else f'{x["name"]}: what to bring and the steps, from the official {x["office"]} page.')
     rep = {
         'TITLE': e(x['name']), 'DESC': e(desc), 'SLUG': x['slug'], 'JSONLD': jsonld(x, desc),
         'VER': VER, 'CAT': x['cat'], 'CATNAME': e(CATNAME[x['cat']]), 'OFFICE': e(x['office']), 'NAME': e(x['name']),
