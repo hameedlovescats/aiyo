@@ -49,10 +49,20 @@ async function report(p, type, text, district) {
   await fetch('http://localhost:8022/__role?email=hameed@test.lk&role=admin');
   await step('admin sees Team in sidebar', async () => { await d.goto(d.base + '/app/#/home'); await d.reload(); await d.waitForSelector('a.tab[href="#/team"]', { timeout: 5000 }); });
   await step('team queue + detail (split)', async () => { await d.click('a.tab[href="#/team"]'); await d.waitForSelector('.tm-detail', { timeout: 8000 }); await d.waitForSelector('.tm-media img'); await d.screenshot({ path: 'shots/d06-team.png' }); });
-  await step('team moves it to Posted with a note', async () => {
+  await step('team: posting without a corroborated review is refused on screen', async () => {
+    await d.click('[data-act="tm-pick"][data-s="posted"]'); await d.click('[data-act="tm-save"]'); await d.waitForSelector('[data-tmerr]:not([hidden])');
+    return d.textContent('[data-tmerr]'); });
+  await step('team moves it to Posted with a review, public wording and the checklist', async () => {
+    await d.selectOption('#tm-assessment', 'corroborated');
+    await d.fill('#tm-rationale', 'Photo date and place match the report; NWSDB Kandy hotline confirmed the outage on 12 Nov.');
+    if (!(await d.$('details.tm-post[open]'))) await d.click('details.tm-post summary');
+    await d.fill('#tm-ptext', 'A resident reported no water in a lane in Kandy for five days, with no notice from the water board.');
+    await d.fill('#tm-pplace', 'Lake Rd, Kandy'); await d.fill('#tm-office', 'NWSDB Kandy');
+    const show = await d.$$('[data-tm-show]'); for (const x of show) await x.check();
+    for (const x of await d.$$('[data-tm-ck]')) await x.check();
     await d.click('[data-act="tm-pick"][data-s="posted"]'); await d.fill('#tm-public', 'Posted on Instagram and sent to the water board.'); await d.fill('#tm-note', 'Called NWSDB Kandy, no answer.');
-    await d.click('[data-act="tm-save"]'); await d.waitForTimeout(800);
-    const db = await dbget(8022); const c = db.complaints.find((x) => x.ref === ref1); if (c.status !== 'posted' || db.complaint_events.length !== 1) throw new Error(c.status);
+    await d.click('[data-act="tm-save"]'); await d.waitForTimeout(900);
+    const db = await dbget(8022); const c = db.complaints.find((x) => x.ref === ref1); if (c.status !== 'posted' || !c.public_text || !db.complaint_media.some((m) => m.public)) throw new Error(c.status + ' ' + JSON.stringify(c.public_text));
     await d.click('[data-act="tm-filter"][data-s="posted"]'); await d.waitForSelector('.tm-hist'); await d.screenshot({ path: 'shots/d07-team-posted.png' }); return c.public_note; });
   await step('media served only to team', async () => { const key = (await dbget(8022)).complaint_media[0].r2_key; const s1 = await d.evaluate((k) => fetch('/api/team/media?key=' + encodeURIComponent(k)).then((x) => x.status), key); const s2 = (await fetch('http://localhost:8022/api/team/media?key=' + encodeURIComponent(key))).status; if (s1 !== 200 || s2 !== 401) throw new Error(s1 + ' ' + s2); return `team ${s1}, stranger ${s2}`; });
   await step('person sees the new status + team note in Mine', async () => { await d.goto(d.base + '/app/#/mine'); await d.waitForTimeout(1200); await d.goto(d.base + '/app/#/mine/' + ref1); await d.waitForSelector('.tl li.on >> nth=2'); const n = await d.textContent('.track .note'); await d.screenshot({ path: 'shots/d08-mine-posted.png' }); return n; });

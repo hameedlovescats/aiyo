@@ -29,7 +29,7 @@
 <link rel="preload" href="fonts/gemunu-libre-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/gemunu-sinhala-sub.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/anek-latin-trim.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=030">
+<link rel="stylesheet" href="styles.css?v=032">
 <script>
   // Animated mode only when motion is allowed. Without JS or with reduced motion, the page renders as a static story.
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim', 'loading');
@@ -307,13 +307,13 @@
     </li>
     <li>
       <span class="how-n" aria-hidden="true">2</span>
-      <h3>We check it and post it</h3>
-      <p>We check the facts, then post it on Instagram, TikTok, Facebook and Reddit with the office tagged. We name the office, never you.</p>
+      <h3>We review it before deciding what to publish</h3>
+      <p>We assess available material and may ask for clarification or corroboration. A report is not a verified fact. Only moderated reports may be published, with careful wording and privacy protection.</p>
     </li>
     <li>
       <span class="how-n" aria-hidden="true">3</span>
       <h3>We stay on it</h3>
-      <p>Every post goes on the public map. We repost and keep tagging until you tell us it’s fixed.</p>
+      <p>Published issues may be tracked and updated. A problem is not automatically considered resolved or unresolved because someone presses a button.</p>
     </li>
   </ol>
 </section>
@@ -375,9 +375,9 @@
       <h2 id="send-h">Something nobody’s fixing? Tell us.</h2>
       <ul class="send-points">
         <li>Sinhala, Tamil or English. Type it or say it.</li>
-        <li>Photos, videos and documents help us check it fast.</li>
-        <li>Your name and number are never posted.</li>
-        <li>We name the office, never a person.</li>
+        <li>Attach supporting evidence when safe and lawful. A voice note is your account, not independent proof.</li>
+        <li>Contact details are not displayed publicly; lawful disclosures are explained in our privacy policy.</li>
+        <li>Describe firsthand observations, not unverified accusations of crimes or individuals.</li>
       </ul>
     </div>
 
@@ -402,29 +402,47 @@
       </div>
 
       <div class="f-block">
-        <span class="f-label" id="f-proof-l">Proof <span class="f-opt">optional</span></span>
+        <span class="f-label" id="f-proof-l">Supporting files <span class="f-opt">encouraged</span></span>
         <label class="drop" data-drop>
           <input type="file" name="proof" multiple accept="image/*,video/*,audio/*,.pdf,.doc,.docx" data-files aria-labelledby="f-proof-l">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg>
           <span><b>Add photos, videos or files</b><small>Or drop them here</small></span>
         </label>
+        <button class="cam-btn" type="button" data-cam hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span><b>Take a photo in aiyo</b><small>Records the date and place, as your phone reports them</small></span></button>
         <ul class="files" data-file-list></ul>
+        <div class="no-evidence" data-no-evidence>
+          <label class="f-label" for="f-evidence-reason">I can’t add supporting evidence — why?</label>
+          <select id="f-evidence-reason" name="evidence_reason" data-evidence-reason>
+            <option value="">Choose a reason</option>
+            <option value="event_passed">It happened before I could capture it</option>
+            <option value="unsafe_or_prohibited">It was unsafe or not allowed to record</option>
+            <option value="verbal_only">It was a phone call or conversation</option>
+            <option value="not_photographable">The problem cannot be photographed</option>
+            <option value="lost_document">I lost the receipt or document</option>
+            <option value="identity_concern">I am worried about being identified</option>
+            <option value="other">Other</option>
+          </select>
+          <label class="f-label" for="f-evidence-detail" data-evidence-other hidden>Explain your reason</label>
+          <textarea id="f-evidence-detail" name="evidence_detail" data-evidence-detail rows="2" maxlength="400" hidden></textarea>
+          <p class="f-hint">Evidence-free reports are accepted for review but may need more information before publication.</p>
+        </div>
       </div>
 
       <div class="f-block">
         <label class="f-label" for="f-contact">Phone or email <span class="f-opt">optional, never posted</span></label>
-        <input id="f-contact" name="contact" type="text" autocomplete="tel" placeholder="So we can tell you when it’s posted">
+        <input id="f-contact" name="contact" type="text" autocomplete="tel" placeholder="For review questions or status updates">
       </div>
 
-      <label class="f-check"><input type="checkbox" name="true" data-true> <span>This is true, as far as I know.</span></label>
+      <label class="f-check"><input type="checkbox" name="true" data-true> <span>This is an honest account, as far as I know. I understand it will be reviewed, not automatically published.</span></label>
 
       <div class="f-bot" data-turnstile role="group" aria-label="Quick check that you're not a bot"></div>
       <p class="f-legal">By sending, you agree to our <a href="terms.html">terms</a>. Our <a href="privacy.html">privacy page</a> explains what we keep and for how long.</p>
       <p class="f-error" data-f-error role="alert" hidden></p>
       <button class="btn btn-amber btn-big" type="submit" data-send>Send complaint</button>
       <div class="f-done" data-f-done role="status" tabindex="-1" hidden>
-        <b data-done-title>Sent. Thank you.</b>
-        <span data-done-text>Our team checks every complaint before anything is posted. If you left a phone number or email, we’ll tell you when it’s live.</span>
+        <span class="f-stamp" aria-hidden="true"><i>!</i><b>RECEIVED</b><small data-done-date></small></span>
+        <b data-done-title>Received for review.</b>
+        <span data-done-text>Your report is saved for review, but it has not been independently verified, published or forwarded to an office.</span>
       </div>
     </form>
   </div>
@@ -439,7 +457,7 @@
     <span class="fw" lang="ta">ஐயோ!</span>
   </div>
   <div class="foot-row">
-    <p>aiyo is independent. It isn’t a government service and doesn’t replace an official complaint. We check what we post, name offices rather than people, and never post who complained.</p>
+    <p>aiyo is independent. It isn’t a government service and doesn’t replace an official complaint. We review reports before publication, do not automatically forward them, and protect reporter details as described in our privacy policy.</p>
     <div class="foot-small"><p>Sinhala and Tamil versions of this site are coming. District map: geoBoundaries (CC BY 4.0). © 2026 aiyo.</p><nav class="foot-links" aria-label="About aiyo"><a href="/app/">Open the app</a><a href="about.html">About AIYO</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="correction.html">Corrections</a><a href="mailto:buildsbyhameed+aiyo@gmail.com">Contact us</a><a href="https://www.instagram.com/aiyoo.lk/" rel="me noopener" target="_blank">Instagram</a><a href="https://www.tiktok.com/@aiyoo.lk" rel="me noopener" target="_blank">TikTok</a><a href="https://www.facebook.com/profile.php?id=61596390873628" rel="me noopener" target="_blank">Facebook</a></nav></div>
   </div>
 </footer>
@@ -450,8 +468,9 @@
 <script src="vendor/lenis.min.js" defer></script>
 <script src="map.js?v=025" defer></script>
 <script>window.AIYO_TURNSTILE_KEY = "0x4AAAAAAF8cNb5vQs59N7nf";</script>
-<script src="app.js?v=025" defer></script>
+<script src="evidence.js?v=032" defer></script>
+<script src="app.js?v=032" defer></script>
 <script src="consent.js?v=025" defer></script>
-<script src="fab.js?v=030" defer></script>
+<script src="fab.js?v=032" defer></script>
 </body>
 </html>

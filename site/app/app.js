@@ -2,7 +2,7 @@
    No framework: one small router, screens drawn from templates, everything personal kept on the phone. */
 (() => {
   'use strict';
-  const VER = '030';
+  const VER = '032';
   const TURNSTILE_KEY = '0x4AAAAAAF8cNb5vQs59N7nf';
   const LOCAL = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
   const TXT = window.AIYO_TEXT;
@@ -44,6 +44,14 @@
     power: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
     office: '<path d="M4 21V9l8-5 8 5v12M9 21v-6h6v6"/>',
     other: '<path d="M12 5v14M5 12h14"/>',
+    lights: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.6 1 2.5h6c0-.9.2-1.7 1-2.5A6 6 0 0 0 12 3z"/>',
+    drain: '<path d="M3 15c2 0 2-1.5 4.5-1.5S10 15 12 15s2.5-1.5 4.5-1.5S19 15 21 15M3 19c2 0 2-1.5 4.5-1.5S10 19 12 19s2.5-1.5 4.5-1.5S19 19 21 19M8 4v6M12 3v7M16 4v6"/>',
+    transport: '<rect x="5" y="3" width="14" height="15" rx="2"/><path d="M5 11h14M8 21v-3M16 21v-3"/><circle cx="8.5" cy="14.5" r="1"/><circle cx="15.5" cy="14.5" r="1"/>',
+    health: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/>',
+    school: '<path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/>',
+    phone: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+    rules: '<path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',
+    map3d: '<path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3zM9 4v13M15 7v13"/>',
     home: '<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/>',
     guides: '<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/>',
     mine: '<path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/>',
@@ -60,8 +68,10 @@
   };
   const ico = (n, size = 24, sw = 2) => `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
   const BANG = (fill) => `<svg class="bang" aria-hidden="true" viewBox="0 0 64 64"><g transform="rotate(-8 32 32)" fill="${fill}"><path d="M25.5 9h13l-2.6 31.5h-7.8z"/><circle cx="32" cy="50.5" r="6"/></g></svg>`;
-  const TYPES = ['water', 'road', 'garbage', 'power', 'office', 'other'];
+  // v032: 12 kinds of problem (the home grid now fills the column down to the guides)
+  const TYPES = ['water', 'road', 'garbage', 'power', 'lights', 'drain', 'transport', 'health', 'school', 'phone', 'office', 'other'];
   const LONG = ['today', 'days', 'weeks', 'months'];
+  const NO_EVIDENCE_REASONS = ['event_passed', 'unsafe_or_prohibited', 'verbal_only', 'not_photographable', 'lost_document', 'identity_concern', 'other'];
 
   /* ---------- look and language ---------- */
   const mq = matchMedia('(prefers-color-scheme: light)');
@@ -90,7 +100,7 @@
   const idbDel = (k) => idb('readwrite', (s) => s.delete(k)).catch(() => null);
 
   /* ---------- the report being written ---------- */
-  const blank = () => ({ type: '', long: '', what: '', files: [], voice: null, voiceMs: 0, where: '', district: S.district || '', contact: S.contact || '', guide: '', step: 1, updated: 0 });
+  const blank = () => ({ type: '', long: '', what: '', files: [], voice: null, voiceMs: 0, evidenceReason: '', evidenceDetail: '', caps: [], follow: '', followTitle: '', dupChecked: false, where: '', district: S.district || '', contact: S.contact || '', guide: '', step: 1, updated: 0 });
   let R = blank();
   let hasDraft = false;
   let saveTimer = null;
@@ -256,6 +266,8 @@
         ${list.length ? list.map(typeRow).join('') : `<p class="note">${esc(t('none_yet'))}</p>`}</section>
       ${pop ? `<section class="sec"><div class="sec-head"><h2 class="h">${esc(t('popular'))}</h2><a href="#/guides">${esc(t('see_all'))}</a></div><div class="glist">${pop}</div></section>` : ''}
       </div></div>
+      <section class="sec feed" aria-labelledby="feed-h"><div class="sec-head"><h2 class="h" id="feed-h">${esc(t('feed_t'))}</h2><a href="#/near">${esc(t('map_3d'))}</a></div>
+        <div data-feed>${feedHtml()}</div></section>
     </div>${tabs('home')}`;
   };
 
@@ -314,6 +326,162 @@
     </div>${tabs('guides')}`;
   };
 
+  /* ---------- v032: the public feed (posts the team checked and wrote up), one post, do's and don'ts ---------- */
+  const FEED = { items: null, next: null, more: false, loading: false, err: false };
+  const POSTS = {};
+  const loadFeed = async (more) => {
+    if (FEED.loading) return;
+    FEED.loading = true; FEED.err = false;
+    try {
+      const r = await fetch('/api/feed?limit=20' + (more && FEED.next ? '&before=' + encodeURIComponent(FEED.next) : ''), { headers: { accept: 'application/json' } });
+      const j = await r.json();
+      if (!r.ok) throw new Error('feed');
+      FEED.items = (more && FEED.items ? FEED.items : []).concat(j.items || []);
+      FEED.items.forEach((p) => { POSTS[p.ref] = p; });
+      FEED.next = j.next; FEED.more = !!j.more;
+    } catch (e) { FEED.err = true; if (!FEED.items) FEED.items = []; }
+    FEED.loading = false;
+    if (['home', 'near'].includes(route.name)) { const box = $('[data-feed]', root); if (box) box.innerHTML = feedHtml(); else render(); }
+    if (route.name === 'near' && M3.map) m3Data();
+  };
+  const lvlBadge = (l) => `<span class="lvl lvl-${esc(l || 'B')}" title="${esc(t('lvl_' + (l || 'B')))}">${esc(t('lvl_' + (l || 'B')))}</span>`;
+  const photoUrl = (id) => '/api/photo/' + encodeURIComponent(id);
+  const postCard = (p) => `<a class="post-card" href="#/post/${esc(p.ref)}">
+      ${p.photos && p.photos[0] ? `<img class="post-img" src="${photoUrl(p.photos[0].id)}" alt="" loading="lazy" decoding="async">` : `<div class="post-img post-noimg">${ico(TYPES.includes(p.category) ? p.category : 'other', 40, 1.6)}</div>`}
+      <div class="post-body">
+        <div class="post-tags"><span class="pill ${p.status === 'fixed' ? 'is-fixed' : 'is-sent'}">${esc(t(p.status === 'fixed' ? 'pill_fixed' : 'pill_posted'))}</span>${lvlBadge(p.level)}</div>
+        <h3 class="post-title">${esc(t('t_' + (TYPES.includes(p.category) ? p.category : 'other')))}${p.place ? ' · ' + esc(p.place) : p.district ? ' · ' + esc(dName(p.district)) : ''}</h3>
+        <p class="post-text">${esc(p.text)}</p>
+        <div class="post-meta">${p.office ? `<b>${esc(p.office)}</b> · ` : ''}${esc(t('post_first', { d: fmtDate(p.first_reported) }))}${p.updates ? ' · ' + esc(p.updates === 1 ? t('post_updates1') : t('post_updates', { n: p.updates })) : ''}</div>
+      </div></a>`;
+  const feedHtml = () => {
+    if (FEED.items === null) return `<p class="hint">${esc(t('g_loading'))}</p>`;
+    if (!FEED.items.length) return FEED.err ? `<div class="empty"><p>${esc(t('feed_fail'))}</p><button class="btn" type="button" data-act="feed-retry">${esc(t('retry'))}</button></div>` : `<p class="note">${esc(t('feed_empty'))}</p>`;
+    return `<div class="feed-list">${FEED.items.map(postCard).join('')}</div>${FEED.more ? `<button class="btn btn-block" type="button" data-act="feed-more">${esc(t('feed_more'))}</button>` : ''}`;
+  };
+  const loadPost = async (ref) => {
+    POSTS[ref] = POSTS[ref] || { loading: true };
+    try {
+      const r = await fetch('/api/post/' + encodeURIComponent(ref));
+      const j = await r.json();
+      POSTS[ref] = r.ok && j.post ? j.post : { missing: true };
+    } catch (e) { POSTS[ref] = { missing: true, offline: true }; }
+    if (route.name === 'post' && route.arg === ref) render();
+  };
+  const vPost = (ref) => {
+    ref = String(ref || '').toUpperCase();
+    const p = POSTS[ref];
+    if (!p || (!p.ref && !p.missing && !p.loading)) loadPost(ref);
+    const back = backBar('#/home', t('post_back'));
+    if (!p || p.loading) return `<div class="view enter">${back}<p class="hint">${esc(t('g_loading'))}</p></div>${tabs('home')}`;
+    if (p.missing) return `<div class="view enter">${back}<div class="empty"><p>${esc(p.offline ? t('feed_fail') : t('post_none'))}</p></div></div>${tabs('home')}`;
+    const all = (p.photos || []).concat(p.update_photos || []);
+    const tl = [];
+    all.forEach((ph) => { if (ph.taken_at) tl.push([ph.taken_at, ph.update ? t('tl_update') : t('tl_photo'), ph.in_app ? t('r_cam_badge') : '']); });
+    tl.push([p.first_reported, t('tl_report'), '']);
+    if (p.posted_at) tl.push([p.posted_at, t('pill_posted'), '']);
+    if (p.fixed_at) tl.push([p.fixed_at, t('pill_fixed'), '']);
+    tl.sort((a, b) => String(a[0]).localeCompare(String(b[0])));
+    const dates = p.first_photo && p.last_photo ? (p.first_photo.slice(0, 10) === p.last_photo.slice(0, 10) ? t('post_photo1', { a: fmtDate(p.first_photo) }) : t('post_photos', { a: fmtDate(p.first_photo), b: fmtDate(p.last_photo) })) : '';
+    return `<div class="view enter post-view">${back}
+      ${all.length ? `<div class="post-photos">${all.map((ph) => `<figure><img src="${photoUrl(ph.id)}" alt="" loading="lazy" decoding="async">${ph.taken_at ? `<figcaption>${esc(fmtDate(ph.taken_at))}${ph.in_app ? ' · ' + esc(t('r_cam_badge')) : ''}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
+      <div class="post-tags"><span class="pill ${p.status === 'fixed' ? 'is-fixed' : 'is-sent'}">${esc(t(p.status === 'fixed' ? 'pill_fixed' : 'pill_posted'))}</span>${lvlBadge(p.level)}</div>
+      <h1 class="h post-h">${esc(t('t_' + (TYPES.includes(p.category) ? p.category : 'other')))}${p.place ? ' · ' + esc(p.place) : ''}</h1>
+      <div class="post-meta">${p.office ? `<b>${esc(p.office)}</b> · ` : ''}${esc(p.district ? dName(p.district) : '')}${p.spot === 'district' ? ' · ' + esc(t('post_district')) : ''}</div>
+      <p class="post-text big">${esc(p.text)}</p>
+      ${dates ? `<p class="hint">${esc(dates)}</p>` : ''}
+      <p class="note">${esc(t('post_resident'))}</p>
+      <section class="box"><h2>${esc(t('post_reply'))}</h2><p style="margin:0">${esc(p.reply || t('post_noreply'))}</p></section>
+      <section class="box"><h2>${esc(t('post_timeline'))}</h2><ol class="tl">${tl.map(([d, k, x]) => `<li class="on"><div><b>${esc(k)}</b><small>${esc(fmtDate(d))}${x ? ' · ' + esc(x) : ''}</small></div></li>`).join('')}</ol>
+        ${p.updates ? `<p class="hint">${esc(p.updates === 1 ? t('post_updates1') : t('post_updates', { n: p.updates }))}</p>` : ''}</section>
+      ${p.status === 'posted' ? `<div class="hero"><h2 class="h" style="font-size:22px">${esc(t('post_still'))}</h2><p style="margin:0">${esc(t('post_still_p'))}</p><button class="btn btn-primary" type="button" data-act="post-still" data-ref="${esc(p.ref)}">${ico('camera', 20)}${esc(t('post_still'))}</button></div>` : ''}
+      <button class="btn btn-line" type="button" data-act="post-share" data-ref="${esc(p.ref)}">${ico('share', 18)}${esc(t('post_share'))}</button>
+    </div>${tabs('home')}`;
+  };
+  const vRules = () => `<div class="view enter">${backBar('#/me', t('rules_t'))}
+      <h1 class="h page-title">${esc(t('rules_t'))}</h1>
+      <section class="box rules-do"><h2>${ico('check', 20, 2.6)} ${esc(t('rules_do_t'))}</h2><ul>${[1, 2, 3, 4].map((i) => `<li>${esc(t('do' + i))}</li>`).join('')}</ul></section>
+      <section class="box is-warn rules-dont"><h2>${ico('close', 20, 2.6)} ${esc(t('rules_dont_t'))}</h2><ul>${[1, 2, 3, 4, 5].map((i) => `<li>${esc(t('dont' + i))}</li>`).join('')}</ul></section>
+      <p class="note">${esc(t('rules_legal'))} <a href="/privacy.html">${esc(t('p_privacy') || 'Privacy')}</a></p>
+      <section class="box"><h2>${esc(t('how_t'))}</h2><ol class="how">${[1, 2, 3, 4].map((i) => `<li>${esc(t('how' + i))}</li>`).join('')}</ol></section>
+      <button class="btn btn-primary btn-block" type="button" data-act="report">${esc(t('tab_report'))}</button>
+    </div>${tabs('me')}`;
+
+  // is this already posted? (after step 3, before sending)
+  let DUP = null;
+  const dupHtml = () => `<section class="dup" aria-labelledby="dup-h"><h2 class="h" id="dup-h">${esc(t('dup_t'))}</h2><p class="hint">${esc(t('dup_p'))}</p>
+      ${DUP.map((p) => `<div class="dup-item">${postCard(p).replace('<a class="post-card"', '<a class="post-card is-small" target="_blank"')}
+        <button class="btn btn-primary" type="button" data-act="dup-yes" data-ref="${esc(p.ref)}">${esc(t('dup_yes'))}</button></div>`).join('')}
+      <button class="btn btn-block" type="button" data-act="dup-no">${esc(t('dup_no'))}</button></section>`;
+  const checkDup = async () => {
+    if (R.follow || R.dupChecked || !R.type || !R.district || !navigator.onLine) return [];
+    try {
+      const r = await fetch('/api/similar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ category: R.type, district: R.district, where: R.where, what: R.what }) });
+      const j = await r.json();
+      (j.items || []).forEach((p) => { POSTS[p.ref] = p; });
+      return j.items || [];
+    } catch (e) { return []; }
+  };
+
+  // the 3D map (MapLibre, loaded only when Near me opens; tiles from OpenFreeMap, hills from public elevation tiles)
+  const M3 = { map: null, loading: false, failed: false, mode: store.get('mapMode', '3d') };
+  const DC = { Colombo: [6.87, 79.93], Gampaha: [7.09, 80.02], Kalutara: [6.58, 80.09], Kandy: [7.29, 80.64], Matale: [7.62, 80.62],
+    'Nuwara Eliya': [6.97, 80.77], Galle: [6.12, 80.27], Matara: [6.03, 80.53], Hambantota: [6.24, 81.12], Jaffna: [9.66, 80.03],
+    Kilinochchi: [9.39, 80.4], Mannar: [8.98, 79.9], Vavuniya: [8.75, 80.5], Mullaitivu: [9.27, 80.81], Batticaloa: [7.73, 81.69],
+    Ampara: [7.29, 81.67], Trincomalee: [8.59, 81.21], Kurunegala: [7.49, 80.36], Puttalam: [8.04, 79.83], Anuradhapura: [8.31, 80.4],
+    Polonnaruwa: [7.94, 81.0], Badulla: [6.99, 81.06], Monaragala: [6.87, 81.35], Ratnapura: [6.68, 80.4], Kegalle: [7.25, 80.35] };
+  const webgl = () => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } };
+  // MapLibre GL JS 6.16 (BSD-3), self-hosted in /vendor/maplibre; it finds its own worker file next to it
+  const loadMapLib = async () => {
+    if (window.maplibregl) return;
+    if (!$('link[data-mlcss]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/vendor/maplibre/maplibre-gl.css'; l.dataset.mlcss = '1'; document.head.appendChild(l); }
+    const mod = await import('/vendor/maplibre/maplibre-gl.mjs');
+    window.maplibregl = mod.default && mod.default.Map ? mod.default : mod;
+  };
+  const m3Geo = () => ({ type: 'FeatureCollection', features: (FEED.items || []).filter((p) => typeof p.lat === 'number').map((p) => ({ type: 'Feature', properties: { ref: p.ref, fixed: p.status === 'fixed' ? 1 : 0, level: p.level }, geometry: { type: 'Point', coordinates: [p.lng, p.lat] } })) });
+  const m3Data = () => { const src = M3.map && M3.map.getSource && M3.map.getSource('posts'); if (src) src.setData(m3Geo()); };
+  const m3Kill = () => { if (M3.map) { try { M3.map.remove(); } catch (e) { /* gone */ } M3.map = null; } };
+  const m3Init = async () => {
+    const box = $('[data-map3d]', root);
+    if (!box || M3.map) return;
+    try {
+      await loadMapLib();
+      const ml = window.maplibregl;
+      if (!$('[data-map3d]', root)) return;
+      const paper = look() === 'paper';
+      const map = new ml.Map({
+        container: box, style: 'https://tiles.openfreemap.org/styles/' + (paper ? 'liberty' : 'dark'),
+        center: [80.75, 7.85], zoom: 6.6, pitch: 52, bearing: -12, maxPitch: 75,
+        maxBounds: [[78.4, 5.3], [83.2, 10.4]], attributionControl: { compact: true }, cooperativeGestures: false,
+      });
+      M3.map = map;
+      map.addControl(new ml.NavigationControl({ visualizePitch: true }), 'top-right');
+      map.on('load', () => {
+        try {
+          map.addSource('hills', { type: 'raster-dem', tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'], encoding: 'terrarium', tileSize: 256, maxzoom: 12 });
+          map.setTerrain({ source: 'hills', exaggeration: 1.6 });
+        } catch (e) { /* flat is fine */ }
+        map.addSource('posts', { type: 'geojson', data: m3Geo(), cluster: true, clusterRadius: 40, clusterMaxZoom: 13 });
+        map.addLayer({ id: 'clusters', type: 'circle', source: 'posts', filter: ['has', 'point_count'],
+          paint: { 'circle-color': '#FFAE2B', 'circle-opacity': 0.9, 'circle-stroke-color': '#141012', 'circle-stroke-width': 2, 'circle-radius': ['step', ['get', 'point_count'], 16, 5, 22, 20, 30] } });
+        map.addLayer({ id: 'cluster-n', type: 'symbol', source: 'posts', filter: ['has', 'point_count'],
+          layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-size': 13, 'text-font': ['Noto Sans Bold'] }, paint: { 'text-color': '#141012' } });
+        map.addLayer({ id: 'dots', type: 'circle', source: 'posts', filter: ['!', ['has', 'point_count']],
+          paint: { 'circle-color': ['case', ['==', ['get', 'fixed'], 1], '#3FB36B', '#FF5A3C'], 'circle-radius': 9, 'circle-stroke-color': '#FFF6E5', 'circle-stroke-width': 2.5 } });
+        map.on('click', 'dots', (e) => { const f = e.features && e.features[0]; if (f) go('#/post/' + f.properties.ref); });
+        map.on('click', 'clusters', (e) => {
+          const f = e.features && e.features[0]; if (!f) return;
+          map.getSource('posts').getClusterExpansionZoom(f.properties.cluster_id).then((z) => map.easeTo({ center: f.geometry.coordinates, zoom: z + 0.5 })).catch(() => map.easeTo({ center: f.geometry.coordinates, zoom: map.getZoom() + 2 }));
+        });
+        ['dots', 'clusters'].forEach((l) => { map.on('mouseenter', l, () => { map.getCanvas().style.cursor = 'pointer'; }); map.on('mouseleave', l, () => { map.getCanvas().style.cursor = ''; }); });
+        const c = DC[S.district];
+        if (c) map.flyTo({ center: [c[1], c[0]], zoom: 9.4, pitch: 58, duration: 1600, essential: true });
+      });
+      map.on('error', (e) => { if (e && e.error && /style|Failed to fetch/i.test(String(e.error.message || ''))) { m3Fail(); } });
+    } catch (e) { m3Fail(); }
+  };
+  const m3Fail = () => { M3.failed = true; m3Kill(); if (route.name === 'near') render(); };
+
   /* report flow */
   let rErr = '';
   let urls = [];
@@ -322,7 +490,8 @@
   const fmtT = (ms) => { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   const rBar = (n) => `<div class="bar">
       <button class="icon-btn" type="button" data-act="r-back" aria-label="${esc(n === 1 ? t('r_close') : t('back'))}">${ico(n === 1 ? 'close' : 'back', 22, 2.2)}</button>
-      <div class="bar-title">${esc(t('r_title'))}</div><div class="bar-note">${esc(t('r_step', { n }))}</div></div>
+      <div class="bar-title">${esc(R.follow ? t('r_follow_t') : t('r_title'))}</div><div class="bar-note">${esc(t('r_step', { n }))}</div></div>
+      ${R.follow ? `<p class="follow-note">${ico('flag', 16)}${esc(t('r_follow_note', { x: R.followTitle || R.follow }))}</p>` : ''}
       <div class="progress" aria-hidden="true">${[1, 2, 3, 4].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div>`;
   const dock = (primary, act, disabled) => `<div class="dock"><div class="dock-in">
       <button class="btn" type="button" data-act="r-save">${esc(t('r_save'))}</button>
@@ -331,8 +500,21 @@
   const shotsHtml = () => R.files.map((f, i) => {
     const kind = (f.type || '').split('/')[0];
     const media = kind === 'image' ? `<img src="${objUrl(f)}" alt="">` : kind === 'video' ? `<video src="${objUrl(f)}#t=0.1" muted playsinline preload="metadata"></video>` : `<span>${esc(f.name || 'file')}<br>${kb(f.size)}</span>`;
-    return `<div class="shot">${media}<button class="shot-x" type="button" data-act="r-rm" data-i="${i}" aria-label="${esc(t('r_remove', { x: f.name || '' }))}">${ico('close', 16, 2.6)}</button></div>`;
-  }).join('') + (R.files.length < 6 ? `<label class="shot shot-add">${ico('camera', 26)}${esc(t('r_add'))}<input class="sr-only" type="file" data-files multiple accept="image/*,video/*,audio/*,application/pdf,.docx"></label>` : '');
+    return `<div class="shot">${media}${capOf(f) ? `<span class="shot-tag">${esc(t('r_cam_badge'))}</span>` : ''}<button class="shot-x" type="button" data-act="r-rm" data-i="${i}" aria-label="${esc(t('r_remove', { x: f.name || '' }))}">${ico('close', 16, 2.6)}</button></div>`;
+  }).join('') + (R.files.length < 6 && window.AiyoEv && window.AiyoEv.canCamera() ? `<button class="shot shot-add shot-cam" type="button" data-act="r-cam">${ico('camera', 26)}${esc(window.AiyoEv.text(S.lang, 'camera'))}</button>` : '') + (R.files.length < 6 ? `<label class="shot shot-add">${ico('camera', 26)}${esc(t('r_add'))}<input class="sr-only" type="file" data-files multiple accept="image/*,video/*,audio/*,application/pdf,.docx"></label>` : '');
+  // v032: what the aiyo camera recorded for each photo it took (kept with the draft, matched by name, size and time)
+  const capKey = (f) => [f.name, f.size, f.lastModified].join('|');
+  const capOf = (f) => { const c = (R.caps || []).find((x) => x.k === capKey(f)); return c ? c.cap : null; };
+  const capMap = () => { const m = new Map(); R.files.forEach((f) => { const c = capOf(f); if (c) m.set(f, c); }); return m; };
+  const noEvidenceHtml = () => R.files.length ? '' : `<div class="field no-evidence">
+    <label class="label" for="r-evidence-reason">${esc(t('r_no_evidence'))}</label>
+    <select class="select" id="r-evidence-reason" data-bind="evidenceReason">
+      <option value="">${esc(t('r_noev_0'))}</option>
+      ${NO_EVIDENCE_REASONS.map((k) => `<option value="${k}" ${R.evidenceReason === k ? 'selected' : ''}>${esc(t('r_noev_' + k))}</option>`).join('')}
+    </select>
+    ${R.evidenceReason === 'other' ? `<label class="label" for="r-evidence-detail">${esc(t('r_noev_detail'))}</label><textarea class="textarea" id="r-evidence-detail" data-bind="evidenceDetail" rows="2" maxlength="400">${esc(R.evidenceDetail)}</textarea>` : ''}
+    <p class="hint">${esc(t('r_evidence_info'))}</p>
+  </div>`;
   const voiceHtml = () => {
     if (recState) return `<button class="btn" type="button" data-act="r-rec" aria-pressed="true"><span class="rec-dot"></span>${esc(t('r_stop'))}</button><span class="hint" data-rectime>${esc(t('r_recording', { t: '0:00' }))}</span>`;
     if (R.voice) return `<audio controls src="${objUrl(R.voice)}"></audio><button class="btn" type="button" data-act="r-rec">${ico('mic', 20)}${esc(t('r_again'))}</button><button class="linkish" type="button" data-act="r-vdel">${esc(t('r_voice_del'))}</button><span class="hint">${esc(t('r_voice_len', { t: fmtT(R.voiceMs) }))}</span>`;
@@ -343,6 +525,7 @@
     freeUrls();
     const n = Math.min(4, Math.max(1, +step || R.step || 1));
     R.step = n;
+    if (n !== 3) DUP = null;
     if (n === 1) {
       return `<div class="view no-tabs enter">${rBar(1)}<h1 class="h q">${esc(t('r_q1'))}</h1>
         <div class="choice-grid" role="group" aria-label="${esc(t('r_q1'))}">${TYPES.map((k) => `<button class="choice" type="button" data-act="r-type" data-type="${k}" aria-pressed="${R.type === k}">${ico(k, 26)}${esc(t('t_' + k))}</button>`).join('')}</div>
@@ -353,9 +536,11 @@
     if (n === 2) {
       return `<div class="view no-tabs enter">${rBar(2)}<h1 class="h q">${esc(t('r_q2'))}</h1>
         <div class="field"><div class="label">${esc(t('r_photos'))}</div><div class="shots" data-shots>${shotsHtml()}</div><p class="hint">${esc(t('r_photos_hint'))}</p></div>
+        <div data-evidence>${noEvidenceHtml()}</div>
         <div class="field"><label class="label" for="r-what">${esc(t('r_what'))} <span>${esc(t('r_any'))}</span></label>
           <textarea class="textarea" id="r-what" data-bind="what" rows="4" maxlength="5000" placeholder="${esc(t('r_what_ph'))}">${esc(R.what)}</textarea></div>
         <div class="voice" data-voice>${voiceHtml()}</div>
+        <p class="note">${esc(t('r_safety_note'))} <a href="#/rules">${esc(t('rules_t'))} →</a></p>
         ${errLine()}</div>${dock(t('r_next_where'), 'r-next2')}`;
     }
     if (n === 3) {
@@ -365,7 +550,8 @@
         <div class="field"><label class="label" for="r-district">${esc(t('r_district'))}</label>
           <select class="select" id="r-district" data-bind="district"><option value="">${esc(t('r_district_pick'))}</option>
           ${DISTRICTS.map((d) => `<option value="${d[0]}" ${R.district === d[0] ? 'selected' : ''}>${esc(dName(d[0]))}</option>`).join('')}</select></div>
-        ${errLine()}</div>${dock(t('r_next'), 'r-next3')}`;
+        ${DUP && DUP.length ? dupHtml() : ''}
+        ${errLine()}</div>${DUP && DUP.length ? '' : dock(t('r_next'), 'r-next3')}`;
     }
     const where = [R.where.trim(), R.district ? dName(R.district) : ''].filter(Boolean).join(', ');
     const g = R.guide && G && G.by[R.guide];
@@ -376,11 +562,14 @@
         ${R.what.trim() ? `<dt>${esc(t('sum_details'))}</dt><dd>${esc(R.what.trim().slice(0, 160))}${R.what.trim().length > 160 ? '…' : ''}</dd>` : ''}
         <dt>${esc(t('sum_files'))}</dt><dd>${R.files.length || esc(t('none'))}</dd>
         ${R.voice ? `<dt>${esc(t('sum_voice'))}</dt><dd>${esc(fmtT(R.voiceMs))}</dd>` : ''}
+        <dt>${esc(t('sum_evidence'))}</dt><dd>${R.files.length ? esc(String(R.files.length) + ' file(s) submitted for review') : esc(t('sum_no_evidence') + ': ' + (R.evidenceReason ? t('r_noev_' + R.evidenceReason) : t('r_noev_0')))}</dd>
         ${g ? `<dt>${esc(t('sum_guide'))}</dt><dd>${esc(g.name)}</dd>` : ''}
+        ${R.follow ? `<dt>${esc(t('r_follow_t'))}</dt><dd>${esc(R.followTitle || R.follow)} <button class="linkish" type="button" data-act="dup-unlink">${esc(t('dup_unlink'))}</button></dd>` : ''}
       </dl><button class="linkish" type="button" data-act="r-edit" style="align-self:flex-start;color:inherit;text-decoration:underline">${esc(t('edit'))}</button></div>
       <div class="field"><label class="label" for="r-contact">${esc(t('r_contact'))} <span>${esc(t('r_optional'))}</span></label>
         <input class="input" id="r-contact" data-bind="contact" maxlength="120" value="${esc(R.contact)}" autocomplete="tel" inputmode="email"><p class="hint">${esc(t('r_contact_hint'))}</p></div>
       <label class="check"><input type="checkbox" data-true ${R.sure ? 'checked' : ''}><span>${esc(t('r_true'))}</span></label>
+      <p class="note">${esc(t('r_received_only'))}</p>
       <div class="ts" data-ts></div>
       <p class="note">${esc(t('r_check_note'))}</p>
       ${errLine()}</div>${dock(t('r_send'), 'r-send')}`;
@@ -391,11 +580,13 @@
     const c = lastRef ? mine().find((x) => x.ref === lastRef.ref) : null;
     if (!c) return vHome();
     return `<div class="view no-tabs done enter">
-      <span class="stamp is-green">${esc(t('done_stamp'))}</span>
+      <div class="rcv" aria-hidden="true"><span class="rcv-bang">${BANG('#141012')}</span><span class="rcv-stamp"><b>${esc(t('done_stamp'))}</b><small>${esc(fmtDate(lastRef.receivedAt || new Date().toISOString()))}</small></span></div>
+      <span class="sr-only" role="status" aria-live="polite">${esc(t('done_stamp'))}</span>
       <h1 class="h">${esc(t('done_title'))}</h1>
-      <div><div class="hint">${esc(t('done_ref'))}</div><div class="ref">${esc(c.ref)}</div></div>
+      <div><div class="hint">${esc(t('done_ref'))}</div><div class="ref">${esc(c.ref)}</div>${lastRef.receivedAt ? `<div class="hint">${esc(fmtDate(lastRef.receivedAt))}</div>` : ''}</div>
       ${lastRef.failed ? `<p class="note is-warn">${esc(t('done_failed', { n: lastRef.failed }))}</p>` : ''}
       <p class="note">${esc(t('done_text'))}</p>
+      <ol class="done-next" aria-label="${esc(t('done_next'))}"><li>${esc(t('done_n1'))}</li><li>${esc(t('done_n2'))}</li><li>${esc(t('done_n3'))}</li></ol>
       <div class="btn-col"><button class="btn btn-primary" type="button" data-act="done-mine" data-ref="${esc(c.ref)}">${esc(t('done_mine'))}</button><a class="btn" href="#/home" data-replace>${esc(t('done_home'))}</a></div>
     </div>`;
   };
@@ -418,7 +609,8 @@
           <span class="stamp on-card ${isFixed(c) ? 'is-green' : ''}">${esc(t(statusKey(c)))}</span></div>
         ${c.what ? `<p style="margin:0">${esc(c.what)}</p>` : ''}
         <ol class="tl">${steps.map(([k, done, d]) => `<li class="${done ? 'on' : ''}"><div><b>${esc(t(k))}</b>${d ? `<small>${esc(d)}</small>` : ''}</div></li>`).join('')}</ol>
-        <p class="note">${esc(note)}</p>
+ <p class="note">${esc(note)}</p>
+        ${['posted', 'fixed'].includes(st) ? `<a class="btn btn-line" href="#/post/${esc(c.ref)}">${esc(t('post_share'))} / ${esc(t('pill_posted'))} →</a>` : ''}
         <div class="btn-row"><button class="btn btn-line" type="button" data-act="m-copy" data-ref="${esc(c.ref)}">${esc(t('m_copy'))}</button>
           ${st === 'fixed' || st === 'rejected' || st === 'duplicate' ? '' : `<button class="btn ${c.fixedAt ? 'btn-line' : 'btn-primary'}" type="button" data-act="m-fixed" data-ref="${esc(c.ref)}">${esc(t(c.fixedAt ? 'm_notfixed' : 'm_isfixed'))}</button>`}</div>
       </section>
@@ -466,17 +658,23 @@
     </svg></div>`;
   };
   const vNear = () => {
-    loadMap();
+    if (FEED.items === null && !FEED.loading) loadFeed();
+    const can3d = !M3.failed && webgl();
+    const mode = can3d ? M3.mode : 'flat';
+    if (mode === 'flat') { m3Kill(); loadMap(); }
     const d = S.district ? dName(S.district) : '';
-    return `<div class="view enter">
+    const here = (FEED.items || []).filter((p) => !S.district || p.district === S.district);
+    return `<div class="view enter near">
       <div class="top"><h1 class="h page-title">${esc(t('n_title'))}</h1>${topActions()}</div>
       <p class="lede">${esc(t('n_lede'))}</p>
-      ${mapSvg()}
+      ${can3d ? `<div class="seg" role="group"><button type="button" data-act="map-mode" data-m="3d" aria-pressed="${mode === '3d'}">${ico('map3d', 18)} ${esc(t('map_3d'))}</button><button type="button" data-act="map-mode" data-m="flat" aria-pressed="${mode === 'flat'}">${esc(t('map_flat'))}</button></div>` : M3.failed ? `<p class="note">${esc(t('map_fail'))}</p>` : ''}
+      ${mode === '3d' ? `<div class="map3d" data-map3d role="region" aria-label="${esc(t('map_3d'))}"><p class="hint" style="padding:16px">${esc(t('map_loading'))}</p></div><p class="hint">${esc(t('n_tap_dot'))}</p>` : mapSvg()}
       <div class="field"><label class="label" for="n-d">${esc(t('n_your_d'))}</label>
-        <select class="select" id="n-d" data-act="near-sel"><option value="">${esc(t('r_district_pick'))}</option>
+        <select class="select" id="n-d" data-act="near-sel"><option value="">${esc(t('n_all'))}</option>
         ${DISTRICTS.map((x) => `<option value="${x[0]}" ${S.district === x[0] ? 'selected' : ''}>${esc(dName(x[0]))}</option>`).join('')}</select>
-        <p class="hint">${esc(t('n_tap'))}</p></div>
-      <div class="empty" style="padding:10px 6px"><h2 class="h">${esc(t('n_empty_t'))}</h2><p>${esc(t('n_empty', { d: d || t('n_yourd') }))}</p></div>
+        ${mode === 'flat' ? `<p class="hint">${esc(t('n_tap'))}</p>` : ''}</div>
+      ${here.length ? `<div class="sec"><div class="group-title">${esc(here.length === 1 ? t('n_posts1', { d: d || t('n_all') }) : t('n_posts', { n: here.length, d: d || t('n_all') }))}</div><div class="feed-list">${here.map(postCard).join('')}</div></div>`
+        : `<div class="empty" style="padding:10px 6px"><h2 class="h">${esc(t('n_empty_t'))}</h2><p>${esc(t('n_empty', { d: d || t('n_yourd') }))}</p></div>`}
       <div class="sec"><div class="label">${esc(t('n_follow'))}</div><div class="socials">
         <a href="https://www.instagram.com/aiyoo.lk/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@aiyoo.lk" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/profile.php?id=61596390873628" target="_blank" rel="noopener">Facebook</a></div></div>
       <div class="hero"><h2 class="h" style="font-size:24px">${esc(d ? t('n_seen', { d }) : t('n_seen_any'))}</h2><button class="btn btn-primary" type="button" data-act="report">${esc(t('n_report'))}</button></div>
@@ -506,6 +704,7 @@
       <div class="group-title">${esc(t('p_about'))}</div>
       <div class="group">
         <a class="item" href="/#how" target="_blank" rel="noopener"><span class="grow-1">${esc(t('p_how'))}</span>${ico('ext', 18)}</a>
+        <a class="item" href="#/rules">${ico('rules', 22)}<span class="grow-1">${esc(t('p_rules'))}</span>${ico('chev', 18)}</a>
         <a class="item" href="/privacy.html" target="_blank" rel="noopener"><span class="grow-1">${esc(t('p_privacy'))}</span>${ico('ext', 18)}</a>
         <a class="item" href="/terms.html" target="_blank" rel="noopener"><span class="grow-1">${esc(t('p_terms'))}</span>${ico('ext', 18)}</a>
         <a class="item" href="mailto:buildsbyhameed+aiyo@gmail.com"><span class="grow-1">${esc(t('p_contact_us'))}</span><small>buildsbyhameed+aiyo@gmail.com</small></a>
@@ -619,7 +818,7 @@
       <div class="row-ico">${ico(c.category || 'other', 24)}</div>
       <div class="row-main"><div class="row-title">${esc(c.place || c.district || t('t_' + (c.category || 'other')))}</div>
         <div class="row-sub">${esc((c.what || (c.has_voice ? '🎙 ' + t('team_voice') : '')).slice(0, 90))}</div>
-        <div class="row-sub">${esc(c.ref)} · ${esc(fmtDate(c.created_at))}${c.media ? ' · ' + c.media + (c.media === 1 ? ' file' : ' files') : ''}${c.channel === 'app' ? ' · app' : ''}</div></div>
+        <div class="row-sub">${esc(c.ref)} · ${esc(fmtDate(c.created_at))}${c.media ? ' · ' + c.media + (c.media === 1 ? ' file' : ' files') : ''}${c.channel === 'app' ? ' · app' : ''} · ${esc(c.evidence_basis === 'attachment_submitted' ? 'Supporting files received — not verified' : c.evidence_basis === 'statement_only' ? 'Reporter account only' : 'Evidence not assessed')}</div></div>
       <span class="pill ${c.status === 'fixed' ? 'is-fixed' : c.status === 'rejected' || c.status === 'duplicate' ? 'is-off' : 'is-sent'}">${esc(t('ts_' + c.status))}</span></a>`;
   const teamDetail = (ref) => {
     const d = T.detail[ref];
@@ -647,10 +846,23 @@
         <dt>${esc(t('sum_where'))}</dt><dd>${esc(d.place || t('not_said'))}</dd>
         <dt>${esc(t('team_contact'))}</dt><dd>${esc(d.contact || t('team_none'))}${d.signed_in_sender ? ` · ${esc(t('team_signed'))}` : ''}</dd>
         ${g ? `<dt>${esc(t('team_guide'))}</dt><dd>${esc(g.name)}</dd>` : ''}
+        <dt>Supporting material</dt><dd>${esc(d.evidence_basis === 'attachment_submitted' ? 'File(s) submitted; not proof of truth' : d.evidence_basis === 'statement_only' ? 'Reporter account only' : 'Evidence not yet assessed')}${d.evidence_absence_reason ? '<br>' + esc(d.evidence_absence_reason.replaceAll('_',' ')) : ''}${d.evidence_absence_detail ? '<br>' + esc(d.evidence_absence_detail) : ''}</dd>
         ${spot ? `<dt>${esc(t('team_loc'))}</dt><dd>${esc(spot.gps_lat.toFixed(5) + ', ' + spot.gps_lng.toFixed(5))} · <a href="${esc(mapUrl(spot))}" target="_blank" rel="noopener noreferrer">${esc(t('team_loc_open'))}</a>${spots.length > 1 ? ` <small class="muted">(${spots.length} ${esc(t('team_files').toLowerCase())})</small>` : ''}<br><small class="muted">${esc(t('team_loc_note'))}</small></dd>` : ''}
       </dl>
       ${media ? `<div class="label">${esc(t('team_files'))}</div><div class="tm-grid">${media}</div>` : ''}
+      ${tmFileFacts(d)}
+      ${d.parent ? `<p class="note">${esc(t('team_parent'))}: <a href="#/post/${esc(d.parent.ref)}">${esc(d.parent.ref)}</a> · ${esc(d.parent.public_text || '')}</p>` : ''}
+      ${d.duplicates && d.duplicates.length ? `<div class="note is-warn"><b>${esc(t('team_dup'))}</b><ul>${d.duplicates.map((x) => `<li><a href="#/team/${esc(x.ref)}">${esc(x.ref)}</a> · ${esc(x.how)} · ${esc(fmtDate(x.created_at))} · ${esc(t('ts_' + x.status))}</li>`).join('')}</ul></div>` : ''}
       ${d.events && d.events.length ? `<div class="label">${esc(t('team_history'))}</div><ul class="tm-hist">${d.events.map((e) => `<li><b>${esc(t('ts_' + e.status))}</b> · ${esc(fmtDate(e.at))}${e.by ? ' · ' + esc(e.by) : ''}${e.note ? `<br><span class="muted">${esc(e.note)}</span>` : ''}</li>`).join('')}</ul>` : ''}
+      <div class="field"><label class="label" for="tm-assessment">Human review assessment</label>
+        <select class="select" id="tm-assessment">${['unreviewed','needs_information','limited_support','corroborated','contradicted','unsafe_to_publish'].map((a) => `<option value="${a}" ${d.review_assessment === a ? 'selected' : ''}>${esc(a.replaceAll('_',' '))}</option>`).join('')}</select>
+        <p class="hint">An uploaded photo, GPS tag, voice note or second click does not by itself verify the claim.</p>
+      </div>
+      <div class="field"><label class="label" for="tm-rationale">Review sources and independent corroboration</label>
+        <textarea class="textarea" id="tm-rationale" rows="3" maxlength="2000" placeholder="Record what was checked, when, and from which independent sources.">${esc(d.review_source_note || '')}</textarea>
+        <p class="hint">Approval or public posting requires a corroborated assessment with a source rationale.</p>
+      </div>
+      ${tmPostForm(d)}
       <div class="label">${esc(t('team_status'))}</div>
       <div class="chips" role="group" data-tmstatus>${TS.map((x) => `<button class="chip" type="button" data-act="tm-pick" data-s="${x}" aria-pressed="${d.status === x}">${esc(t('ts_' + x))}</button>`).join('')}</div>
       <div class="field"><label class="label" for="tm-public">${esc(t('team_public'))}</label><textarea class="textarea" id="tm-public" rows="2" maxlength="500" style="min-height:70px">${esc(d.public_note || '')}</textarea></div>
@@ -658,6 +870,43 @@
       <p class="err" role="alert" data-tmerr hidden></p>
       <button class="btn btn-primary" type="button" data-act="tm-save" data-ref="${esc(d.ref)}">${esc(t('team_save'))}</button>
     </section>`;
+  };
+  // v032: what each file says about itself (team only), and the form for what the public will see
+  const tmFileFacts = (d) => {
+    const rows = (d.media || []).filter((m) => m.kind !== 'voice').map((m, k) => {
+      const x = m.meta || {};
+      const bits = [
+        m.taken_at ? `${esc(t('team_taken'))}: ${esc(fmtDate(m.taken_at))} ${esc(String(m.taken_at).slice(11, 16))}${x.taken_from ? ' (' + esc(x.taken_from) + ')' : ''}` : esc(t('team_none_meta')),
+        m.in_app ? `<b>${esc(t('team_inapp'))}</b>${x.clock_gap_s != null ? ' · ' + esc(t('team_device')) + ' ' + (x.clock_gap_s >= 0 ? '+' : '') + esc(String(x.clock_gap_s)) + 's' : ''}` : '',
+        m.camera ? `${esc(t('team_camera'))}: ${esc(m.camera)}` : '',
+        m.software ? `<span class="is-warn">${esc(t('team_soft'))}: ${esc(m.software)}</span>` : '',
+        x.accuracy_m != null ? `${esc(t('team_acc'))}: ±${esc(String(x.accuracy_m))} m` : '',
+        x.altitude != null ? `${esc(t('team_alt'))}: ${esc(String(x.altitude))} m` : '',
+        x.direction != null ? `${esc(t('team_dir'))}: ${esc(String(x.direction))}°` : '',
+        m.evidence_level ? `${esc(t('team_level'))} ${esc(m.evidence_level)}` : '',
+      ].filter(Boolean);
+      return `<li><b>${k + 1}. ${esc(m.kind)}</b> · ${bits.join(' · ')}</li>`;
+    });
+    if (!rows.length) return '';
+    return `<div class="label">${esc(t('team_ev'))} · ${esc(t('team_level'))} ${esc(d.evidence_level || 'C')}</div><ul class="tm-hist">${rows.join('')}</ul>
+      ${d.spread_m != null ? `<p class="hint">${esc(t('team_spread', { m: d.spread_m }))}</p>` : ''}
+      <p class="hint"><a href="https://lens.google.com/" target="_blank" rel="noopener noreferrer">${esc(t('team_lens'))} ↗</a></p>`;
+  };
+  const tmPostForm = (d) => {
+    const photos = (d.media || []).filter((m) => m.kind === 'photo');
+    const hasSpot = (d.media || []).some((m) => typeof m.gps_lat === 'number');
+    return `<details class="tm-post" ${['approved', 'posted', 'fixed'].includes(d.status) ? 'open' : ''}><summary class="label">${esc(t('team_post_h'))}</summary>
+      ${d.parent ? '' : `<div class="field"><label class="label" for="tm-ptext">${esc(t('team_ptext'))}</label><textarea class="textarea" id="tm-ptext" rows="3" maxlength="600" placeholder="${esc(t('team_ptext_ph'))}">${esc(d.public_text || '')}</textarea></div>
+      <div class="field"><label class="label" for="tm-pplace">${esc(t('team_pplace'))}</label><input class="input" id="tm-pplace" maxlength="200" value="${esc(d.public_place || '')}"></div>
+      <div class="field"><label class="label" for="tm-office">${esc(t('team_office'))}</label><input class="input" id="tm-office" maxlength="120" value="${esc(d.office || '')}"></div>
+      <div class="field"><label class="label" for="tm-reply">${esc(t('team_reply'))}</label><textarea class="textarea" id="tm-reply" rows="2" maxlength="600" style="min-height:60px">${esc(d.office_reply || '')}</textarea></div>
+      <div class="field"><label class="label" for="tm-level">${esc(t('team_level'))}</label><select class="select" id="tm-level">${['A', 'B', 'C'].map((l) => `<option value="${l}" ${d.evidence_level === l ? 'selected' : ''}>${l} · ${esc(t('lvl_' + l))}</option>`).join('')}</select></div>
+      <div class="field"><div class="label">${esc(t('team_spot'))}</div><div class="opts" role="group">
+        <button type="button" data-act="tm-spot" data-v="district" aria-pressed="${d.map_lat == null}">${esc(t('team_spot_district'))}</button>
+        ${hasSpot ? `<button type="button" data-act="tm-spot" data-v="photo" aria-pressed="${d.map_lat != null}">${esc(t('team_spot_photo'))}</button>` : ''}</div></div>`}
+      ${photos.length ? `<div class="field"><div class="label">${esc(t('team_show'))}</div>${photos.map((m, k) => `<label class="check"><input type="checkbox" data-tm-show value="${esc(m.id)}" ${m.public ? 'checked' : ''}><span>${k + 1}. ${esc(m.taken_at ? fmtDate(m.taken_at) : m.kind)}</span></label>`).join('')}</div>` : ''}
+      <div class="field"><div class="label">${esc(t('team_check'))}</div>${[1, 2, 3, 4, 5].map((i) => `<label class="check"><input type="checkbox" data-tm-ck><span>${esc(t('team_ck' + i))}</span></label>`).join('')}</div>
+    </details>`;
   };
   const vTeam = (ref) => {
     if (!isTeamUser()) return `<div class="view enter">${backBar('#/me', t('nav_team'))}<p class="note">${esc(ME.signedIn ? t('team_only') : t('acc_off_team'))}</p></div>${tabs('team')}`;
@@ -692,19 +941,21 @@
 
   /* ---------- welcome (v023): shown the first time the app opens, then never again ---------- */
   const W = { i: 0 };
-  const W_LAST = 3;
+  const W_LAST = 4;
+  const W_KEYS = ['w1', 'w2', 'w3', 'w_how', 'w4'];   // v032: "how you'll know we got it" before the account slide
   const afterWelcome = () => '#/home';
   const vWelcome = () => {
     const i = W.i;
-    const dots = `<div class="w-dots" aria-hidden="true">${[0, 1, 2, 3].map((k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>`;
+    const dots = `<div class="w-dots" aria-hidden="true">${W_KEYS.map((x, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>`;
     const art = [
       `<div class="w-art w-art-1">${BANG('#141012')}</div>`,
       `<div class="w-art w-art-2"><span class="stamp is-red">${esc(t('pill_posted'))}</span><span class="stamp is-green">${esc(t('pill_fixed'))} ✓</span></div>`,
       `<div class="w-art w-art-3"><div class="w-card"><span class="stamp">DRP</span><b>NIC</b></div><div class="w-card"><span class="stamp">IMM</span><b>Passport</b></div><div class="w-card"><span class="stamp">DMT</span><b>Licence</b></div></div>`,
+      `<div class="w-art w-art-how"><div class="rcv is-demo"><span class="rcv-bang">${BANG('#141012')}</span><span class="rcv-stamp"><b>${esc(t('done_stamp'))}</b><small>AIYO</small></span></div></div>`,
       `<div class="w-art w-art-4"><div class="avatar" role="img" aria-label="aiyo!"></div></div>`,
     ][i];
-    const title = i === 0 ? `<div class="word w-word" aria-label="aiyo!">aiyo<b>!</b></div><h1 class="h">${esc(t('w1_t'))}</h1>` : `<h1 class="h">${esc(t('w' + (i + 1) + '_t'))}</h1>`;
-    const body = i === W_LAST && !ME.enabled ? t('w4_off_p') : t('w' + (i + 1) + '_p');
+    const title = i === 0 ? `<div class="word w-word" aria-label="aiyo!">aiyo<b>!</b></div><h1 class="h">${esc(t('w1_t'))}</h1>` : `<h1 class="h">${esc(t(W_KEYS[i] + '_t'))}</h1>`;
+    const body = i === W_LAST && !ME.enabled ? t('w4_off_p') : t(W_KEYS[i] + '_p');
     let actions;
     if (i < W_LAST) {
       actions = `<button class="btn btn-primary btn-block" type="button" data-act="w-next">${esc(t('w_next'))}</button>`;
@@ -719,7 +970,7 @@
       <div class="w-top">${i > 0 ? `<button class="icon-btn" type="button" data-act="w-prev" aria-label="${esc(t('back'))}">${ico('back', 22, 2.2)}</button>` : `<div class="opts w-lang" role="group" aria-label="${esc(t('p_lang'))}">${[['en', 'EN'], ['si', 'සිං'], ['ta', 'த']].map(([v, l]) => `<button type="button" data-act="p-lang" data-v="${v}" lang="${v}" aria-pressed="${S.lang === v}">${l}</button>`).join('')}</div>`}
         ${i < W_LAST ? `<button class="linkish" type="button" data-act="w-skip">${esc(t('w_skip'))}</button>` : '<span></span>'}</div>
       ${art}
-      <div class="w-text">${title}<p>${esc(body)}</p></div>
+      <div class="w-text">${title}<p>${esc(body)}</p>${i === 1 ? `<p class="note">${esc(t('w2_do'))}</p><p class="note">${esc(t('w2_dont'))}</p><a class="linkish" href="#/rules" data-act="w-rules">${esc(t('rules_t'))} →</a>` : ''}</div>
       ${dots}
       <div class="w-actions">${actions}</div>
     </div>`;
@@ -727,9 +978,10 @@
   const finishWelcome = () => { store.set('onboarded', true); };
 
   /* ---------- drawing ---------- */
-  const VIEWS = { home: vHome, guides: (a) => (a ? vGuide(a) : vGuides()), report: (a) => (a === 'done' ? vDone() : vReport(a)), mine: (a) => (a ? vMineOne(a) : vMine()), near: vNear, me: vMe, install: vInstall, signin: vSignin, team: vTeam, members: vMembers, welcome: vWelcome };
+  const VIEWS = { home: vHome, guides: (a) => (a ? vGuide(a) : vGuides()), report: (a) => (a === 'done' ? vDone() : vReport(a)), mine: (a) => (a ? vMineOne(a) : vMine()), near: vNear, me: vMe, install: vInstall, signin: vSignin, team: vTeam, members: vMembers, welcome: vWelcome, post: vPost, rules: vRules };
   function render() {
     applyLook();
+    m3Kill();   // the map lives in the page being replaced; it is made again for the new page (afterRender)
     const v = VIEWS[route.name] || vHome;
     root.innerHTML = v(route.arg);
     root.classList.toggle('has-side', !!$('.tabs', root));
@@ -751,6 +1003,8 @@
     document.title = (h ? h.textContent.trim() + ' · ' : '') + 'aiyo!';
   }
   function afterRender() {
+    if (route.name === 'home' && FEED.items === null && !FEED.loading) loadFeed();
+    if (route.name === 'near' && $('[data-map3d]', root)) setTimeout(m3Init, 0);
     if ((route.name === 'report' && route.arg === '4') || (route.name === 'signin' && ME.enabled && !ME.signedIn && SI.step === 'email')) tsSetup();
     if ((route.name === 'guides' || route.name === 'home') && !G && !gErr && !gHook) {
       gHook = true;
@@ -858,6 +1112,8 @@
     let msg = '';
     if (!what && !R.voice) msg = t('e_what');
     else if (what && what.length < 10 && !R.voice) msg = t('e_short');
+    else if (!R.files.length && !NO_EVIDENCE_REASONS.includes(R.evidenceReason)) msg = t('e_evidence_reason');
+    else if (!R.files.length && R.evidenceReason === 'other' && (R.evidenceDetail || '').trim().length < 10) msg = t('e_evidence_detail');
     else if (!R.sure) msg = t('e_true');
     else if (R.files.length > 6) msg = t('e_files');
     else if (R.files.reduce((a, f) => a + f.size, R.voice ? R.voice.size : 0) > 90 * 1048576) msg = t('e_big');
@@ -874,8 +1130,11 @@
     fd.append('contact', R.contact.trim());
     fd.append('true', 'on');
     if (R.guide) fd.append('guide', R.guide);
+    if (!R.files.length) { fd.append('evidence_reason', R.evidenceReason || ''); fd.append('evidence_detail', (R.evidenceDetail || '').trim()); }
     fd.append('cf-turnstile-response', token);
     R.files.forEach((f) => fd.append('proof', f, f.name || 'file'));
+    if (window.AiyoEv) fd.append('meta', await window.AiyoEv.meta(R.files, capMap()));
+    if (R.follow) fd.append('follow', R.follow);
     if (R.voice) fd.append('voice', R.voice, 'voice-note.' + ((R.voice.type.split('/')[1] || 'webm').split(';')[0]));
     sending = true;
     const btn = $('[data-act="r-send"]', root);
@@ -898,7 +1157,7 @@
     if (R.contact.trim() && !S.contact) { S.contact = R.contact.trim(); saveSettings(); }
     if (R.district) { S.district = R.district; saveSettings(); }
     setMine([{ ref: out.ref, type: R.type || 'other', long: R.long, where: [R.where.trim(), R.district].filter(Boolean).join(', '), what: what.slice(0, 280), at: new Date().toISOString(), guide: R.guide || '', status: 'new', claim: out.claim || '', account: !!out.linked }].concat(mine()));
-    lastRef = { ref: out.ref, failed: out.failed || 0 };
+    lastRef = { ref: out.ref, failed: out.failed || 0, receivedAt: out.received_at || null };
     R = blank(); hasDraft = false; await idbDel('draft');
     leaveReport('#/report/done');
   };
@@ -931,13 +1190,53 @@
         const w = R.what.trim();
         if (!w && !R.voice) { setErr(t('e_what')); break; }
         if (w && w.length < 10 && !R.voice) { setErr(t('e_short')); break; }
+        if (!R.files.length && !NO_EVIDENCE_REASONS.includes(R.evidenceReason)) { setErr(t('e_evidence_reason')); break; }
+        if (!R.files.length && R.evidenceReason === 'other' && (R.evidenceDetail || '').trim().length < 10) { setErr(t('e_evidence_detail')); break; }
         rErr = ''; R.step = 3; saveDraft(); go('#/report/3'); break;
       }
-      case 'r-next3': rErr = ''; R.step = 4; saveDraft(); go('#/report/4'); break;
+      case 'r-next3': {
+        rErr = '';
+        // v032: is this already posted? People confirm before sending a new complaint.
+        const btn3 = $('[data-act="r-next3"]', root);
+        if (btn3) btn3.disabled = true;
+        const found = await checkDup();
+        if (found.length) { DUP = found; render(); const h = $('#dup-h', root); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); break; }
+        R.step = 4; saveDraft(); go('#/report/4'); break;
+      }
+      case 'dup-yes': { const p = POSTS[el.dataset.ref] || {}; R.follow = el.dataset.ref; R.followTitle = p.place || p.office || el.dataset.ref; DUP = null; R.step = 4; saveDraft(); go('#/report/4'); break; }
+      case 'dup-no': DUP = null; R.dupChecked = true; R.step = 4; saveDraft(); go('#/report/4'); break;
+      case 'dup-unlink': R.follow = ''; R.followTitle = ''; R.dupChecked = true; saveDraft(); render(); break;
+      case 'r-cam': {
+        const r = await window.AiyoEv.camera(S.lang);
+        if (r && r.file) {
+          if (R.files.length >= 6) { setErr(t('e_files')); break; }
+          R.files = R.files.concat([r.file]);
+          R.caps = (R.caps || []).concat([{ k: capKey(r.file), cap: r.cap }]);
+          freeUrls(); $('[data-shots]', root).innerHTML = shotsHtml(); $('[data-evidence]', root).innerHTML = noEvidenceHtml(); setErr(''); saveDraft();
+        } else if (r && r.error) setErr(r.error);
+        break;
+      }
+      case 'feed-more': loadFeed(true); break;
+      case 'feed-retry': FEED.items = null; loadFeed(); break;
+      case 'post-still': {
+        const p = POSTS[el.dataset.ref] || {};
+        R = blank(); R.type = TYPES.includes(p.category) ? p.category : 'other'; R.district = p.district || S.district || ''; R.where = p.place || '';
+        R.follow = el.dataset.ref; R.followTitle = p.place || p.office || el.dataset.ref; R.dupChecked = true; R.step = 2; DUP = null;
+        saveDraft(); go('#/report/2'); break;
+      }
+      case 'post-share': {
+        const url = location.origin + '/app/#/post/' + el.dataset.ref;
+        try { if (navigator.share) await navigator.share({ title: 'aiyo!', url }); else { await navigator.clipboard.writeText(url); toast(t('post_copied')); } } catch (x) { /* closed */ }
+        break;
+      }
+      case 'map-mode': M3.mode = el.dataset.m; store.set('mapMode', M3.mode); render(); break;
+      case 'tm-spot': $$('[data-act="tm-spot"]', root).forEach((b) => b.setAttribute('aria-pressed', b === el)); break;
+      case 'w-rules': finishWelcome(); break;
       case 'r-edit': rErr = ''; R.step = 1; go('#/report/1'); break;
       case 'r-back': { const n = +route.arg || 1; rErr = ''; if (n === 1) { saveDraft(); rBase = -1; back('#/home'); } else { R.step = n - 1; back('#/report/' + (n - 1)); } break; }
       case 'r-save': stopRec(); R.step = +route.arg || R.step; await saveDraft(true); toast(t('r_saved')); if (rBase >= 0) leaveReport(null); else go('#/home', true); break;
-      case 'r-rm': R.files.splice(+el.dataset.i, 1); freeUrls(); $('[data-shots]', root).innerHTML = shotsHtml(); saveDraft(); break;
+      case 'r-rm': { const gone = R.files[+el.dataset.i]; if (gone) R.caps = (R.caps || []).filter((x) => x.k !== capKey(gone)); }
+        R.files.splice(+el.dataset.i, 1); freeUrls(); $('[data-shots]', root).innerHTML = shotsHtml(); $('[data-evidence]', root).innerHTML = noEvidenceHtml(); saveDraft(); break;
       case 'r-rec': toggleRec(); break;
       case 'r-vdel': R.voice = null; R.voiceMs = 0; $('[data-voice]', root).innerHTML = voiceHtml(); saveDraft(); break;
       case 'r-send': send(); break;
@@ -976,7 +1275,16 @@
         const p = $('[data-act="tm-pick"][aria-pressed="true"]', root);
         const box = $('[data-tmerr]', root);
         try {
-          await api('team/complaint/' + el.dataset.ref, { status: p ? p.dataset.s : '', public_note: $('#tm-public', root).value, note: $('#tm-note', root).value });
+          const val = (sel) => { const x = $(sel, root); return x ? x.value : undefined; };
+          const spot = $('[data-act="tm-spot"][aria-pressed="true"]', root);
+          const cks = $$('[data-tm-ck]', root);
+          await api('team/complaint/' + el.dataset.ref, {
+            status: p ? p.dataset.s : '', public_note: $('#tm-public', root).value, note: $('#tm-note', root).value,
+            review_assessment: $('#tm-assessment', root).value, review_source_note: $('#tm-rationale', root).value,
+            public_text: val('#tm-ptext'), public_place: val('#tm-pplace'), office: val('#tm-office'), office_reply: val('#tm-reply'), evidence_level: val('#tm-level'),
+            map_spot: spot ? spot.dataset.v : undefined, show: $$('[data-tm-show]', root).filter((x) => x.checked).map((x) => x.value),
+            checklist: cks.length > 0 && cks.every((x) => x.checked),
+          });
           delete T.detail[el.dataset.ref]; T.list = null; lastSync = 0; toast(t('team_saved')); render();
         } catch (x) { if (box) { box.textContent = x.message; box.hidden = false; } }
         break;
@@ -1012,7 +1320,7 @@
   });
   root.addEventListener('input', (e) => {
     const el = e.target;
-    if (el.dataset.bind) { R[el.dataset.bind] = el.value; if (rErr) setErr(''); saveDraft(); return; }
+    if (el.dataset.bind) { R[el.dataset.bind] = el.value; if (rErr) setErr(''); if (el.dataset.bind === 'evidenceReason') $('[data-evidence]', root).innerHTML = noEvidenceHtml(); saveDraft(); return; }
     if (el.matches('[data-gq]')) { gq = el.value; $('[data-gres]', root).innerHTML = gResults(); return; }
     if (el.matches('[data-tmq]')) { T.q = el.value; clearTimeout(T.qt); T.qt = setTimeout(() => { T.list = null; teamLoad(); }, 350); return; }
     if (el.dataset.act === 'p-contact') { S.contact = el.value.trim(); saveSettings(); }
@@ -1026,6 +1334,7 @@
       el.value = '';
       freeUrls();
       $('[data-shots]', root).innerHTML = shotsHtml();
+      $('[data-evidence]', root).innerHTML = noEvidenceHtml();
       saveDraft();
     } else if (el.matches('[data-true]')) { R.sure = el.checked; if (el.checked) setErr(''); }
     else if (el.dataset.act === 'near-sel') { S.district = el.value; saveSettings(); render(); }

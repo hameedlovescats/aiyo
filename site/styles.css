@@ -1329,3 +1329,46 @@ html:not(.anim) .spec *, html:not(.anim) .spec *::after { transition: none !impo
 .gd-fix { margin: 6px 0 0; font-size: .95rem; }
 .gd-fix a { color: var(--muted); text-underline-offset: 3px; }
 .gd-fix a:hover { color: var(--amber); }
+
+/* v032: evidence intake and neutral receipt across full form and quick slip. */
+.cform select {
+  width: 100%; min-height: 50px; padding: 10px 40px 10px 14px;
+  font: inherit; font-size: 1rem; color: var(--paper);
+  background: #120E10; border: 1.5px solid rgba(243, 235, 216, .24);
+  border-radius: 12px; color-scheme: dark;
+}
+.cform select:focus-visible { outline: none; border-color: var(--amber); box-shadow: 0 0 0 4px rgba(255, 174, 43, .15); }
+.cform select option { background: var(--night-2); color: var(--paper); }
+.cform .no-evidence, .slip-form [data-q-no-evidence] {
+  display: grid; gap: 8px; border: 1px solid rgba(243, 235, 216, .18);
+  border-radius: 14px; padding: 14px; background: rgba(255,255,255,.035);
+}
+.cform .no-evidence[hidden], .slip-form [data-q-no-evidence][hidden],
+.cform [data-evidence-other][hidden], .cform [data-evidence-detail][hidden],
+.slip-form [data-q-other-label][hidden], .slip-form [data-q-evidence-detail][hidden] { display: none; }
+.cform .no-evidence textarea, .slip-form [data-q-no-evidence] textarea { min-height: 70px; }
+.f-done { background: rgba(255,174,43,.08); box-shadow: inset 0 0 0 1.5px rgba(255,174,43,.35); }
+.f-done b { color: var(--amber); }
+
+/* v032 (merge): the aiyo camera button, "Taken in aiyo" tag and the RECEIVED stamp that lands on the form */
+.cam-btn { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 10px; padding: 14px 16px; text-align: left;
+  font: inherit; color: var(--paper); background: rgba(255,174,43,.08); border: 1.5px dashed rgba(255,174,43,.55); border-radius: 14px; cursor: pointer; }
+.cam-btn svg { flex: none; width: 26px; height: 26px; fill: none; stroke: var(--amber); stroke-width: 1.8; stroke-linejoin: round; }
+.cam-btn span { display: grid; gap: 2px; }
+.cam-btn small { color: rgba(243,235,216,.7); font-size: .85rem; }
+.cam-btn:hover { background: rgba(255,174,43,.14); }
+.cam-btn:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(255,174,43,.25); }
+.cam-btn[hidden], .slip-cam[hidden] { display: none; }
+.ev-tag { margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: var(--amber); color: #141012; font-style: normal; font-size: .75rem; font-weight: 700; }
+.slip-cam { width: 100%; font: inherit; cursor: pointer; }
+.f-done { position: relative; display: grid; gap: 6px; padding-top: 22px; }
+.f-stamp { justify-self: start; display: inline-grid; grid-template-columns: auto auto; align-items: center; column-gap: 10px; padding: 8px 16px 8px 10px;
+  border: 3px solid var(--amber); border-radius: 10px; color: var(--amber); transform: rotate(-4deg); font-family: var(--display, inherit); }
+.f-stamp i { grid-row: span 2; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--amber); color: #141012; font-style: normal; font-weight: 800; font-size: 1.3rem; }
+.f-stamp b { font-size: 1.25rem; letter-spacing: .12em; color: var(--amber); }
+.f-stamp small { font-size: .72rem; letter-spacing: .14em; opacity: .85; }
+.f-done.is-in .f-stamp { animation: stamp-land .7s cubic-bezier(.2,1.4,.4,1) both; }
+.f-done.is-in .f-stamp i { animation: bang-drop .5s .05s cubic-bezier(.3,1.6,.5,1) both; }
+@keyframes stamp-land { 0% { opacity: 0; transform: rotate(-14deg) scale(2.1); } 60% { opacity: 1; transform: rotate(-3deg) scale(.94); } 100% { transform: rotate(-4deg) scale(1); } }
+@keyframes bang-drop { 0% { transform: translateY(-40px) scale(.6); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .f-done.is-in .f-stamp, .f-done.is-in .f-stamp i { animation: none; } }

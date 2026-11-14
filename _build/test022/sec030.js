@@ -14,6 +14,8 @@ const form = (extra = {}, files = []) => {
   fd.append('true', 'on'); fd.append('cf-turnstile-response', 'tok');
   for (const [k, v] of Object.entries(extra)) if (k !== 'what') fd.append(k, v);
   files.forEach(([field, buf, name, type]) => fd.append(field, new Blob([buf], { type }), name));
+  // v032: a complaint with no supporting file needs a reason (the security checks below are about other things)
+  if (!files.some(([field]) => field === 'proof') && !('evidence_reason' in extra)) fd.append('evidence_reason', 'verbal_only');
   return fd;
 };
 const post = (path, body, headers = O) => fetch(B + path, { method: 'POST', headers, body });

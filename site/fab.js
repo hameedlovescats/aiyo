@@ -74,16 +74,33 @@
         <label class="f-label" for="q-where">Where?</label>
         <input id="q-where" name="where" type="text" autocomplete="off" placeholder="Street and town, or the office’s name">
       </div>
-      <details class="slip-extra">
-        <summary>Add a photo or your contact <small>optional</small></summary>
+      <details class="slip-extra" open>
+        <summary>Add evidence and your contact <small>photos help most</small></summary>
         <div class="slip-extra-in">
+          <button class="slip-add slip-cam" type="button" data-q-cam hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Take a photo in aiyo</span></button>
           <label class="slip-add"><input type="file" multiple accept="image/*,video/*,.pdf" data-q-files aria-label="Add photos or videos">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg>
             <span data-q-count>Add photos or videos</span></label>
           <input id="q-contact" name="contact" type="text" autocomplete="tel" aria-label="Phone or email, never posted" placeholder="Phone or email (never posted)">
         </div>
       </details>
-      <label class="f-check"><input type="checkbox" data-q-true> <span>This is true, as far as I know.</span></label>
+      <div class="f-block" data-q-no-evidence>
+        <label class="f-label" for="q-evidence-reason">I can’t add supporting evidence — why?</label>
+        <select id="q-evidence-reason" class="select" data-q-evidence-reason>
+          <option value="">Choose a reason</option>
+          <option value="event_passed">It happened before I could capture it</option>
+          <option value="unsafe_or_prohibited">It was unsafe or not allowed to record</option>
+          <option value="verbal_only">A phone call or verbal conversation</option>
+          <option value="not_photographable">The problem cannot be photographed</option>
+          <option value="lost_document">I lost a receipt or document</option>
+          <option value="identity_concern">I am worried about being identified</option>
+          <option value="other">Other</option>
+        </select>
+        <label class="f-label" for="q-evidence-detail" data-q-other-label hidden>Explain your reason</label>
+        <textarea id="q-evidence-detail" data-q-evidence-detail rows="2" maxlength="400" hidden></textarea>
+        <p class="f-hint">Voice recordings describe what happened; they do not independently prove it.</p>
+      </div>
+      <label class="f-check"><input type="checkbox" data-q-true> <span>This is an honest account as far as I know; AIYO will review it before any publication.</span></label>
       <div class="f-bot" data-q-bot role="group" aria-label="Quick check that you're not a bot"></div>
       <p class="f-error" data-q-error role="alert" hidden></p>
       <button class="btn btn-amber slip-send" type="submit">Send complaint</button>
@@ -108,6 +125,18 @@
   const what = $('#q-what'), err = $('[data-q-error]'), done = $('[data-q-done]'), sendBtn = $('.slip-send');
   const fileInput = $('[data-q-files]'), count = $('[data-q-count]'), botBox = $('[data-q-bot]');
   let files = [];
+  // v032: the aiyo camera and photo fingerprints (evidence.js, loaded the first time the slip opens)
+  const caps = new Map(), camBtn = $('[data-q-cam]');
+  let evLoading = false;
+  function loadEvidence() {
+    const ready = () => { if (window.AiyoEv && window.AiyoEv.canCamera()) camBtn.hidden = false; };
+    if (window.AiyoEv) { ready(); return; }
+    if (evLoading) return;
+    evLoading = true;
+    const sc = document.createElement('script');
+    sc.src = '/evidence.js?v=032'; sc.defer = true; sc.onload = ready;
+    document.head.appendChild(sc);
+  }
 
   /* ---------- the slip: open / close ---------- */
   const isOpen = () => !slip.hidden;
@@ -122,6 +151,7 @@
     fab.setAttribute('aria-expanded', 'true');
     document.documentElement.classList.add('slip-on');
     botCheck();
+    loadEvidence();
     if (!done.hidden) done.focus({ preventScroll: true }); else what.focus({ preventScroll: true });
   }
   function close(refocus) {
@@ -217,10 +247,31 @@
   recDel.addEventListener('click', clearVoice);
 
   /* ---------- files ---------- */
+  const noEvidence = $('[data-q-no-evidence]');
+  const reason = $('[data-q-evidence-reason]');
+  const detail = $('[data-q-evidence-detail]');
+  const otherLabel = $('[data-q-other-label]');
+  const reasons = ['event_passed', 'unsafe_or_prohibited', 'verbal_only', 'not_photographable', 'lost_document', 'identity_concern', 'other'];
+  function updateEvidence() {
+    noEvidence.hidden = files.length > 0;
+    const other = !noEvidence.hidden && reason.value === 'other';
+    detail.hidden = !other; otherLabel.hidden = !other;
+  }
+  reason.addEventListener('change', updateEvidence);
   fileInput.addEventListener('change', () => {
     files = files.concat(Array.from(fileInput.files)).slice(0, 6);
     fileInput.value = '';
     count.textContent = files.length ? files.length + (files.length === 1 ? ' file added' : ' files added') + '. Add more' : 'Add photos or videos';
+    updateEvidence();
+  });
+  camBtn.addEventListener('click', async () => {
+    const r = await window.AiyoEv.camera('en');
+    if (r && r.file) {
+      caps.set(r.file, r.cap);
+      files = files.concat([r.file]).slice(0, 6);
+      count.textContent = files.length + (files.length === 1 ? ' file added' : ' files added') + ' (' + caps.size + ' taken in aiyo). Add more';
+      updateEvidence();
+    } else if (r && r.error) fail(r.error);
   });
 
   /* ---------- bot check (Cloudflare Turnstile), loaded the first time the slip opens ---------- */
@@ -253,6 +304,8 @@
     if (rec && rec.state === 'recording') return fail('Stop the recording first (tap the red button).');
     if (!text && !voice) return fail('Tell us what happened, or record a voice note.', what);
     if (text && text.length < 10 && !voice) return fail('Tell us a little more: at least a sentence.', what);
+    if (!files.length && !reasons.includes(reason.value)) return fail('Please choose why you cannot add supporting evidence.', reason);
+    if (!files.length && reason.value === 'other' && detail.value.trim().length < 10) return fail('Please explain your reason in a sentence.', detail);
     if (!ok.checked) return fail('Please tick the box to confirm it’s true.', ok);
     if (files.reduce((a, f) => a + f.size, 0) > 90 * 1048576) return fail('That’s too much to send at once. Keep attachments under 90 MB in total.');
     const token = window.turnstile && tsId !== null ? window.turnstile.getResponse(tsId) : '';
@@ -265,7 +318,9 @@
     fd.append('true', 'on');
     fd.append('cf-turnstile-response', token);
     if (guide) fd.append('guide', guide);
+    if (!files.length) { fd.append('evidence_reason', reason.value); fd.append('evidence_detail', detail.value.trim()); }
     files.forEach((f) => fd.append('proof', f, f.name));
+    if (window.AiyoEv) fd.append('meta', await window.AiyoEv.meta(files, caps));
     if (voice) fd.append('voice', voice, 'voice-note.' + ((voice.type.split('/')[1] || 'webm').split(';')[0]));
 
     sending = true;
@@ -288,13 +343,14 @@
 
     $('[data-q-ref]').textContent = out.ref;
     $('[data-slip-no]').textContent = 'No. ' + out.ref;
-    $('[data-q-date]').textContent = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
+    $('[data-q-date]').textContent = new Date(out.received_at || Date.now()).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
     $('[data-q-donetext]').textContent = (out.failed ? out.failed + ' attachment' + (out.failed > 1 ? 's' : '') + ' didn’t upload, but your complaint was saved. ' : '')
-      + 'Our team checks every complaint before anything is posted. If you left a phone number or email, we’ll tell you when it’s live.';
+      + 'This confirms receipt for review only; the account has not been independently verified, published or forwarded to any office.';
     form.reset();
-    files = [];
+    files = []; caps.clear();
     clearVoice();
     count.textContent = 'Add photos or videos';
+    updateEvidence();
     form.hidden = true;
     done.hidden = false;
     done.classList.remove('is-in');

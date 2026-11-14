@@ -1,11 +1,11 @@
 /* aiyo! app offline support (v022).
    Keeps the app, its fonts, the district map and all guides on the phone, so the app opens and guides work without internet.
    Complaints themselves are never cached: /api/ always goes to the network. */
-const VERSION = 'aiyo-app-030';
+const VERSION = 'aiyo-app-032-1';
 const SHELL = [
-  './', 'app.css?v=030', 'i18n.js?v=030', 'app.js?v=030', 'guides.json?v=030',
+  './', 'app.css?v=032', 'i18n.js?v=032', 'app.js?v=0321', 'guides.json?v=032',
   'app-icon-180.png', 'app-icon-192.png', 'app-icon-512.png',
-  '/map.js', '/site.webmanifest', '/favicon.ico', '/icon.svg',
+  '/map.js', '/evidence.js?v=032', '/site.webmanifest', '/favicon.ico', '/icon.svg',
   '/fonts/gemunu-libre-latin-wght-normal.woff2', '/fonts/gemunu-libre-latin-ext-wght-normal.woff2', '/fonts/gemunu-sinhala-app.woff2',
   '/fonts/anek-latin-trim.woff2', '/fonts/anek-latin-ext-trim.woff2', '/fonts/anek-tamil-app.woff2',
 ];

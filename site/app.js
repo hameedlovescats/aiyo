@@ -1056,12 +1056,26 @@
     const err = $('[data-f-error]', form);
     const done = $('[data-f-done]', form);
     const fileInput = $('[data-files]', form);
+    const caps = new Map();   // v032: photos taken with the aiyo camera, and what it recorded
+    const camBtn = $('[data-cam]', form);
     const list = $('[data-file-list]', form);
     const drop = $('[data-drop]', form);
+    const noEvidence = $('[data-no-evidence]', form);
+    const evidenceReason = $('[data-evidence-reason]', form);
+    const evidenceDetail = $('[data-evidence-detail]', form);
+    const evidenceOtherLabel = $('[data-evidence-other]', form);
+    const reasons = ['event_passed', 'unsafe_or_prohibited', 'verbal_only', 'not_photographable', 'lost_document', 'identity_concern', 'other'];
+    const evidenceToggle = () => {
+      noEvidence.hidden = files.length > 0;
+      const other = evidenceReason.value === 'other' && !noEvidence.hidden;
+      evidenceDetail.hidden = !other; evidenceOtherLabel.hidden = !other;
+    };
+    evidenceReason.addEventListener('change', evidenceToggle);
     let files = [];
     const kb = (n) => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
     const drawFiles = () => {
       list.innerHTML = '';
+      evidenceToggle();
       files.forEach((f, k) => {
         const li = document.createElement('li');
         const name = document.createElement('span');
@@ -1069,15 +1083,24 @@
         const size = document.createElement('small');
         size.textContent = kb(f.size);
         name.appendChild(size);
+        if (caps.has(f)) { const tag = document.createElement('em'); tag.className = 'ev-tag'; tag.textContent = 'Taken in aiyo'; name.appendChild(tag); }
         const rm = document.createElement('button');
         rm.type = 'button'; rm.textContent = 'Remove';
         rm.setAttribute('aria-label', 'Remove ' + f.name);
-        rm.addEventListener('click', () => { files.splice(k, 1); drawFiles(); });
+        rm.addEventListener('click', () => { caps.delete(f); files.splice(k, 1); drawFiles(); });
         li.append(name, rm);
         list.appendChild(li);
       });
     };
     fileInput.addEventListener('change', () => { files = files.concat(Array.from(fileInput.files)); fileInput.value = ''; drawFiles(); });
+    // v032: the aiyo camera (phones and laptops with a camera, on https)
+    const camReady = () => { if (camBtn && window.AiyoEv && window.AiyoEv.canCamera()) camBtn.hidden = false; };
+    camReady(); addEventListener('load', camReady);
+    if (camBtn) camBtn.addEventListener('click', async () => {
+      const r = await window.AiyoEv.camera('en');
+      if (r && r.file) { caps.set(r.file, r.cap); files = files.concat([r.file]); drawFiles(); }
+      else if (r && r.error) { err.textContent = r.error; err.hidden = false; }
+    });
     ['dragenter', 'dragover'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('is-over'); }));
     ['dragleave', 'drop'].forEach((t) => drop.addEventListener(t, () => drop.classList.remove('is-over')));
     drop.addEventListener('drop', (e) => { e.preventDefault(); files = files.concat(Array.from(e.dataTransfer.files)); drawFiles(); });
@@ -1161,16 +1184,20 @@
       let msg = '';
       if (!what.value.trim() && !voice) msg = 'Tell us what happened: type it or record a voice note.';
       else if (what.value.trim() && what.value.trim().length < 10 && !voice) msg = 'Tell us a little more: at least a sentence.';
+      else if (!files.length && !reasons.includes(evidenceReason.value)) msg = 'Please choose why you cannot attach supporting evidence.';
+      else if (!files.length && evidenceReason.value === 'other' && evidenceDetail.value.trim().length < 10) msg = 'Please briefly explain why you cannot add supporting evidence.';
       else if (!$('[data-true]', form).checked) msg = 'Please tick the box to confirm it’s true.';
       else if (files.length > 6) msg = 'Please attach up to 6 files.';
       else if (files.reduce((a, f) => a + f.size, voice ? voice.size : 0) > 90 * 1048576) msg = 'That’s too much to send at once. Keep attachments under 90 MB in total.';
       err.hidden = !msg; err.textContent = msg;
       done.hidden = true;
-      if (msg) { (what.value.trim() || voice ? $('[data-true]', form) : what).focus(); return; }
+      if (msg) { (noEvidence.hidden ? $('[data-true]', form) : evidenceReason).focus(); return; }
 
       const fd = new FormData(form);
       fd.delete('proof');
+      if (files.length) { fd.delete('evidence_reason'); fd.delete('evidence_detail'); }
       files.forEach((f) => fd.append('proof', f, f.name));
+      if (window.AiyoEv) fd.append('meta', await window.AiyoEv.meta(files, caps));
       if (voice) fd.append('voice', voice, 'voice-note.' + ((voice.type.split('/')[1] || 'webm').split(';')[0]));
       sending = true;
       sendBtn.disabled = true;
@@ -1192,12 +1219,15 @@
       sendBtn.textContent = label;
       if (window.turnstile && tsId !== null) window.turnstile.reset(tsId);
       if (!out) return;
-      doneTitle.textContent = 'Sent. Your reference is ' + out.ref + '.';
+      doneTitle.textContent = 'Received for review. Reference: ' + out.ref + '.';
       doneText.textContent = (out.failed ? out.failed + ' attachment' + (out.failed > 1 ? 's' : '') + ' didn’t upload, but your complaint was saved. ' : '')
-        + 'Our team checks every complaint before anything is posted. If you left a phone number or email, we’ll tell you when it’s live.';
+        + 'Your report has been saved for review. Its claims are not independently verified, published or forwarded to any office.';
       done.hidden = false;
+      const dd = $('[data-done-date]', form);
+      if (dd) dd.textContent = new Date(out.received_at || Date.now()).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
+      done.classList.remove('is-in'); void done.offsetWidth; done.classList.add('is-in');   // v032: the stamp lands
       form.reset();
-      files = []; drawFiles();
+      files = []; caps.clear(); drawFiles();
       if (voice) recDel.click();
       done.focus({ preventScroll: true });
       done.scrollIntoView({ block: 'nearest', behavior: ANIM ? 'smooth' : 'auto' });

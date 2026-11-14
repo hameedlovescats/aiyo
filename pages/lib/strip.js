@@ -11,8 +11,9 @@
 //   Anything else is stored as it came (documents and voice notes don't carry GPS).
 //
 // Works on slices, so a large video isn't copied into memory: only the small header parts are read.
-// Returns { blob, removed, gps } — removed is true when location data was found and taken out;
-// gps is { lat, lng } when a usable location was found, otherwise null.
+// Returns { blob, removed, gps, info } — removed is true when location data was found and taken out;
+// gps is { lat, lng } when a usable location was found, otherwise null;
+// info (v032) is what else the file says: taken_at, make, model, software, altitude, direction, gps_time.
 
 const MB = 1024 * 1024;
 
@@ -42,29 +43,67 @@ export async function stripLocation(file) {
     // never lose a complaint over this; store the original and say so in the log
     console.log('location strip failed', name.slice(-40), String(e).slice(0, 160));
   }
-  return { blob: file, removed: false, gps: null };
+  return { blob: file, removed: false, gps: null, info: {} };
 }
 
 /* ---------------------------------------------------------------- EXIF (TIFF) */
-// Reads the GPS position from an EXIF/TIFF block, then empties the GPS directory (in place). t = where the TIFF data starts.
+// v032: also reads what else the photo says about itself (kept privately for the team, never posted):
+//   when it was taken (DateTimeOriginal + time zone), camera make and model, editing software, height and compass direction.
+// Then empties the GPS directory (in place), as before. t = where the TIFF data starts.
+const isoTime = (s, off) => {
+  const m = /^(\d{4}):(\d\d):(\d\d)[ T](\d\d):(\d\d):(\d\d)/.exec(s || '');
+  if (!m || m[1] === '0000') return null;
+  const z = /^[+-]\d\d:\d\d$/.test(off || '') ? off : '';
+  return `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}${z}`;
+};
 export function exifGps(b, t, blank = true) {
   const le = str(b, t, 2) === 'II';
-  if (!le && str(b, t, 2) !== 'MM') return { hits: 0, gps: null };
+  if (!le && str(b, t, 2) !== 'MM') return { hits: 0, gps: null, info: {} };
   const r16 = (i) => (le ? b[i] | (b[i + 1] << 8) : (b[i] << 8) | b[i + 1]);
   const r32 = (i) => (le ? (b[i] | (b[i + 1] << 8) | (b[i + 2] << 16) | (b[i + 3] << 24)) >>> 0
     : ((b[i] << 24) | (b[i + 1] << 16) | (b[i + 2] << 8) | b[i + 3]) >>> 0);
   const ok = (i, n) => i >= t && i + n <= b.length;
+  const SIZE = { 1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 7: 1, 9: 4, 10: 8 };
+  // read one directory's text tags (ASCII) into out, and note pointers to other directories
+  const ascii = (e) => {
+    const typ = r16(e + 2), count = r32(e + 4);
+    if (typ !== 2 || !count) return null;
+    const at = count > 4 ? t + r32(e + 8) : e + 8;
+    if (!ok(at, Math.min(count, 64))) return null;
+    return str(b, at, Math.min(count, 64)).replace(/\0.*$/s, '').replace(/[^\x20-\x7e]/g, '').trim() || null;
+  };
+  const info = {};
   const ifd0 = t + r32(t + 4);
-  if (!ok(ifd0, 2)) return { hits: 0, gps: null };
+  if (!ok(ifd0, 2)) return { hits: 0, gps: null, info };
   const n0 = r16(ifd0);
-  let gpsAt = -1;
+  let gpsAt = -1, exifAt = -1, dt = null;
   for (let k = 0; k < n0; k++) {
     const e = ifd0 + 2 + k * 12;
-    if (!ok(e, 12)) return { hits: 0, gps: null };
-    if (r16(e) === 0x8825) gpsAt = t + r32(e + 8);
+    if (!ok(e, 12)) return { hits: 0, gps: null, info };
+    const tag = r16(e);
+    if (tag === 0x8825) gpsAt = t + r32(e + 8);
+    else if (tag === 0x8769) exifAt = t + r32(e + 8);
+    else if (tag === 0x010f) info.make = ascii(e);
+    else if (tag === 0x0110) info.model = ascii(e);
+    else if (tag === 0x0131) info.software = ascii(e);
+    else if (tag === 0x0132) dt = ascii(e);
   }
-  if (gpsAt < 0 || !ok(gpsAt, 2)) return { hits: 0, gps: null };
-  const SIZE = { 1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 7: 1, 9: 4, 10: 8 };
+  if (exifAt >= 0 && ok(exifAt, 2)) {
+    const n1 = r16(exifAt);
+    let orig = null, dig = null, off = null;
+    for (let k = 0; k < n1 && k < 200; k++) {
+      const e = exifAt + 2 + k * 12;
+      if (!ok(e, 12)) break;
+      const tag = r16(e);
+      if (tag === 0x9003) orig = ascii(e);
+      else if (tag === 0x9004) dig = ascii(e);
+      else if (tag === 0x9011) off = ascii(e);
+    }
+    info.taken_at = isoTime(orig || dig, off);
+  }
+  if (!info.taken_at && dt) info.taken_at = isoTime(dt, null);
+  if (info.taken_at) info.taken_from = 'photo';
+  if (gpsAt < 0 || !ok(gpsAt, 2)) return { hits: 0, gps: null, info: clean(info) };
   const n = r16(gpsAt);
   const tags = {};
   for (let k = 0; k < n; k++) {
@@ -74,10 +113,13 @@ export function exifGps(b, t, blank = true) {
     const bytes = (SIZE[typ] || 1) * count;
     const at = bytes > 4 ? t + r32(e + 8) : e + 8;
     if (ok(at, Math.min(bytes, 64))) {
-      if (typ === 2) tags[tag] = str(b, at, Math.min(count, 4)).replace(/\0.*$/, '');
+      if (typ === 2) tags[tag] = str(b, at, Math.min(count, 12)).replace(/\0.*$/s, '');
+      else if (typ === 1 && count === 1) tags[tag] = b[at];
       else if (typ === 5 && count >= 3 && ok(at, 24)) {
         const v = [0, 1, 2].map((j) => { const d = r32(at + j * 8 + 4); return d ? r32(at + j * 8) / d : 0; });
-        tags[tag] = v[0] + v[1] / 60 + v[2] / 3600;
+        tags[tag] = tag === 7 ? v : v[0] + v[1] / 60 + v[2] / 3600;
+      } else if (typ === 5 && count === 1 && ok(at, 8)) {
+        const d = r32(at + 4); tags[tag] = d ? r32(at) / d : null;
       }
     }
     if (blank) {
@@ -90,8 +132,16 @@ export function exifGps(b, t, blank = true) {
   if (typeof tags[2] === 'number' && typeof tags[4] === 'number') {
     gps = { lat: tags[2] * (/S/i.test(tags[1] || '') ? -1 : 1), lng: tags[4] * (/W/i.test(tags[3] || '') ? -1 : 1) };
   }
-  return { hits: n, gps: round(gps) };
+  if (typeof tags[6] === 'number' && Number.isFinite(tags[6])) info.altitude = Math.round(tags[6] * (tags[5] === 1 ? -1 : 1) * 10) / 10;
+  if (typeof tags[0x11] === 'number' && Number.isFinite(tags[0x11])) info.direction = Math.round(tags[0x11]) % 360;
+  // the satellite clock (UTC): GPSDateStamp + GPSTimeStamp
+  if (typeof tags[0x1d] === 'string' && Array.isArray(tags[7])) {
+    const m = /^(\d{4}):(\d\d):(\d\d)/.exec(tags[0x1d]);
+    if (m) info.gps_time = `${m[1]}-${m[2]}-${m[3]}T${tags[7].map((x) => String(Math.floor(x)).padStart(2, '0')).join(':')}Z`;
+  }
+  return { hits: n, gps: round(gps), info: clean(info) };
 }
+const clean = (o) => { const out = {}; for (const k in o) if (o[k] != null && o[k] !== '') out[k] = o[k]; return out; };
 // the TIFF data inside an EXIF payload may start with "Exif\0\0"
 const tiffStart = (b, i) => (str(b, i, 6) === 'Exif\0\0' ? i + 6 : i);
 
@@ -100,21 +150,21 @@ export async function stripJpeg(file) {
   let head = await u8(file, 0, Math.min(file.size, 2 * MB));
   if (head[0] !== 0xff || head[1] !== 0xd8) return { blob: file, removed: false, gps: null };
   const parts = [file.slice(0, 2)];
-  let pos = 2, removed = false, gps = null;
+  let pos = 2, removed = false, gps = null, info = {};
   for (;;) {
     if (pos + 4 > head.length) {
-      if (head.length >= file.size || head.length >= 16 * MB) return { blob: file, removed: false, gps };
+      if (head.length >= file.size || head.length >= 16 * MB) return { blob: file, removed: false, gps, info };
       head = await u8(file, 0, Math.min(file.size, head.length * 2));
       continue;
     }
-    if (head[pos] !== 0xff) return { blob: file, removed: false, gps }; // not what we expect: leave it alone
+    if (head[pos] !== 0xff) return { blob: file, removed: false, gps, info }; // not what we expect: leave it alone
     const marker = head[pos + 1];
     if (marker === 0xff) { parts.push(file.slice(pos, pos + 1)); pos++; continue; }
     if (marker === 0xda || marker === 0xd9) { parts.push(file.slice(pos)); break; } // image data starts
     const len = (head[pos + 2] << 8) | head[pos + 3];
     const end = pos + 2 + len;
     if (end > head.length) { // segment runs past what we read
-      if (head.length >= file.size) return { blob: file, removed: false, gps };
+      if (head.length >= file.size) return { blob: file, removed: false, gps, info };
       head = await u8(file, 0, Math.min(file.size, Math.max(end + 4, head.length * 2)));
       continue;
     }
@@ -124,6 +174,7 @@ export async function stripJpeg(file) {
       const x = exifGps(copy, 10);
       if (x.hits) removed = true;
       gps = gps || x.gps;
+      info = Object.keys(info).length ? info : x.info;
       parts.push(copy);
     } else if (marker === 0xe1 || marker === 0xed) {
       removed = true; // XMP or Photoshop/IPTC block: drop it
@@ -132,7 +183,7 @@ export async function stripJpeg(file) {
     }
     pos = end;
   }
-  return { blob: new Blob(parts, { type: file.type || 'image/jpeg' }), removed, gps };
+  return { blob: new Blob(parts, { type: file.type || 'image/jpeg' }), removed, gps, info };
 }
 
 /* ---------------------------------------------------------------- PNG */
@@ -140,13 +191,13 @@ export async function stripPng(file) {
   if (file.size > 40 * MB) return { blob: file, removed: false, gps: null };
   const b = await u8(file, 0, file.size);
   const parts = [b.subarray(0, 8)];
-  let p = 8, removed = false, gps = null;
+  let p = 8, removed = false, gps = null, info = {};
   while (p + 12 <= b.length) {
     const len = be32(b, p), type = str(b, p + 4, 4), end = p + 12 + len;
     if (end > b.length) return { blob: file, removed: false, gps: null };
     if (type === 'eXIf') {
       const x = exifGps(b.slice(p + 8, p + 8 + len), tiffStart(b.subarray(p + 8, p + 8 + len), 0), false);
-      gps = x.gps; removed = true;                       // drop the whole EXIF chunk
+      gps = x.gps; info = x.info; removed = true;        // drop the whole EXIF chunk
     } else if ((type === 'iTXt' || type === 'tEXt' || type === 'zTXt') && /^XML:com\.adobe\.xmp\0/.test(str(b, p + 8, Math.min(len, 18)))) {
       removed = true;                                    // XMP can also hold a location
     } else {
@@ -155,7 +206,7 @@ export async function stripPng(file) {
     p = end;
     if (type === 'IEND') break;
   }
-  return removed ? { blob: new Blob(parts, { type: file.type || 'image/png' }), removed, gps } : { blob: file, removed: false, gps: null };
+  return removed ? { blob: new Blob(parts, { type: file.type || 'image/png' }), removed, gps, info } : { blob: file, removed: false, gps: null, info };
 }
 
 /* ---------------------------------------------------------------- WebP */
@@ -163,13 +214,13 @@ export async function stripWebp(file) {
   if (file.size > 40 * MB) return { blob: file, removed: false, gps: null };
   const b = await u8(file, 0, file.size);
   const keep = [];
-  let p = 12, removed = false, gps = null, vp8x = -1;
+  let p = 12, removed = false, gps = null, vp8x = -1, info = {};
   while (p + 8 <= b.length) {
     const type = str(b, p, 4), len = le32(b, p + 4), end = p + 8 + len + (len & 1);
     if (p + 8 + len > b.length) return { blob: file, removed: false, gps: null };
     if (type === 'EXIF') {
       const x = exifGps(b.slice(p + 8, p + 8 + len), tiffStart(b.subarray(p + 8, p + 8 + len), 0), false);
-      gps = x.gps; removed = true;
+      gps = x.gps; info = x.info; removed = true;
     } else if (type === 'XMP ') {
       removed = true;
     } else {
@@ -178,7 +229,7 @@ export async function stripWebp(file) {
     }
     p = end;
   }
-  if (!removed) return { blob: file, removed: false, gps: null };
+  if (!removed) return { blob: file, removed: false, gps: null, info };
   const body = new Uint8Array(keep.reduce((a, c) => a + c.length, 0));
   let o = 0;
   for (const c of keep) { body.set(c, o); o += c.length; }
@@ -187,7 +238,7 @@ export async function stripWebp(file) {
   hdr.set(b.subarray(0, 12));
   const size = body.length + 4;
   hdr[4] = size & 255; hdr[5] = (size >> 8) & 255; hdr[6] = (size >> 16) & 255; hdr[7] = (size >>> 24) & 255;
-  return { blob: new Blob([hdr, body], { type: file.type || 'image/webp' }), removed, gps };
+  return { blob: new Blob([hdr, body], { type: file.type || 'image/webp' }), removed, gps, info };
 }
 
 /* ---------------------------------------------------------------- HEIC / HEIF / AVIF (iPhone photos) */
@@ -249,8 +300,8 @@ export async function stripHeif(file) {
   const t = 4 + be32(ex, 0);                       // Exif item: 4-byte offset to the TIFF header
   if (t >= ex.length) return { blob: file, removed: false, gps: null };
   const x = exifGps(ex, tiffStart(ex, t));
-  if (!x.hits) return { blob: file, removed: false, gps: x.gps };
-  return { blob: new Blob([file.slice(0, at), ex, file.slice(at + len)], { type: file.type || 'image/heic' }), removed: true, gps: x.gps };
+  if (!x.hits) return { blob: file, removed: false, gps: x.gps, info: x.info };
+  return { blob: new Blob([file.slice(0, at), ex, file.slice(at + len)], { type: file.type || 'image/heic' }), removed: true, gps: x.gps, info: x.info };
 }
 
 /* ---------------------------------------------------------------- MP4 / MOV */
@@ -269,10 +320,12 @@ export async function stripMp4(file) {
   }
   if (!moov || moov[1] > file.size || moov[1] - moov[0] > 32 * MB) return { blob: file, removed: false, gps: null };
   const m = await u8(file, moov[0], moov[1]);
-  const found = { gps: null };
+  const found = { gps: null, info: {} };
   const hits = walk(m, 8, m.length, found);
-  if (!hits) return { blob: file, removed: false, gps: found.gps };
-  return { blob: new Blob([file.slice(0, moov[0]), m, file.slice(moov[1])], { type: file.type || 'video/mp4' }), removed: true, gps: found.gps };
+  const info = clean(found.info);
+  if (info.taken_at) info.taken_from = info.taken_from || 'video';
+  if (!hits) return { blob: file, removed: false, gps: found.gps, info };
+  return { blob: new Blob([file.slice(0, moov[0]), m, file.slice(moov[1])], { type: file.type || 'video/mp4' }), removed: true, gps: found.gps, info };
 }
 
 // "+12.3456+078.9012/" or "+12.3456+078.9012+012.345/" (ISO 6709)
@@ -304,6 +357,12 @@ function walk(b, start, end, found) {
       found.gps = found.gps || iso6709(str(b, x.body + 4, Math.min(80, x.end - x.body - 4)));
       b.fill(0, x.body, x.end); hits++;
     } else if (x.type === 'loci') { b.fill(0, x.body + 4, x.end); hits++; }       // 3GPP location
+    else if (x.type === 'mvhd' && !found.info.taken_at) {                          // v032: when the video was recorded (UTC)
+      const v = b[x.body];
+      const secs = v === 1 ? be32(b, x.body + 4) * 2 ** 32 + be32(b, x.body + 8) : be32(b, x.body + 4);
+      const ms = (secs - 2082844800) * 1000;                                          // seconds since 1904 -> since 1970
+      if (secs > 2082844800 && ms < Date.now() + 864e5) found.info.taken_at = new Date(ms).toISOString().replace('.000Z', 'Z');
+    }
     else if (x.type === 'meta') hits += meta(b, x, found);
     else if (CONTAINERS.has(x.type)) hits += walk(b, x.body, x.end, found);
   }
@@ -317,6 +376,7 @@ function meta(b, x, found) {
   const kids = boxes(b, body, x.end);
   let hits = 0;
   const loc = new Set();
+  const named = {};   // v032: key number -> make / model / software / creationdate
   const keys = kids.find((k) => k.type === 'keys');
   if (keys) {
     const n = be32(b, keys.body + 4);
@@ -324,7 +384,9 @@ function meta(b, x, found) {
     for (let i = 1; i <= n && p + 8 <= keys.end; i++) {
       const size = be32(b, p);
       if (size < 8) break;
-      if (/location/i.test(str(b, p + 8, size - 8))) loc.add(i);
+      const name = str(b, p + 8, size - 8);
+      if (/location/i.test(name)) loc.add(i);
+      else { const m = /quicktime\.(make|model|software|creationdate)$/.exec(name); if (m) named[i] = m[1]; }
       p += size;
     }
   }
@@ -332,6 +394,17 @@ function meta(b, x, found) {
     if (k.type === 'ilst') {
       for (const item of boxes(b, k.body, k.end)) {
         const idx = be32(b, item.start + 4);
+        if (named[idx]) {
+          for (const d of boxes(b, item.body, item.end)) {
+            if (d.type !== 'data') continue;
+            const val = str(b, d.body + 8, Math.min(64, d.end - d.body - 8)).replace(/[^\x20-\x7e]/g, '').trim();
+            if (!val) continue;
+            if (named[idx] === 'creationdate') {
+              const tm = Date.parse(val.replace(/([+-]\d\d)(\d\d)$/, '$1:$2'));
+              if (Number.isFinite(tm)) { found.info.taken_at = val.replace(/([+-]\d\d)(\d\d)$/, '$1:$2'); found.info.taken_from = 'video'; }
+            } else found.info[named[idx]] = val;
+          }
+        }
         if (loc.has(idx) || item.type === '©xyz') {
           for (const d of boxes(b, item.body, item.end)) {
             if (d.type !== 'data') continue;
@@ -343,4 +416,60 @@ function meta(b, x, found) {
     } else if (k.type === 'udta') hits += walk(b, k.body, k.end, found);
   }
   return hits;
+}
+
+/* ---------------------------------------------------------------- public copy (v032) */
+// A photo the team shows with a post: the GPS is already gone (removed on arrival). For the public copy we also blank
+// what could point to the sender's phone: camera make and model, editing software, dates, serial numbers, owner name,
+// the maker's private notes and any comment. The picture itself and its rotation are untouched.
+const IDENTITY = new Set([0x010f, 0x0110, 0x0131, 0x0132, 0x013b, 0x8298, 0x9003, 0x9004, 0x9010, 0x9011, 0x9012, 0x927c, 0x9286,
+  0xa420, 0xa430, 0xa431, 0xa432, 0xa433, 0xa434, 0xa435]);
+function blankIdentity(b, t) {
+  const le = str(b, t, 2) === 'II';
+  if (!le && str(b, t, 2) !== 'MM') return;
+  const r16 = (i) => (le ? b[i] | (b[i + 1] << 8) : (b[i] << 8) | b[i + 1]);
+  const r32 = (i) => (le ? (b[i] | (b[i + 1] << 8) | (b[i + 2] << 16) | (b[i + 3] << 24)) >>> 0
+    : ((b[i] << 24) | (b[i + 1] << 16) | (b[i + 2] << 8) | b[i + 3]) >>> 0);
+  const SIZE = { 1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 7: 1, 9: 4, 10: 8 };
+  const dirs = [t + r32(t + 4)], done = new Set();
+  while (dirs.length) {
+    const d = dirs.pop();
+    if (done.has(d) || d < t || d + 2 > b.length) continue;
+    done.add(d);
+    const n = r16(d);
+    for (let k = 0; k < n && k < 300; k++) {
+      const e = d + 2 + k * 12;
+      if (e + 12 > b.length) break;
+      const tag = r16(e), typ = r16(e + 2), count = r32(e + 4);
+      if (tag === 0x8769 || tag === 0xa005) { dirs.push(t + r32(e + 8)); continue; }     // Exif and Interop directories
+      if (!IDENTITY.has(tag)) continue;
+      const bytes = (SIZE[typ] || 1) * count;
+      const at = bytes > 4 ? t + r32(e + 8) : e + 8;
+      if (at >= t && at + bytes <= b.length) b.fill(0, at, at + bytes);
+    }
+  }
+}
+export async function publicCopy(file) {
+  const head = await u8(file, 0, Math.min(file.size, 4));
+  if (head[0] !== 0xff || head[1] !== 0xd8) return file;                // PNG and WebP lost their EXIF on arrival
+  const b = await u8(file, 0, Math.min(file.size, 16 * MB));
+  const parts = [file.slice(0, 2)];
+  let pos = 2;
+  while (pos + 4 <= b.length) {
+    if (b[pos] !== 0xff) return file;
+    const marker = b[pos + 1];
+    if (marker === 0xff) { pos++; continue; }
+    if (marker === 0xda || marker === 0xd9) { parts.push(file.slice(pos)); return new Blob(parts, { type: 'image/jpeg' }); }
+    const end = pos + 2 + ((b[pos + 2] << 8) | b[pos + 3]);
+    if (end > b.length) return file;
+    if (marker === 0xe1 && str(b, pos + 4, 6) === 'Exif\0\0') {
+      const copy = b.slice(pos, end);
+      blankIdentity(copy, 10);
+      parts.push(copy);
+    } else if (marker === 0xe1 || marker === 0xed || marker === 0xfe || (marker >= 0xe2 && marker <= 0xef && marker !== 0xe2)) {
+      // XMP, Photoshop/IPTC, comments and other app blocks: dropped (APP2 keeps the colour profile)
+    } else parts.push(file.slice(pos, end));
+    pos = end;
+  }
+  return file;
 }

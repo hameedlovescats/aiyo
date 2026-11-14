@@ -292,3 +292,11 @@ Meta Pixel 1160409472991011 switched on in consent.js (loads only after Accept, 
 - Notes: _build\v031-notes.md
 
 
+## v032 - 2026-11-14  Evidence first, the aiyo camera, the public feed, Still not fixed, the 3D map
+- Every complaint needs a photo, video or document, or a reason why not. Nothing is posted until a person on the team marks it corroborated and writes down how it was checked (built by the other assistant; kept).
+- Files: date, camera, editing app, place and a fingerprint are recorded for the team. The aiyo camera (website, logo pop-up, app) records the time and place the phone reports.
+- App: 12 problem types; a feed of posted complaints on Home; a page for each post with its timeline; Still not fixed adds a dated photo; Is this the same problem? before sending; a 3D map under Near me; a Do's and don'ts page; a new RECEIVED animation and what happens next.
+- Team screen: file details, repeated photos flagged, and a posting form with a checklist. Public photos have camera and dates removed.
+- Privacy and terms updated. Database: 006 and 007 run.
+- Notes: _build\v032-notes.md and _build\v032-handoff-2026-11-14.md
+

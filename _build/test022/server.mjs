@@ -28,12 +28,16 @@ function addComputed(table, r) {
 function parseFilter(key, val) {
   // returns predicate
   const neg = false;
-  const m = /^(eq|in|is|ilike)\.(.*)$/.exec(val);
+  const m = /^(eq|in|is|ilike|lt|gt|gte|lte)\.(.*)$/.exec(val);
   if (!m) return () => true;
   const [, op, arg] = m;
   if (op === 'eq') return (r) => String(r[key]) === decodeURIComponent(arg);
   if (op === 'is') return (r) => (arg === 'null' ? r[key] == null : true);
   if (op === 'in') { const list = arg.replace(/^\(|\)$/g, '').split(','); return (r) => list.includes(String(r[key])); }
+  if (op === 'lt') return (r) => r[key] != null && String(r[key]) < decodeURIComponent(arg);
+  if (op === 'gt') return (r) => r[key] != null && String(r[key]) > decodeURIComponent(arg);
+  if (op === 'gte') return (r) => r[key] != null && String(r[key]) >= decodeURIComponent(arg);
+  if (op === 'lte') return (r) => r[key] != null && String(r[key]) <= decodeURIComponent(arg);
   if (op === 'ilike') { const needle = decodeURIComponent(arg).replace(/\*/g, '').toLowerCase(); return (r) => String(r[key] || '').toLowerCase().includes(needle); }
   return () => true;
 }
@@ -50,6 +54,8 @@ function project(table, r, select) {
     const m = /^(\w+)\((.*)\)$/.exec(f);
     if (m) {
       const [, child, sub] = m;
+      // v032: a file's parent complaint (many-to-one)
+      if (child === 'complaints' && table === 'complaint_media') { const p = db.complaints.find((x) => x.id === r.complaint_id); o[child] = p ? project('complaints', p, sub) : null; continue; }
       const fk = 'complaint_id';
       const kids = db[child].filter((k) => k[fk] === r.id);
       if (sub === 'count') o[child] = [{ count: kids.length }];
@@ -71,14 +77,14 @@ async function rest(method, table, params, body, headers) {
   }
   const match = list.filter((r) => preds.every((p) => p(r)));
   if (method === 'POST') {
-    const rows = (Array.isArray(body) ? body : [body]).map((b) => addComputed(table, { id: table === 'complaint_events' ? db.complaint_events.length + 1 : randomUUID(), created_at: now(), ...(table === 'complaints' ? { status: 'new', updated_at: now() } : {}), ...b }));
+    const rows = (Array.isArray(body) ? body : [body]).map((b) => addComputed(table, { id: table === 'complaint_events' ? db.complaint_events.length + 1 : randomUUID(), created_at: now(), ...(table === 'complaints' ? { status: 'new', updated_at: now() } : {}), ...(table === 'rate_hits' ? { at: now() } : {}), ...b }));
     list.push(...rows);
     return [201, rows];
   }
   if (method === 'PATCH') { match.forEach((r) => Object.assign(r, body)); return [204, null]; }
   if (method === 'HEAD') return [200, null, { 'content-range': `0-0/${match.length}` }];
   let out = match.slice();
-  if (order) { const [k, dir] = order.split(',')[0].split('.'); out.sort((a, b) => String(a[k]).localeCompare(String(b[k])) * (dir === 'desc' ? -1 : 1)); }
+  if (order) { const [k, dir] = order.split(',')[0].split('.'); out.sort((a, b) => String(a[k] ?? '').localeCompare(String(b[k] ?? '')) * (dir === 'desc' ? -1 : 1)); }
   if (limit) out = out.slice(0, limit);
   return [200, out.map((r) => project(table, r, select))];
 }
@@ -154,7 +160,7 @@ function findRoute(p) {
   };
   return walk(FN, 0, {});
 }
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json', '.ico': 'image/x-icon', '.jpg': 'image/jpeg' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json', '.ico': 'image/x-icon', '.jpg': 'image/jpeg' };
 http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
   try {

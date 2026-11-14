@@ -19,7 +19,7 @@ LAUNCH = '--preview' not in sys.argv   # public by default since launch
 INDEXNOW = 'c1f8400e0e949d84a5ac46dd1aa50516'
 
 KEEP_FILES = ['index.html', 'guides.html', 'privacy.html', 'terms.html', 'styles.css', 'app.js', 'map.js', 'photo.svg',
-              'og.jpg', 'icon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'site.webmanifest', 'consent.js', 'fab.js', 'legal.js', 'correction.html', 'correction.js', 'about.html']
+              'og.jpg', 'icon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'site.webmanifest', 'consent.js', 'fab.js', 'legal.js', 'correction.html', 'correction.js', 'about.html', 'evidence.js']
 KEEP_DIRS = ['guides', 'fonts', 'vendor', 'app']
 
 if os.path.isdir(OUT):
@@ -70,18 +70,20 @@ write('_headers', '/*\n'
       '''  X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: microphone=(self), camera=(), geolocation=(), payment=(), usb=()
+  Permissions-Policy: microphone=(self), camera=(self), geolocation=(self), payment=(), usb=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-site
   X-Permitted-Cross-Domain-Policies: none
-  Content-Security-Policy: default-src 'self'; script-src 'self' %SCRIPT_HASHES% https://challenges.cloudflare.com https://static.cloudflareinsights.com https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.facebook.com https://connect.facebook.net; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' %SCRIPT_HASHES% https://challenges.cloudflare.com https://static.cloudflareinsights.com https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://tiles.openfreemap.org https://s3.amazonaws.com https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.facebook.com https://connect.facebook.net; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests
+/vendor/maplibre/*.mjs
+  Content-Type: text/javascript; charset=utf-8
 '''
       # browsers keep these instead of downloading them again on every visit
       # (pages always ask for the newest stylesheet/scripts through their ?v= number)
       + ''.join(f'{p}\n  Cache-Control: public, max-age={a}\n' for p, a in [
           ('/fonts/*', 2592000), ('/vendor/*', 2592000), ('/styles.css', 604800), ('/app.js', 604800), ('/map.js', 604800),
-          ('/consent.js', 604800), ('/fab.js', 604800), ('/legal.js', 604800), ('/correction.js', 604800), ('/og.jpg', 604800), ('/icon.svg', 604800), ('/favicon.ico', 604800),
+          ('/consent.js', 604800), ('/fab.js', 604800), ('/legal.js', 604800), ('/correction.js', 604800), ('/evidence.js', 604800), ('/og.jpg', 604800), ('/icon.svg', 604800), ('/favicon.ico', 604800),
           ('/apple-touch-icon.png', 604800), ('/icon-192.png', 604800), ('/icon-512.png', 604800), ('/photo.svg', 604800),
           ('/app/sw.js', 0), ('/app/app.css', 604800), ('/app/app.js', 604800), ('/app/i18n.js', 604800),
           ('/app/guides.json', 3600), ('/site.webmanifest', 86400)]))
