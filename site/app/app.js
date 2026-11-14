@@ -2,7 +2,7 @@
    No framework: one small router, screens drawn from templates, everything personal kept on the phone. */
 (() => {
   'use strict';
-  const VER = '033';
+  const VER = '034';
   const TURNSTILE_KEY = '0x4AAAAAAF8cNb5vQs59N7nf';
   const LOCAL = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
   const TXT = window.AIYO_TEXT;
@@ -216,7 +216,7 @@
   /* ---------- tab bar ---------- */
   const tabs = (cur) => `
   <nav class="tabs" aria-label="Main"><div class="tabs-in">
-    <a class="side-brand" href="#/home" aria-label="aiyo!">aiyo<b>!</b></a>
+    <a class="side-brand" href="/" aria-label="${esc(t('to_site'))}" title="${esc(t('to_site'))}">aiyo<b>!</b></a>
     <a class="tab" href="#/home" ${cur === 'home' ? 'aria-current="page"' : ''}>${ico('home')}${t('tab_home')}</a>
     <a class="tab" href="#/guides" ${cur === 'guides' ? 'aria-current="page"' : ''}>${ico('guides')}${t('tab_guides')}</a>
     <a class="fab" href="#/report" data-act="report" aria-label="${esc(t('tab_report'))}">${BANG('#141012')}<span class="fab-label">${esc(t('tab_report'))}</span></a>
@@ -250,7 +250,7 @@
     const list = mine().filter((c) => !isFixed(c)).slice(0, WIDE() ? 4 : 2);
     const pop = G ? G.popular.slice(0, 3).map(([id, task]) => G.by[id] && guideRow(Object.assign({}, G.by[id], { name: task }))).join('') : '';
     return `<div class="view enter">
-      <div class="top"><div class="word" aria-label="aiyo!">aiyo<b>!</b></div>${topActions()}</div>
+      <div class="top"><a class="word" href="/" aria-label="${esc(t('to_site'))}" title="${esc(t('to_site'))}">aiyo<b>!</b></a>${topActions()}</div>
       ${navigator.onLine ? '' : `<div class="offline-pill">${esc(t('offline'))}</div>`}
       <div class="home-cols"><div class="col">
       <section class="hero" aria-labelledby="hq"><h1 class="h" id="hq">${esc(t('home_q'))}</h1>

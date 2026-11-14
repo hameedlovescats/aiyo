@@ -29,7 +29,7 @@
 <link rel="preload" href="fonts/gemunu-libre-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/gemunu-sinhala-sub.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/anek-latin-trim.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=032">
+<link rel="stylesheet" href="styles.css?v=034">
 <script>
   // Animated mode only when motion is allowed. Without JS or with reduced motion, the page renders as a static story.
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim', 'loading');
@@ -63,6 +63,7 @@
     <a href="#why">Why nothing changes</a>
     <a href="#how">How it works</a>
     <a href="guides.html">Guides</a>
+    <a href="#download">Download</a>
   </nav>
   <div class="hdr-right">
     <a class="hdr-app" href="/app/">Open the app<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></a>
@@ -76,6 +77,7 @@
     <a href="#why">Why nothing changes</a>
     <a href="#how">How it works</a>
     <a href="guides.html">Guides</a>
+    <a href="#download">Download</a>
     <a class="btn btn-amber sheet-app" href="/app/">Open the app</a>
   </nav>
 </div>
@@ -360,6 +362,49 @@
 </section>
 
 <!-- =========================================================
+     7b. DOWNLOAD — put the app on your phone (v034)
+     ========================================================= -->
+<section class="download" id="download" aria-labelledby="dl-h">
+  <div class="dl-head">
+    <h2 id="dl-h">Put aiyo! on your phone.</h2>
+    <p>aiyo! installs straight from your browser. No app store, no account and no cost. It sits on your home screen like any other app, opens in a second, keeps track of what you sent, and the guides still work without internet.</p>
+  </div>
+  <div class="dl-cards">
+    <article class="dl-card" data-dl="android" aria-labelledby="dl-and-h">
+      <div class="dl-top"><h3 id="dl-and-h">Android</h3><span class="dl-you" hidden>Your phone</span></div>
+      <p class="dl-for">Chrome, Samsung Internet or Edge</p>
+      <ol class="dl-steps">
+        <li><b>Open the app page.</b> Go to <a href="/app/">aiyo-lk.pages.dev/app</a> in Chrome.</li>
+        <li><b>Open the menu.</b> Tap <svg class="dl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5h.01M12 12h.01M12 18.5h.01" stroke-width="3.2"/></svg> at the top right (in Samsung Internet, the ≡ menu at the bottom).</li>
+        <li><b>Tap “Install app”</b> or “Add to Home screen”.</li>
+        <li><b>Tap “Install”.</b> aiyo! appears with your other apps.</li>
+      </ol>
+      <p class="dl-tip">Some phones show an “Install aiyo!” bar on their own. Tapping it does the same thing.</p>
+    </article>
+    <article class="dl-card" data-dl="ios" aria-labelledby="dl-ios-h">
+      <div class="dl-top"><h3 id="dl-ios-h">iPhone and iPad</h3><span class="dl-you" hidden>Your phone</span></div>
+      <p class="dl-for">Safari (Chrome works on newer iPhones too)</p>
+      <ol class="dl-steps">
+        <li><b>Open the app page.</b> Go to <a href="/app/">aiyo-lk.pages.dev/app</a> in Safari.</li>
+        <li><b>Tap Share</b> <svg class="dl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 11v9h14v-9"/></svg> at the bottom of the screen (at the top on iPad).</li>
+        <li><b>Scroll down and tap “Add to Home Screen”</b> <svg class="dl-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg></li>
+        <li><b>Tap “Add”</b> at the top right. aiyo! appears on your home screen.</li>
+      </ol>
+      <p class="dl-tip">Don’t see “Add to Home Screen”? You may be inside another app’s browser (Facebook, Instagram, WhatsApp). Open the page in Safari first.</p>
+    </article>
+    <aside class="dl-card dl-qr" aria-labelledby="dl-qr-h">
+      <h3 id="dl-qr-h">On a computer?</h3>
+      <p>Point your phone’s camera at this code. It opens the app page, then follow the steps for your phone.</p>
+      <div class="dl-qr-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" class="dl-qr-svg" shape-rendering="crispEdges" role="img" aria-label="QR code that opens the aiyo! app on your phone"><path stroke="#141012" d="M2 2.5h7m1 0h3m1 0h1m3 0h1m1 0h3m1 0h7m-29 1h1m5 0h1m1 0h1m2 0h1m2 0h1m2 0h2m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m2 0h2m5 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h6m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h3m1 0h5m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h2m1 0h3m3 0h3m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h2m1 0h2m1 0h2m1 0h4m-21 1h1m1 0h2m1 0h3m1 0h4m1 0h1m2 0h4m1 0h1m2 0h1m1 0h2m-29 1h1m1 0h1m2 0h1m2 0h2m2 0h2m2 0h1m2 0h4m1 0h1m3 0h1m-28 1h1m2 0h1m1 0h2m1 0h1m1 0h2m5 0h1m2 0h2m1 0h1m1 0h2m-28 1h1m2 0h3m2 0h2m2 0h2m1 0h1m3 0h6m3 0h1m-25 1h3m2 0h1m2 0h1m4 0h2m6 0h2m-27 1h3m2 0h1m3 0h1m1 0h1m2 0h3m2 0h1m2 0h1m3 0h3m-26 1h4m1 0h1m3 0h2m3 0h5m1 0h1m2 0h3m-28 1h2m1 0h2m2 0h2m1 0h2m2 0h1m3 0h3m5 0h1m-24 1h1m1 0h1m1 0h1m1 0h1m3 0h2m2 0h1m1 0h2m2 0h2m1 0h1m-25 1h1m3 0h2m3 0h1m2 0h1m4 0h1m2 0h1m1 0h3m-28 1h1m2 0h2m1 0h4m1 0h6m1 0h1m1 0h5m1 0h1m-25 1h2m5 0h10m1 0h5m1 0h1m-26 1h1m3 0h5m1 0h16m-19 1h4m8 0h1m3 0h5m-29 1h7m1 0h1m5 0h1m1 0h2m1 0h2m1 0h1m1 0h2m1 0h1m-28 1h1m5 0h1m1 0h1m2 0h1m1 0h4m3 0h1m3 0h2m1 0h1m-28 1h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m2 0h5m1 0h1m-27 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h3m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m5 0h1m3 0h1m2 0h1m1 0h1m-29 1h1m5 0h1m2 0h2m5 0h1m1 0h3m1 0h4m1 0h1m-28 1h7m1 0h1m2 0h2m2 0h1m3 0h2m1 0h2m3 0h1"/></svg></div>
+    </aside>
+  </div>
+  <div class="dl-go">
+    <a class="btn btn-amber" href="/app/#/install">Open the app and install it</a>
+    <p>Already installed? Open aiyo! from your home screen. It updates itself.</p>
+  </div>
+</section>
+
+<!-- =========================================================
      8. SEND — the board turns green, the complaint form
      ========================================================= -->
 <section class="send" id="send" aria-labelledby="send-h">
@@ -469,7 +514,7 @@
 <script src="map.js?v=025" defer></script>
 <script>window.AIYO_TURNSTILE_KEY = "0x4AAAAAAF8cNb5vQs59N7nf";</script>
 <script src="evidence.js?v=032" defer></script>
-<script src="app.js?v=032" defer></script>
+<script src="app.js?v=034" defer></script>
 <script src="consent.js?v=025" defer></script>
 <script src="fab.js?v=032" defer></script>
 </body>

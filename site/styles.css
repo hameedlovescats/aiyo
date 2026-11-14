@@ -1372,3 +1372,31 @@ html:not(.anim) .spec *, html:not(.anim) .spec *::after { transition: none !impo
 @keyframes stamp-land { 0% { opacity: 0; transform: rotate(-14deg) scale(2.1); } 60% { opacity: 1; transform: rotate(-3deg) scale(.94); } 100% { transform: rotate(-4deg) scale(1); } }
 @keyframes bang-drop { 0% { transform: translateY(-40px) scale(.6); opacity: 0; } 100% { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .f-done.is-in .f-stamp, .f-done.is-in .f-stamp i { animation: none; } }
+
+/* ---------- v034: Download — put the app on your phone ---------- */
+.download { padding: clamp(80px, 12vh, 140px) var(--g); background: var(--paper); color: var(--night); scroll-margin-top: 70px; }
+.dl-head h2 { font-size: clamp(2.8rem, 1.2rem + 4.6vw, 6rem); }
+.dl-head p { font-size: 1.15rem; color: #4A3B30; max-width: 62ch; margin-top: 18px; }
+.dl-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); margin-top: clamp(32px, 5vh, 56px); align-items: start; }
+.dl-card { background: #FFF9EE; border: 2px solid #E0D2B6; border-radius: 22px; padding: clamp(20px, 2.4vw, 30px); display: grid; gap: 12px; }
+.dl-card.is-you { border-color: var(--amber-2); box-shadow: 0 18px 40px -24px rgba(240, 140, 0, .55); }
+.dl-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.dl-card h3 { font-size: clamp(1.8rem, 1.2rem + 1.2vw, 2.5rem); }
+.dl-you { background: var(--amber); color: #1A1206; font-weight: 800; font-size: .85rem; padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
+.dl-for { margin: 0; color: #6B5A4B; font-weight: 600; }
+.dl-steps { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 12px; counter-reset: dl; }
+.dl-steps li { counter-increment: dl; position: relative; padding-left: 46px; font-size: 1.05rem; line-height: 1.45; color: #2B211A; min-height: 32px; }
+.dl-steps li::before { content: counter(dl); position: absolute; left: 0; top: -2px; width: 32px; height: 32px; border-radius: 50%; background: var(--night); color: var(--amber);
+  font: 800 1.15rem/32px var(--display); text-align: center; }
+.dl-steps b { color: var(--night); }
+.dl-steps a { color: #8a4a00; font-weight: 700; }
+.dl-ico { display: inline-block; width: 1.35em; height: 1.35em; vertical-align: -0.3em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  background: #EFE3CB; border-radius: 6px; padding: 2px; margin: 0 2px; }
+.dl-tip { margin: 2px 0 0; font-size: .95rem; color: #6B5A4B; border-top: 1px dashed #D8C8A8; padding-top: 12px; }
+.dl-qr p { margin: 0; color: #4A3B30; }
+.dl-qr-box { background: #fff; border-radius: 16px; padding: 12px; width: min(220px, 100%); justify-self: center; border: 1px solid #E0D2B6; }
+.dl-qr-svg { display: block; width: 100%; height: auto; }
+.dl-go { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: clamp(28px, 4vh, 44px); }
+.dl-go p { margin: 0; color: #4A3B30; }
+@media (max-width: 1100px) { .dl-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dl-qr { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) 180px; align-items: center; } .dl-qr .dl-qr-box { grid-row: 1 / span 2; grid-column: 2; } }
+@media (max-width: 760px) { .dl-cards { grid-template-columns: 1fr; } .dl-qr { display: none; } }

@@ -645,3 +645,5 @@ html[lang="ta"] .seg4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .pill.is-plain { background: var(--surface-2); color: var(--muted); border-color: var(--line); }
 .chip[aria-pressed="true"] .muted { color: inherit; opacity: .75; }
 @media (max-width: 599px) { .adm-sub { display: none; } }
+a.word { color: var(--text); text-decoration: none; }
+.side-brand:hover b, a.word:hover b { filter: brightness(1.15); }

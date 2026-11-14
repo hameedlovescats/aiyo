@@ -1283,3 +1283,16 @@
     if (ANIM && hasGsap) scenes(); else staticMode();
   });
 })();
+
+/* v034: Download section: mark the visitor's own phone, and show the iPhone steps first on an iPhone */
+(() => {
+  const ua = navigator.userAgent || '';
+  const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const k = ios ? 'ios' : /Android/i.test(ua) ? 'android' : '';
+  const c = k && document.querySelector('.dl-card[data-dl="' + k + '"]');
+  if (!c) return;
+  c.classList.add('is-you');
+  const y = c.querySelector('.dl-you');
+  if (y) y.hidden = false;
+  if (ios) c.parentNode.prepend(c);
+})();

@@ -307,3 +307,7 @@ Meta Pixel 1160409472991011 switched on in consent.js (loads only after Accept, 
 - Near me: the MapLibre 3D map is replaced by the island from the home page. Each dot is a posted complaint (amber open, green fixed); it starts tilted, tapping a dot lays it flat and opens a floating card. Complaints being checked are only counted.
 - Home (desktop): the "What went wrong" box and the right column end on the same line.
 - Fixes: search boxes keep focus, "Loading…" wording, plurals, readable chip counts.
+
+## v034 - 2026-11-14  Download section, logo back to the website
+- Website: new "Download" in every menu and a "Put aiyo! on your phone" section with step-by-step install for Android and iPhone/iPad, a QR code for computers, and "Your phone" marking on phones.
+- App: tapping the aiyo! logo now opens the website; Home still goes to the app's home.

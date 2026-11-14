@@ -490,7 +490,7 @@ window.AIYO_DISTRICTS = [
 /* v033: the admin dashboard (its screens are in English for now) and the complaint map. Sinhala and Tamil: first draft, have a native speaker read them. */
 (() => {
   Object.assign(window.AIYO_TEXT.en, {
-    nav_admin: 'Admin', nav_admin_long: 'Admin dashboard', nav_queue: 'Complaints', loading: 'Loading…',
+    nav_admin: 'Admin', nav_admin_long: 'Admin dashboard', nav_queue: 'Complaints', loading: 'Loading…', to_site: 'aiyo! website',
     n_map: 'Map of posted complaints', n_zoom_in: 'Zoom in', n_zoom_out: 'Zoom out', n_reset: 'Whole island, tilted',
     n_leg_open: '{n} posted', n_leg_fixed: '{n} fixed', n_leg_check: '{n} being checked',
     n_map_empty: 'No complaints are posted yet. They appear here once the team has checked them.', n_open_post: 'Open the post',
@@ -498,7 +498,7 @@ window.AIYO_DISTRICTS = [
     n_map_link: 'See the map',
   });
   Object.assign(window.AIYO_TEXT.si, {
-    nav_admin: 'පරිපාලන', nav_admin_long: 'පරිපාලන පුවරුව', nav_queue: 'පැමිණිලි', loading: 'පූරණය වෙමින්…',
+    nav_admin: 'පරිපාලන', nav_admin_long: 'පරිපාලන පුවරුව', nav_queue: 'පැමිණිලි', loading: 'පූරණය වෙමින්…', to_site: 'aiyo! වෙබ් අඩවිය',
     n_map: 'පළ කළ පැමිණිලි සිතියම', n_zoom_in: 'විශාල කරන්න', n_zoom_out: 'කුඩා කරන්න', n_reset: 'මුළු දිවයිනම, ඇල කර',
     n_leg_open: 'පළ කළ {n}', n_leg_fixed: 'විසඳූ {n}', n_leg_check: 'පරීක්ෂා කරමින් {n}',
     n_map_empty: 'තවම පැමිණිලි පළ කර නැත. කණ්ඩායම පරීක්ෂා කළ පසු ඒවා මෙහි පෙනේ.', n_open_post: 'පළ කිරීම විවෘත කරන්න',
@@ -506,7 +506,7 @@ window.AIYO_DISTRICTS = [
     n_map_link: 'සිතියම බලන්න',
   });
   Object.assign(window.AIYO_TEXT.ta, {
-    nav_admin: 'நிர்வாகம்', nav_admin_long: 'நிர்வாகப் பலகை', nav_queue: 'புகார்கள்', loading: 'ஏற்றப்படுகிறது…',
+    nav_admin: 'நிர்வாகம்', nav_admin_long: 'நிர்வாகப் பலகை', nav_queue: 'புகார்கள்', loading: 'ஏற்றப்படுகிறது…', to_site: 'aiyo! இணையதளம்',
     n_map: 'வெளியிட்ட புகார்களின் வரைபடம்', n_zoom_in: 'பெரிதாக்கு', n_zoom_out: 'சிறிதாக்கு', n_reset: 'முழுத் தீவு, சாய்வாக',
     n_leg_open: '{n} வெளியிடப்பட்டது', n_leg_fixed: '{n} சரிசெய்யப்பட்டது', n_leg_check: '{n} சரிபார்க்கப்படுகிறது',
     n_map_empty: 'இன்னும் புகார்கள் வெளியிடப்படவில்லை. குழு சரிபார்த்த பின் அவை இங்கே தோன்றும்.', n_open_post: 'பதிவைத் திற',
