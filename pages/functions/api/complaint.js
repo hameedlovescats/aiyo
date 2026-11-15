@@ -4,7 +4,7 @@
 // Supabase (private tables) and the photos / videos / voice notes / documents in Cloudflare R2
 // (private bucket aiyo-complaints). Replies with a short reference the person can quote.
 //
-// Needs (Cloudflare Pages project aiyo-lk):
+// Needs (Cloudflare Pages project aiyoo-lk):
 //   secrets  SUPABASE_SECRET_KEY, TURNSTILE_SECRET_KEY   (set in the dashboard, never in code)
 //   vars     SUPABASE_URL                                 (wrangler.toml)
 //   binding  COMPLAINTS -> R2 bucket aiyo-complaints      (wrangler.toml)
@@ -36,7 +36,7 @@ export async function onRequestPost(ctx) {
   const { request, env } = ctx;
   // only accept the form from this site
   // (v030: a browser always says where a form comes from; no origin, or another site, is refused)
-  if (!sameOrigin(request)) return reply({ error: 'This form only works on the aiyo website.' }, 403);
+  if (!sameOrigin(request)) return reply({ error: 'This form only works on the aiyoo website.' }, 403);
   if ((+request.headers.get('content-length') || 0) > MAX_TOTAL + 2e6) {
     return reply({ error: 'That’s too much to send at once. Keep attachments under 90 MB in total.' }, 413);
   }
@@ -99,7 +99,7 @@ export async function onRequestPost(ctx) {
   if (total > MAX_TOTAL) return reply({ error: 'That’s too much to send at once. Keep attachments under 90 MB in total.' }, 413);
 
   // 3. v032: read every file before anything is saved: when and where it was taken (as the file says), the camera,
-  //    editing software, a fingerprint of the original, and the aiyo camera's own record. Kept privately for the team.
+  //    editing software, a fingerprint of the original, and the aiyoo camera's own record. Kept privately for the team.
   //    None of this proves the complaint is true; it helps the team check it (see lib/evidence.js).
   const meta = readMeta(fd.get('meta'), real.length);
   const arrived = Date.now();
@@ -113,12 +113,12 @@ export async function onRequestPost(ctx) {
     let fp = null;
     if (f.size <= 20 * 1024 * 1024) { try { fp = hex(await crypto.subtle.digest('SHA-256', await f.arrayBuffer())); } catch (e) { fp = null; } }
     const rec = { kind, mime, ext, blob: loc.blob, gps: loc.gps, taken_at: info.taken_at || null, in_app: false, sha256: fp, dhash: kind === 'photo' ? m.dhash : null, extra: {} };
-    // the aiyo camera took this photo itself; the time and place are what the phone reported (they can be faked)
+    // the aiyoo camera took this photo itself; the time and place are what the phone reported (they can be faked)
     if (m.in_app && kind === 'photo' && (!m.sha256 || m.sha256 === fp)) {
       rec.in_app = true;
       const dev = m.device_at ? Date.parse(m.device_at) : NaN;
       rec.taken_at = Number.isFinite(dev) && Math.abs(dev - arrived) < 6 * 3600e3 ? new Date(dev).toISOString() : new Date(arrived).toISOString();
-      rec.extra.taken_from = 'aiyo camera';
+      rec.extra.taken_from = 'aiyoo camera';
       rec.extra.received_at = new Date(arrived).toISOString();
       if (Number.isFinite(dev)) rec.extra.clock_gap_s = Math.round((arrived - dev) / 1000);
       if (!rec.gps && m.lat != null && m.lng != null) rec.gps = { lat: Math.round(m.lat * 1e6) / 1e6, lng: Math.round(m.lng * 1e6) / 1e6 };

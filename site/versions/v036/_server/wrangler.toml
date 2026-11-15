@@ -1,0 +1,19 @@
+﻿# Cloudflare Pages project aiyoo-lk (https://aiyoo-lk.pages.dev)
+# Deploy:  cd D:\AIYO\pages ; npx wrangler pages deploy
+# The site files come from D:\AIYO\deploy (built by D:\AIYO\_build\make_deploy.py).
+# The server code is in functions\ (functions\api\complaint.js -> /api/complaint).
+# Secrets (SUPABASE_SECRET_KEY, TURNSTILE_SECRET_KEY) live in the Cloudflare dashboard, never here.
+name = "aiyoo-lk"
+pages_build_output_dir = "../deploy"
+compatibility_date = "2026-11-01"
+
+[vars]
+SUPABASE_URL = "https://yqkvucfqhmtmrbtoepag.supabase.co"
+# v022 sign-in: "1" only after _build\supabase\003_accounts.sql has run and email codes are set up in Supabase Auth
+AUTH_READY = "1"
+# "1" once Google is switched on in Supabase (Authentication > Providers > Google)
+AUTH_GOOGLE = "0"
+
+[[r2_buckets]]
+binding = "COMPLAINTS"
+bucket_name = "aiyo-complaints"

@@ -23,7 +23,7 @@ const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fails++
     await p.click('.hdr .nav a[href="download.html"]');
     await p.waitForLoadState('domcontentloaded');
     await p.waitForTimeout(500);
-    ok(/\/download(\.html)?$/.test(new URL(p.url()).pathname) && (await p.textContent('h1')).includes('Put aiyo! on your phone'), `desktop ${w}: Download opens its own page`);
+    ok(/\/download(\.html)?$/.test(new URL(p.url()).pathname) && (await p.textContent('h1')).includes('Put aiyoo! on your phone'), `desktop ${w}: Download opens its own page`);
     ok(await p.$eval('.hdr .nav a[aria-current="page"]', (a) => a.textContent.trim() === 'Download'), `desktop ${w}: the menu shows you are on Download`);
     await p.screenshot({ path: path.join(OUT, `site-download-${w}.png`) });
     ok(!(await p.$('.dl-card.is-you')), `desktop ${w}: no phone is marked on a computer`);
@@ -46,19 +46,19 @@ const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fails++
     ok(await p.isVisible('#sheet a[href="download.html"]'), `${name}: Download is in the phone menu`);
     ok(!p.errs.length, `${name}: no script errors ${p.errs.join(' | ')}`);
   }
-  // the app: the aiyo! logo goes back to the website
+  // the app: the aiyoo! logo goes back to the website
   {
     const p = await page({ viewport: { width: 1360, height: 900 } });
     await p.goto(B + '/app/#/guides');
     await p.waitForSelector('.side-brand');
-    ok(await p.$eval('.side-brand', (a) => a.getAttribute('href') === '/'), 'app (desktop): the aiyo! logo links to the website');
+    ok(await p.$eval('.side-brand', (a) => a.getAttribute('href') === '/'), 'app (desktop): the aiyoo! logo links to the website');
     await p.click('.side-brand');
     await p.waitForLoadState('domcontentloaded');
     ok(new URL(p.url()).pathname === '/', 'app (desktop): clicking the logo opens the website (' + p.url() + ')');
     const q = await page({ ...devices['Pixel 7'] });
     await q.goto(B + '/app/#/home');
     await q.waitForSelector('a.word');
-    ok(await q.$eval('a.word', (a) => a.getAttribute('href') === '/' && a.getAttribute('aria-label') === 'aiyo! website'), 'app (phone): the aiyo! word on Home links to the website');
+    ok(await q.$eval('a.word', (a) => a.getAttribute('href') === '/' && a.getAttribute('aria-label') === 'aiyoo! website'), 'app (phone): the aiyo! word on Home links to the website');
     await q.goto(B + '/app/#/guides');
     await q.waitForSelector('.tabs a[href="#/home"]');
     ok(await q.isVisible('.tabs a[href="#/home"]'), 'app (phone): Home in the tab bar still goes to the app’s home');

@@ -10,7 +10,7 @@ const WANT = { correct: 'Correct a mistake', reply: 'Add our reply', remove: 'Ta
 
 export async function onRequestPost(ctx) {
   const { request, env } = ctx;
-  if (!sameOrigin(request)) return json({ error: 'This form only works on the aiyo website.' }, 403);
+  if (!sameOrigin(request)) return json({ error: 'This form only works on the aiyoo website.' }, 403);
   if (!env.SUPABASE_URL || !env.SUPABASE_SECRET_KEY || !env.TURNSTILE_SECRET_KEY) return json({ error: 'This form isn’t switched on yet. Please email us instead.' }, 503);
   const b = await request.json().catch(() => ({}));
   const post = String(b.post || '').trim().slice(0, 300);

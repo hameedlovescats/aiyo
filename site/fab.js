@@ -1,6 +1,6 @@
-/* aiyo! v030 (first built in v027): the logo is the button. v030: voice notes in the slip.
+/* aiyoo! v030 (first built in v027): the logo is the button. v030: voice notes in the slip.
    The logo stays where it always is, in the header, which stays at the top of the screen as you scroll.
-   "aiyo" still takes you to the home page (or back to the top on the home page). Its "!" is now a button:
+   "aiyoo" still takes you to the home page (or back to the top on the home page). Its "!" is now a button:
    a line runs round the logo's outline and the "!" gives a small shout once a lap. Tapping it opens the quick
    complaint slip in the middle of the screen; tapping outside it, the ×, or Escape closes it.
    The slip sends to the same place as the full form (/api/complaint), with the same bot check. */
@@ -49,7 +49,7 @@
   fitRing();
   if ('ResizeObserver' in window) new ResizeObserver(fitRing).observe(lw); else window.addEventListener('resize', fitRing);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitRing);
-  // the home link keeps its name ("aiyo! — home"), so screen readers hear the same logo as before
+  // the home link keeps its name ("aiyoo! — home"), so screen readers hear the same logo as before
 
   const wrap = document.createElement('div');
   wrap.className = 'fab-wrap';
@@ -77,7 +77,7 @@
       <details class="slip-extra" open>
         <summary>Add evidence and your contact <small>photos help most</small></summary>
         <div class="slip-extra-in">
-          <button class="slip-add slip-cam" type="button" data-q-cam hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Take a photo in aiyo</span></button>
+          <button class="slip-add slip-cam" type="button" data-q-cam hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Take a photo in aiyoo</span></button>
           <label class="slip-add"><input type="file" multiple accept="image/*,video/*,.pdf" data-q-files aria-label="Add photos or videos">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg>
             <span data-q-count>Add photos or videos</span></label>
@@ -100,7 +100,7 @@
         <textarea id="q-evidence-detail" data-q-evidence-detail rows="2" maxlength="400" hidden></textarea>
         <p class="f-hint">Voice recordings describe what happened; they do not independently prove it.</p>
       </div>
-      <label class="f-check"><input type="checkbox" data-q-true> <span>This is an honest account as far as I know; AIYO will review it before any publication.</span></label>
+      <label class="f-check"><input type="checkbox" data-q-true> <span>This is an honest account as far as I know; AIYOO will review it before any publication.</span></label>
       <div class="f-bot" data-q-bot role="group" aria-label="Quick check that you're not a bot"></div>
       <p class="f-error" data-q-error role="alert" hidden></p>
       <button class="btn btn-amber slip-send" type="submit">Send complaint</button>
@@ -125,7 +125,7 @@
   const what = $('#q-what'), err = $('[data-q-error]'), done = $('[data-q-done]'), sendBtn = $('.slip-send');
   const fileInput = $('[data-q-files]'), count = $('[data-q-count]'), botBox = $('[data-q-bot]');
   let files = [];
-  // v032: the aiyo camera and photo fingerprints (evidence.js, loaded the first time the slip opens)
+  // v032: the aiyoo camera and photo fingerprints (evidence.js, loaded the first time the slip opens)
   const caps = new Map(), camBtn = $('[data-q-cam]');
   let evLoading = false;
   function loadEvidence() {
@@ -269,7 +269,7 @@
     if (r && r.file) {
       caps.set(r.file, r.cap);
       files = files.concat([r.file]).slice(0, 6);
-      count.textContent = files.length + (files.length === 1 ? ' file added' : ' files added') + ' (' + caps.size + ' taken in aiyo). Add more';
+      count.textContent = files.length + (files.length === 1 ? ' file added' : ' files added') + ' (' + caps.size + ' taken in aiyoo). Add more';
       updateEvidence();
     } else if (r && r.error) fail(r.error);
   });

@@ -1,9 +1,9 @@
-// GET /api/team/complaints?status=new&q=…: the review queue (aiyo team and admins only)
+// GET /api/team/complaints?status=new&q=…: the review queue (aiyoo team and admins only)
 import { json, currentUser, isTeam, restJson, STATUSES } from '../../../lib/auth.js';
 
 export async function onRequestGet({ request, env }) {
   const { user, cookies } = await currentUser(request, env);
-  if (!isTeam(user)) return json({ error: 'Only the aiyo team can see this.' }, user ? 403 : 401, cookies);
+  if (!isTeam(user)) return json({ error: 'Only the aiyoo team can see this.' }, user ? 403 : 401, cookies);
   const url = new URL(request.url);
   const status = url.searchParams.get('status') || 'new';
   const q = (url.searchParams.get('q') || '').replace(/[%*,()"\\]/g, ' ').trim().slice(0, 80);

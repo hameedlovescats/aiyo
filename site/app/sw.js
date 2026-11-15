@@ -1,9 +1,9 @@
-/* aiyo! app offline support (v022).
+/* aiyoo! app offline support (v022).
    Keeps the app, its fonts, the district map and all guides on the phone, so the app opens and guides work without internet.
    Complaints themselves are never cached: /api/ always goes to the network. */
-const VERSION = 'aiyo-app-034';
+const VERSION = 'aiyo-app-035';
 const SHELL = [
-  './', 'app.css?v=034', 'i18n.js?v=034', 'app.js?v=034', 'guides.json?v=034',
+  './', 'app.css?v=035', 'i18n.js?v=035', 'app.js?v=035', 'guides.json?v=035',
   'app-icon-180.png', 'app-icon-192.png', 'app-icon-512.png',
   '/map.js', '/evidence.js?v=032', '/site.webmanifest', '/favicon.ico', '/icon.svg',
   '/fonts/gemunu-libre-latin-wght-normal.woff2', '/fonts/gemunu-libre-latin-ext-wght-normal.woff2', '/fonts/gemunu-sinhala-app.woff2',

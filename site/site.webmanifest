@@ -1,7 +1,7 @@
 {
  "id": "/app/",
- "name": "aiyo!",
- "short_name": "aiyo!",
+ "name": "aiyoo!",
+ "short_name": "aiyoo!",
  "description": "Report public problems in Sri Lanka, keep track of them, and read 104 guides offline.",
  "start_url": "/app/",
  "scope": "/app/",

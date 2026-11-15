@@ -5,7 +5,7 @@ import { logActivity } from '../../../lib/activity.js';
 export async function onRequestGet(ctx) {
   const { request, env } = ctx;
   const { user, cookies } = await currentUser(request, env);
-  if (!isTeam(user)) return json({ error: 'Only the aiyo team can see this.' }, user ? 403 : 401, cookies);
+  if (!isTeam(user)) return json({ error: 'Only the aiyoo team can see this.' }, user ? 403 : 401, cookies);
   const key = new URL(request.url).searchParams.get('key') || '';
   if (!/^complaints\/[0-9]{4}\/[0-9]{2}\/[0-9a-f-]{36}\/[0-9]+-[a-z]+\.[a-z0-9]{1,5}$/.test(key)) return json({ error: 'Not found.' }, 404, cookies);
   const rows = await restJson(env, `complaint_media?r2_key=eq.${encodeURIComponent(key)}&select=id,kind,mime_type,complaints(ref)`);

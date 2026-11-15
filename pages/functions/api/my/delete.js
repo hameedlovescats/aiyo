@@ -1,4 +1,4 @@
-// POST /api/my/delete: delete my account (v024). Complaints already sent stay with the aiyo team but are no longer linked to anyone.
+// POST /api/my/delete: delete my account (v024). Complaints already sent stay with the aiyoo team but are no longer linked to anyone.
 import { json, sameOrigin, currentUser, authApi, clearSession } from '../../../lib/auth.js';
 import { logActivity } from '../../../lib/activity.js';
 

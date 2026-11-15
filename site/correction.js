@@ -1,4 +1,4 @@
-/* aiyo! v030: the corrections page (correction.html). Sends to /api/correction with the same bot check as the complaint forms.
+/* aiyoo! v030: the corrections page (correction.html). Sends to /api/correction with the same bot check as the complaint forms.
    Opened from a guide, it fills in which guide (?guide=g12). */
 (() => {
   'use strict';

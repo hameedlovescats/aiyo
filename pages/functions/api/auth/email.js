@@ -26,7 +26,7 @@ export async function onRequestPost(ctx) {
   if (!r.ok) {
     const t = (await r.text()).slice(0, 300);
     console.log('otp failed', r.status, t.replace(/[^\s@]+@[^\s@]+/g, '[email]'));
-    if (/not authorized/i.test(t)) return json({ error: 'Email sign-in is open to the aiyo team only for now. Please try again later.' }, 403);
+    if (/not authorized/i.test(t)) return json({ error: 'Email sign-in is open to the aiyoo team only for now. Please try again later.' }, 403);
     return json({ error: 'We couldn’t send the email just now. Please try again.' }, 502);
   }
   await logActivity(ctx, { action: 'auth.code_sent', detail: { email_domain: email.split('@')[1] } });

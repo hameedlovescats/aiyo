@@ -1,4 +1,4 @@
-# Builds the aiyo guide pages from the ChatGPT guide research.
+# Builds the aiyoo guide pages from the ChatGPT guide research.
 # Reads the research folder (never changes it) and writes:
 #   <site>\guides.html        (the list, between the <!--CARDS--> markers)
 #   <site>\guides\g01.html …  (one page per guide)
@@ -87,7 +87,7 @@ def office_for(g):
     return 'Government office'
 
 def tidy(t):
-    t = re.sub(r'\bAIYO\b', 'aiyo', t)
+    t = re.sub(r'\bAIYO\b', 'aiyoo', t)
     t = re.sub(r'\s+', ' ', t).strip().rstrip('.')
     return (t[0].upper() + t[1:]) if t else t
 
@@ -150,7 +150,7 @@ if 'report' in sys.argv:
     for x in guides:
         for w in x['watch']:
             if FACT.search(w): print('  fact kept:', x['id'], w[:120])
-    print('steps mentioning aiyo:', [x['id'] for x in guides if any('aiyo' in s for s, _ in x['steps'])])
+    print('steps mentioning aiyoo:', [x['id'] for x in guides if any('aiyoo' in s for s, _ in x['steps'])])
     sys.exit()
 
 # ---------- the list on guides.html ----------

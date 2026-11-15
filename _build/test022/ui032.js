@@ -178,7 +178,7 @@ async function seedPost() {
       await d.goto(B + '/app/#/team/' + followRef); await d.waitForSelector('.tm-detail');
       const t = await d.textContent('.tm-detail');
       await d.screenshot({ path: SH + '/d02-team.png', fullPage: true });
-      if (!/aiyo camera/.test(t) || !/Accuracy/.test(t) || !/Update to the post/.test(t)) throw new Error(t.slice(0, 300));
+      if (!/aiyoo camera/.test(t) || !/Accuracy/.test(t) || !/Update to the post/.test(t)) throw new Error(t.slice(0, 300));
     });
     console.log('desktop errors', d.errs);
   }

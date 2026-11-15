@@ -4,7 +4,7 @@ import { json, currentUser, restJson } from './auth.js';
 export async function who(request, env, need = 'admin') {
   const { user, cookies } = await currentUser(request, env);
   const ok = !!user && (need === 'team' ? (user.role === 'team' || user.role === 'admin') : user.role === 'admin');
-  if (!ok) return { stop: json({ error: need === 'team' ? 'Only the aiyo team can see this.' : 'Only an admin can see this.' }, user ? 403 : 401, cookies) };
+  if (!ok) return { stop: json({ error: need === 'team' ? 'Only the aiyoo team can see this.' : 'Only an admin can see this.' }, user ? 403 : 401, cookies) };
   return { user, cookies };
 }
 

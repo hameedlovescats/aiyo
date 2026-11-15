@@ -1,4 +1,4 @@
-/* aiyo! v025: Privacy and Terms. The specimen beside the text changes as you read:
+/* aiyoo! v025: Privacy and Terms. The specimen beside the text changes as you read:
    each section of the page switches on the next step (a strike-through, a stamp, a tick). */
 (() => {
   'use strict';

@@ -1,27 +1,27 @@
-/* aiyo! evidence helpers (v032), shared by the website form, the logo pop-up and the app.
+/* aiyoo! evidence helpers (v032), shared by the website form, the logo pop-up and the app.
    - a small "fingerprint" of each photo (so the team can spot the same picture sent twice)
-   - the aiyo camera: takes the photo inside aiyo and records when and where, as the phone reports them.
+   - the aiyoo camera: takes the photo inside aiyoo and records when and where, as the phone reports them.
      Useful to the team, but not proof: a phone's clock and location can be changed. */
 (() => {
   'use strict';
   const TXT = {
     en: {
-      camera: 'Take a photo in aiyo',
-      c_title: 'aiyo camera', c_shoot: 'Take photo', c_close: 'Close', c_flip: 'Switch camera', c_loc_on: 'Place recorded', c_loc_wait: 'Finding where you are…',
+      camera: 'Take a photo in aiyoo',
+      c_title: 'aiyoo camera', c_shoot: 'Take photo', c_close: 'Close', c_flip: 'Switch camera', c_loc_on: 'Place recorded', c_loc_wait: 'Finding where you are…',
       c_loc_off: 'Place not available. The photo still records the time.', c_no: 'The camera didn’t open. You can choose a photo instead.',
-      c_note: 'Photos taken here record the date and place (as your phone reports them). That helps us review faster.', c_badge: 'Taken in aiyo',
+      c_note: 'Photos taken here record the date and place (as your phone reports them). That helps us review faster.', c_badge: 'Taken in aiyoo',
     },
     si: {
-      camera: 'aiyo තුළ ඡායාරූපයක් ගන්න',
-      c_title: 'aiyo කැමරාව', c_shoot: 'ඡායාරූපය ගන්න', c_close: 'වසන්න', c_flip: 'කැමරාව මාරු කරන්න', c_loc_on: 'ස්ථානය සටහන් විය', c_loc_wait: 'ඔබ සිටින තැන සොයමින්…',
+      camera: 'aiyoo තුළ ඡායාරූපයක් ගන්න',
+      c_title: 'aiyoo කැමරාව', c_shoot: 'ඡායාරූපය ගන්න', c_close: 'වසන්න', c_flip: 'කැමරාව මාරු කරන්න', c_loc_on: 'ස්ථානය සටහන් විය', c_loc_wait: 'ඔබ සිටින තැන සොයමින්…',
       c_loc_off: 'ස්ථානය ලබාගත නොහැක. වේලාව තවමත් සටහන් වේ.', c_no: 'කැමරාව විවෘත නොවීය. ඒ වෙනුවට ඡායාරූපයක් තෝරන්න.',
-      c_note: 'මෙහි ගන්නා ඡායාරූපවල දිනය සහ ස්ථානය (ඔබේ දුරකථනය පවසන පරිදි) සටහන් වේ. එය අපට ඉක්මනින් පරීක්ෂා කිරීමට උදව් වේ.', c_badge: 'aiyo තුළ ගත්',
+      c_note: 'මෙහි ගන්නා ඡායාරූපවල දිනය සහ ස්ථානය (ඔබේ දුරකථනය පවසන පරිදි) සටහන් වේ. එය අපට ඉක්මනින් පරීක්ෂා කිරීමට උදව් වේ.', c_badge: 'aiyoo තුළ ගත්',
     },
     ta: {
-      camera: 'aiyo-வில் புகைப்படம் எடுங்கள்',
-      c_title: 'aiyo கேமரா', c_shoot: 'படம் எடு', c_close: 'மூடு', c_flip: 'கேமராவை மாற்று', c_loc_on: 'இடம் பதிவானது', c_loc_wait: 'நீங்கள் இருக்கும் இடத்தைத் தேடுகிறது…',
+      camera: 'aiyoo-வில் புகைப்படம் எடுங்கள்',
+      c_title: 'aiyoo கேமரா', c_shoot: 'படம் எடு', c_close: 'மூடு', c_flip: 'கேமராவை மாற்று', c_loc_on: 'இடம் பதிவானது', c_loc_wait: 'நீங்கள் இருக்கும் இடத்தைத் தேடுகிறது…',
       c_loc_off: 'இடம் கிடைக்கவில்லை. நேரம் இன்னும் பதிவாகும்.', c_no: 'கேமரா திறக்கவில்லை. பதிலாக ஒரு புகைப்படத்தைத் தேர்ந்தெடுக்கலாம்.',
-      c_note: 'இங்கே எடுக்கும் படங்களில் தேதியும் இடமும் (உங்கள் தொலைபேசி காட்டுவது போல்) பதிவாகும். இது விரைவாகச் சரிபார்க்க உதவும்.', c_badge: 'aiyo-வில் எடுத்தது',
+      c_note: 'இங்கே எடுக்கும் படங்களில் தேதியும் இடமும் (உங்கள் தொலைபேசி காட்டுவது போல்) பதிவாகும். இது விரைவாகச் சரிபார்க்க உதவும்.', c_badge: 'aiyoo-வில் எடுத்தது',
     },
   };
   const tx = (lang, k) => (TXT[lang] && TXT[lang][k]) || TXT.en[k] || k;
@@ -53,7 +53,7 @@
     try { const h = await crypto.subtle.digest('SHA-256', await blob.arrayBuffer()); return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, '0')).join(''); }
     catch (e) { return null; }
   }
-  // what the browser adds for each file: its fingerprint, plus the aiyo camera's record if it took the photo
+  // what the browser adds for each file: its fingerprint, plus the aiyoo camera's record if it took the photo
   async function meta(files, caps) {
     const out = [];
     for (let i = 0; i < files.length; i++) {
@@ -68,7 +68,7 @@
     return JSON.stringify(out);
   }
 
-  /* ---------- the aiyo camera ---------- */
+  /* ---------- the aiyoo camera ---------- */
   const canCamera = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) && window.isSecureContext;
   function camera(lang = 'en') {
     return new Promise((resolve) => {
@@ -151,7 +151,7 @@
   window.AiyoEv = { text: tx, dhash, sha256, meta, camera, canCamera };
 })();
 
-/* the aiyo camera's own look (works on the website and in the app) */
+/* the aiyoo camera's own look (works on the website and in the app) */
 (() => {
   if (document.querySelector('style[data-acam]')) return;
   const st = document.createElement('style');

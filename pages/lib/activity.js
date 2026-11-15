@@ -1,4 +1,4 @@
-// The activity log (v033): a record of what was done on aiyo!, when, and by which account. Admins only.
+// The activity log (v033): a record of what was done on aiyoo!, when, and by which account. Admins only.
 // What it keeps, and what it doesn't (see privacy.html, "Activity log"):
 // - the action, the time, the account that did it (or "not signed in"), and what it was about (a complaint ref, a user)
 // - a scrambled form of the connection's IP address (a keyed hash: the same connection gives the same code,

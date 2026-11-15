@@ -1,8 +1,8 @@
-/* aiyo! app (v024: security + usability fixes; v023: first-run welcome; v022: accounts, team screens, desktop layout). What people get when they open aiyo! from their home screen.
+/* aiyoo! app (v024: security + usability fixes; v023: first-run welcome; v022: accounts, team screens, desktop layout). What people get when they open aiyoo! from their home screen.
    No framework: one small router, screens drawn from templates, everything personal kept on the phone. */
 (() => {
   'use strict';
-  const VER = '034';
+  const VER = '035';
   const TURNSTILE_KEY = '0x4AAAAAAF8cNb5vQs59N7nf';
   const LOCAL = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
   const TXT = window.AIYO_TEXT;
@@ -216,7 +216,7 @@
   /* ---------- tab bar ---------- */
   const tabs = (cur) => `
   <nav class="tabs" aria-label="Main"><div class="tabs-in">
-    <a class="side-brand" href="/" aria-label="${esc(t('to_site'))}" title="${esc(t('to_site'))}">aiyo<b>!</b></a>
+    <a class="side-brand" href="/" aria-label="${esc(t('to_site'))}" title="${esc(t('to_site'))}">aiyoo<b>!</b></a>
     <a class="tab" href="#/home" ${cur === 'home' ? 'aria-current="page"' : ''}>${ico('home')}${t('tab_home')}</a>
     <a class="tab" href="#/guides" ${cur === 'guides' ? 'aria-current="page"' : ''}>${ico('guides')}${t('tab_guides')}</a>
     <a class="fab" href="#/report" data-act="report" aria-label="${esc(t('tab_report'))}">${BANG('#141012')}<span class="fab-label">${esc(t('tab_report'))}</span></a>
@@ -250,7 +250,7 @@
     const list = mine().filter((c) => !isFixed(c)).slice(0, WIDE() ? 4 : 2);
     const pop = G ? G.popular.slice(0, 3).map(([id, task]) => G.by[id] && guideRow(Object.assign({}, G.by[id], { name: task }))).join('') : '';
     return `<div class="view enter">
-      <div class="top"><a class="word" href="/" aria-label="${esc(t('to_site'))}" title="${esc(t('to_site'))}">aiyo<b>!</b></a>${topActions()}</div>
+      <div class="top"><a class="word" href="/" aria-label="${esc(t('to_site'))}" title="${esc(t('to_site'))}">aiyoo<b>!</b></a>${topActions()}</div>
       ${navigator.onLine ? '' : `<div class="offline-pill">${esc(t('offline'))}</div>`}
       <div class="home-cols"><div class="col">
       <section class="hero" aria-labelledby="hq"><h1 class="h" id="hq">${esc(t('home_q'))}</h1>
@@ -653,7 +653,7 @@
     const media = kind === 'image' ? `<img src="${objUrl(f)}" alt="">` : kind === 'video' ? `<video src="${objUrl(f)}#t=0.1" muted playsinline preload="metadata"></video>` : `<span>${esc(f.name || 'file')}<br>${kb(f.size)}</span>`;
     return `<div class="shot">${media}${capOf(f) ? `<span class="shot-tag">${esc(t('r_cam_badge'))}</span>` : ''}<button class="shot-x" type="button" data-act="r-rm" data-i="${i}" aria-label="${esc(t('r_remove', { x: f.name || '' }))}">${ico('close', 16, 2.6)}</button></div>`;
   }).join('') + (R.files.length < 6 && window.AiyoEv && window.AiyoEv.canCamera() ? `<button class="shot shot-add shot-cam" type="button" data-act="r-cam">${ico('camera', 26)}${esc(window.AiyoEv.text(S.lang, 'camera'))}</button>` : '') + (R.files.length < 6 ? `<label class="shot shot-add">${ico('camera', 26)}${esc(t('r_add'))}<input class="sr-only" type="file" data-files multiple accept="image/*,video/*,audio/*,application/pdf,.docx"></label>` : '');
-  // v032: what the aiyo camera recorded for each photo it took (kept with the draft, matched by name, size and time)
+  // v032: what the aiyoo camera recorded for each photo it took (kept with the draft, matched by name, size and time)
   const capKey = (f) => [f.name, f.size, f.lastModified].join('|');
   const capOf = (f) => { const c = (R.caps || []).find((x) => x.k === capKey(f)); return c ? c.cap : null; };
   const capMap = () => { const m = new Map(); R.files.forEach((f) => { const c = capOf(f); if (c) m.set(f, c); }); return m; };
@@ -827,10 +827,10 @@
   const vMe = () => {
     const all = mine();
     return `<div class="view enter">${backBar('#/home', t('p_title'))}
-      ${ME.signedIn ? `<div class="me-card"><div class="avatar" role="img" aria-label="aiyo!"></div><div style="min-width:0"><h1 class="h">${esc(ME.user.name || t('p_you'))}</h1>
+      ${ME.signedIn ? `<div class="me-card"><div class="avatar" role="img" aria-label="aiyoo!"></div><div style="min-width:0"><h1 class="h">${esc(ME.user.name || t('p_you'))}</h1>
           <p class="hint" style="overflow-wrap:anywhere">${esc(t('p_you_signed'))} ${esc(ME.user.email)}</p>
           ${ME.user.role !== 'public' ? `<span class="pill is-sent" style="display:inline-block;margin-top:6px">${esc(t('acc_role_' + ME.user.role))}</span>` : ''}</div></div>`
-        : `<div class="me-card"><div class="avatar" role="img" aria-label="aiyo!"></div><div><h1 class="h">${esc(t('p_you'))}</h1><p class="hint">${esc(t('p_noacct'))}</p></div></div>
+        : `<div class="me-card"><div class="avatar" role="img" aria-label="aiyoo!"></div><div><h1 class="h">${esc(t('p_you'))}</h1><p class="hint">${esc(t('p_noacct'))}</p></div></div>
           ${ME.enabled ? `<div class="hero" style="gap:10px"><p style="margin:0">${esc(t('acc_why'))}</p><a class="btn btn-primary" href="#/signin">${esc(t('acc_signin'))}</a></div>` : ''}`}
       ${isTeamUser() ? `<div class="group"><a class="item" href="#/admin">${ico('admin', 22)}<span class="grow-1">${esc(t('nav_admin_long'))}</span>${ico('chev', 18)}</a></div>` : ''}
       <div class="stats"><div class="stat"><b>${all.length}</b><span>${esc(t('p_sent'))}</span></div><div class="stat"><b>${all.filter(isFixed).length}</b><span>${esc(t('p_fixedn'))}</span></div></div>
@@ -848,7 +848,7 @@
         <a class="item" href="#/rules">${ico('rules', 22)}<span class="grow-1">${esc(t('p_rules'))}</span>${ico('chev', 18)}</a>
         <a class="item" href="/privacy.html" target="_blank" rel="noopener"><span class="grow-1">${esc(t('p_privacy'))}</span>${ico('ext', 18)}</a>
         <a class="item" href="/terms.html" target="_blank" rel="noopener"><span class="grow-1">${esc(t('p_terms'))}</span>${ico('ext', 18)}</a>
-        <a class="item" href="mailto:buildsbyhameed+aiyo@gmail.com"><span class="grow-1">${esc(t('p_contact_us'))}</span><small>buildsbyhameed+aiyo@gmail.com</small></a>
+        <a class="item" href="mailto:buildsbywess+aiyoo@gmail.com"><span class="grow-1">${esc(t('p_contact_us'))}</span><small>buildsbywess+aiyoo@gmail.com</small></a>
       </div>
       <div class="group-title">${esc(t('p_follow'))}</div>
       <div class="socials"><a href="https://www.instagram.com/aiyoo.lk/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@aiyoo.lk" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/profile.php?id=61596390873628" target="_blank" rel="noopener">Facebook</a></div>
@@ -870,9 +870,10 @@
     else if (bip) how = `<button class="btn btn-primary btn-block" type="button" data-act="install">${esc(t('i_install'))}</button>`;
     else if (IOS) how = `<ol class="how"><li><span>${esc(t('i_ios_1'))} ${shareIco}</span></li><li>${esc(t('i_ios_2'))}</li><li>${esc(t('i_ios_3'))}</li></ol><p class="hint" style="text-align:center">${esc(t('i_ios_safari'))}</p>`;
     else if (PHONE) how = `<ol class="how"><li>${esc(t('i_and_1'))}</li><li>${esc(t('i_and_2'))}</li></ol>`;
-    else how = `<p class="note">${esc(t('i_desk', { url: location.host + '/app/' }))}</p>`;
+    else how = `<p class="note">${esc(t('i_desk', { url: location.host + '/app/' }))}</p><a class="btn btn-primary btn-block" href="/download">${esc(t('i_qr'))}</a>`;
+    if (!installed && !bip && PHONE) how += `<a class="linkish" href="/download" style="text-align:center">${esc(t('i_steps'))}</a>`;
     return `<div class="view no-tabs inst enter">
-      <img class="inst-icon" src="app-icon-192.png" width="112" height="112" alt="aiyo!">
+      <img class="inst-icon" src="app-icon-192.png" width="112" height="112" alt="aiyoo!">
       <h1 class="h">${esc(t('i_title'))}</h1>
       <p class="inst-lede">${esc(t('i_lede'))}</p>
       <ul class="perks">${['perk1', 'perk2', 'perk3'].map((k) => `<li>${ico('check', 20, 2.6)}${esc(t(k))}</li>`).join('')}</ul>
@@ -940,7 +941,7 @@
     } catch (e) { SI.busy = false; siErr(e.message || t('acc_bad_code')); const b = $('[data-act="si-verify"]', root); if (b) b.disabled = false; }
   };
 
-  /* ---------- team screens (v022): the aiyo team reviews and moves complaints along ---------- */
+  /* ---------- team screens (v022): the aiyoo team reviews and moves complaints along ---------- */
   const TS = ['new', 'reviewing', 'approved', 'posted', 'fixed', 'rejected', 'duplicate'];
   const T = { status: 'new', q: '', list: null, counts: {}, err: '', detail: {}, loading: false };
   const teamLoad = async () => {
@@ -1234,10 +1235,10 @@
       `<div class="w-art w-art-1">${BANG('#141012')}</div>`,
       `<div class="w-art w-art-2"><span class="stamp is-red">${esc(t('pill_posted'))}</span><span class="stamp is-green">${esc(t('pill_fixed'))} ✓</span></div>`,
       `<div class="w-art w-art-3"><div class="w-card"><span class="stamp">DRP</span><b>NIC</b></div><div class="w-card"><span class="stamp">IMM</span><b>Passport</b></div><div class="w-card"><span class="stamp">DMT</span><b>Licence</b></div></div>`,
-      `<div class="w-art w-art-how"><div class="rcv is-demo"><span class="rcv-bang">${BANG('#141012')}</span><span class="rcv-stamp"><b>${esc(t('done_stamp'))}</b><small>AIYO</small></span></div></div>`,
-      `<div class="w-art w-art-4"><div class="avatar" role="img" aria-label="aiyo!"></div></div>`,
+      `<div class="w-art w-art-how"><div class="rcv is-demo"><span class="rcv-bang">${BANG('#141012')}</span><span class="rcv-stamp"><b>${esc(t('done_stamp'))}</b><small>AIYOO</small></span></div></div>`,
+      `<div class="w-art w-art-4"><div class="avatar" role="img" aria-label="aiyoo!"></div></div>`,
     ][i];
-    const title = i === 0 ? `<div class="word w-word" aria-label="aiyo!">aiyo<b>!</b></div><h1 class="h">${esc(t('w1_t'))}</h1>` : `<h1 class="h">${esc(t(W_KEYS[i] + '_t'))}</h1>`;
+    const title = i === 0 ? `<div class="word w-word" aria-label="aiyoo!">aiyoo<b>!</b></div><h1 class="h">${esc(t('w1_t'))}</h1>` : `<h1 class="h">${esc(t(W_KEYS[i] + '_t'))}</h1>`;
     const body = i === W_LAST && !ME.enabled ? t('w4_off_p') : t(W_KEYS[i] + '_p');
     let actions;
     if (i < W_LAST) {
@@ -1291,7 +1292,7 @@
     scrollTo(0, y);
     const h = $('h1', root);
     if (!fromPop && h && document.activeElement === document.body) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
-    document.title = (h ? h.textContent.trim() + ' · ' : '') + 'aiyo!';
+    document.title = (h ? h.textContent.trim() + ' · ' : '') + 'aiyoo!';
   }
   function afterRender() {
     if (route.name === 'home' && FEED.items === null && !FEED.loading) loadFeed();
@@ -1517,7 +1518,7 @@
       }
       case 'post-share': {
         const url = location.origin + '/app/#/post/' + el.dataset.ref;
-        try { if (navigator.share) await navigator.share({ title: 'aiyo!', url }); else { await navigator.clipboard.writeText(url); toast(t('post_copied')); } } catch (x) { /* closed */ }
+        try { if (navigator.share) await navigator.share({ title: 'aiyoo!', url }); else { await navigator.clipboard.writeText(url); toast(t('post_copied')); } } catch (x) { /* closed */ }
         break;
       }
       case 'lkm-zoom': { if (!LKM.vb) break; lkmFlat(true); const v = LKM.vb; lkmZoomAt(el.dataset.z === '1' ? 1.8 : 1 / 1.8, v.x + v.w / 2, v.y + v.h / 2); break; }

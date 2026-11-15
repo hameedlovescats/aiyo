@@ -1,4 +1,4 @@
-/* aiyo! app (v023: welcome; v022: accounts, team screens, desktop layout). Opens from the home screen. Two looks: Night (default) and Paper. */
+/* aiyoo! app (v023: welcome; v022: accounts, team screens, desktop layout). Opens from the home screen. Two looks: Night (default) and Paper. */
 
 @font-face { font-family: "Gemunu"; src: url(../fonts/gemunu-sinhala-app.woff2) format("woff2"); font-weight: 200 800; font-display: swap;
   unicode-range: U+0964-0965, U+0D81-0DF4, U+1CF2, U+200C-200D, U+25CC, U+111E1-111F4; }
@@ -454,7 +454,7 @@ html[lang="ta"] .seg4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @keyframes receipt-arrive { from { opacity: 0; transform: translateY(18px) scale(.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @media (prefers-reduced-motion: reduce) { .stamp.is-received { animation: none; } }
 
-/* ---------- v032 (merge): feed, posts, evidence labels, duplicate check, aiyo camera, 3D map, rules, receipt ---------- */
+/* ---------- v032 (merge): feed, posts, evidence labels, duplicate check, aiyoo camera, 3D map, rules, receipt ---------- */
 .feed .sec-head a { font-weight: 700; }
 .feed-list { display: grid; gap: 14px; }
 @media (min-width: 900px) { .feed-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

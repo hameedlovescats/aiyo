@@ -3,7 +3,7 @@
 #
 # Run:  python D:\AIYO\_build\make_deploy.py                  public: open to Google and Bing, sitemap listed (live since 11 Nov 2026)
 #       python D:\AIYO\_build\make_deploy.py --preview        keep search engines out again (only if you ever need to)
-#       python D:\AIYO\_build\make_deploy.py --site https://aiyo.lk     after moving to your own domain
+#       python D:\AIYO\_build\make_deploy.py --site https://aiyoo.lk    after moving to your own domain
 import os, re, sys, shutil, zipfile, datetime
 
 SITE = r'D:\AIYO\site'
@@ -12,7 +12,7 @@ ZIP = r'D:\AIYO\deploy.zip'
 
 # The site's address, used in share previews, the sitemap and canonical links.
 # When you move to your own domain, change it here once (or pass --site).
-SITE_URL = 'https://aiyo-lk.pages.dev'
+SITE_URL = 'https://aiyoo-lk.pages.dev'
 if '--site' in sys.argv:
     SITE_URL = sys.argv[sys.argv.index('--site') + 1].rstrip('/')
 LAUNCH = '--preview' not in sys.argv   # public by default since launch
@@ -92,7 +92,7 @@ write('404.html', '''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page not found - aiyo!</title>
+<title>Page not found - aiyoo!</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">

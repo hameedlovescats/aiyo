@@ -4,7 +4,7 @@
 // From what arrives, the server works out how much the FILES themselves tell us (for sorting the team's queue and the
 // label on a post). This is NOT verification: a human review (review_assessment = corroborated + a written source note)
 // is still required before anything is posted.
-//   A  date and place intact in the file, or taken with the aiyo camera
+//   A  date and place intact in the file, or taken with the aiyoo camera
 //   B  a file without its date and place, or a document / audio file
 //   C  no supporting file (the reporter's own account, including a voice note)
 

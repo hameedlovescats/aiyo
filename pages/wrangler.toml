@@ -1,9 +1,9 @@
-﻿# Cloudflare Pages project aiyo-lk (https://aiyo-lk.pages.dev)
+﻿# Cloudflare Pages project aiyoo-lk (https://aiyoo-lk.pages.dev)
 # Deploy:  cd D:\AIYO\pages ; npx wrangler pages deploy
 # The site files come from D:\AIYO\deploy (built by D:\AIYO\_build\make_deploy.py).
 # The server code is in functions\ (functions\api\complaint.js -> /api/complaint).
 # Secrets (SUPABASE_SECRET_KEY, TURNSTILE_SECRET_KEY) live in the Cloudflare dashboard, never here.
-name = "aiyo-lk"
+name = "aiyoo-lk"
 pages_build_output_dir = "../deploy"
 compatibility_date = "2026-11-01"
 

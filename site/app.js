@@ -1,4 +1,4 @@
-/* aiyo! — v007 "The story" */
+/* aiyoo! — v007 "The story" */
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
@@ -478,7 +478,7 @@
         loopFrom: 1,
         script: [
           { type: 'power', ms: 800 },
-          { type: 'show', text: 'aiyo!', ms: 2200, blink: 3 },
+          { type: 'show', text: 'aiyoo!', ms: 2200, blink: 3 },
           { type: 'scroll', text: 'ඔබේ පැමිණිල්ල එවන්න   ·   உங்கள் புகாரை அனுப்புங்கள்   ·   SEND US YOUR COMPLAINT', speed: narrow ? 30 : 42 },
           { type: 'glitch', ms: 400 },
         ],
@@ -654,7 +654,7 @@
   const flood = { cells: [], rows: 0, cols: 0, c: null, ctx: null, atlas: null, pw: 1, ph: 1, dpr: 1, cw: 0, ch: 0 };
   const FLOOD_SNIPS = [
     ['Broken road', '12.4K shares'], ['No water', '6,218 shares'], ['Garbage', '9,120 shares'], ['3 visits', '3,902 shares'],
-    ['#aiyo', '48.2K shares'], ['Street lights', '3,075 shares'], ['Drain blocked', '8,902 shares'], ['Wrong office', '5,511 shares'],
+    ['#aiyoo', '48.2K shares'], ['Street lights', '3,075 shares'], ['Drain blocked', '8,902 shares'], ['Wrong office', '5,511 shares'],
     ['No answer', '1,880 shares'], ['Pothole', '21.8K shares'], ['Bus stop', '4,410 shares'], ['Still waiting', '2,604 shares'],
     ['Pending', '15.3K shares'], ['Day 21', '7,733 shares'], ['Fixed?', '11.2K shares'], ['Flooded lane', '2,140 shares'],
   ];
@@ -1020,7 +1020,7 @@
     }
   }
 
-  /* ---------- footer word: aiyo! / අයියෝ! / ஐயோ! ---------- */
+  /* ---------- footer word: aiyoo! / අයියෝ! / ஐயோ! ---------- */
   const words = $$('[data-word] .fw');
   if (ANIM && words.length) {
     let k = 0;
@@ -1056,7 +1056,7 @@
     const err = $('[data-f-error]', form);
     const done = $('[data-f-done]', form);
     const fileInput = $('[data-files]', form);
-    const caps = new Map();   // v032: photos taken with the aiyo camera, and what it recorded
+    const caps = new Map();   // v032: photos taken with the aiyoo camera, and what it recorded
     const camBtn = $('[data-cam]', form);
     const list = $('[data-file-list]', form);
     const drop = $('[data-drop]', form);
@@ -1083,7 +1083,7 @@
         const size = document.createElement('small');
         size.textContent = kb(f.size);
         name.appendChild(size);
-        if (caps.has(f)) { const tag = document.createElement('em'); tag.className = 'ev-tag'; tag.textContent = 'Taken in aiyo'; name.appendChild(tag); }
+        if (caps.has(f)) { const tag = document.createElement('em'); tag.className = 'ev-tag'; tag.textContent = 'Taken in aiyoo'; name.appendChild(tag); }
         const rm = document.createElement('button');
         rm.type = 'button'; rm.textContent = 'Remove';
         rm.setAttribute('aria-label', 'Remove ' + f.name);
@@ -1093,7 +1093,7 @@
       });
     };
     fileInput.addEventListener('change', () => { files = files.concat(Array.from(fileInput.files)); fileInput.value = ''; drawFiles(); });
-    // v032: the aiyo camera (phones and laptops with a camera, on https)
+    // v032: the aiyoo camera (phones and laptops with a camera, on https)
     const camReady = () => { if (camBtn && window.AiyoEv && window.AiyoEv.canCamera()) camBtn.hidden = false; };
     camReady(); addEventListener('load', camReady);
     if (camBtn) camBtn.addEventListener('click', async () => {
@@ -1272,7 +1272,7 @@
   /* ---------- go ---------- */
   const fontLoads = document.fonts
     ? Promise.all([
-      document.fonts.load('800 40px "Gemunu"', 'හෙට එන්න aiyo'),
+      document.fonts.load('800 40px "Gemunu"', 'හෙට එන්න aiyoo'),
       document.fonts.load('800 40px "Anek Tamil"', 'நாளைக்கு வாங்க'),
       document.fonts.load('600 18px "Anek"', 'Anek'),
     ]).catch(() => {})

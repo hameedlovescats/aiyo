@@ -1,6 +1,6 @@
 // Location in photos and videos (v030).
-// Phones often save the exact GPS spot where a photo or video was taken. aiyo uses that spot to check where the
-// problem is, so on arrival we READ it (it is stored privately, for the aiyo team only, never posted) and then
+// Phones often save the exact GPS spot where a photo or video was taken. aiyoo uses that spot to check where the
+// problem is, so on arrival we READ it (it is stored privately, for the aiyoo team only, never posted) and then
 // REMOVE it from the file itself, so the stored file can't give away where the sender was if it is ever shared.
 //
 //   JPEG:            reads and empties the GPS part of the EXIF block (keeps rotation), drops XMP / Photoshop blocks

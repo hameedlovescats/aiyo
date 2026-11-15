@@ -314,3 +314,9 @@ Meta Pixel 1160409472991011 switched on in consent.js (loads only after Accept, 
 
 ## v035 - 2026-11-14  Download on its own page
 - The install steps moved off the home page to their own page, /download. Every menu's "Download" opens it.
+
+## v036 - 2026-11-15  aiyo! is now aiyoo!
+- New name everywhere people can see it: website, 104 guides, legal pages, the app in English, Sinhala and Tamil, page titles, install name, share picture, sign-in emails.
+- New address https://aiyoo-lk.pages.dev; the old address sends every page to the same page on the new one.
+- New contact buildsbywess+aiyoo@gmail.com everywhere; no personal name anywhere on the site, in the app or in the sign-in emails.
+- Download page fixes (equal cards, address on one line, no empty band on phones) and a "show a code to scan" button on the app's install screen for computers.

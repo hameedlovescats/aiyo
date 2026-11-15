@@ -42,7 +42,7 @@ async function duplicates(env, c) {
 export async function onRequestGet(ctx) {
   const { request, env, params } = ctx;
   const { user, cookies } = await currentUser(request, env);
-  if (!isTeam(user)) return json({ error: 'Only the aiyo team can see this.' }, user ? 403 : 401, cookies);
+  if (!isTeam(user)) return json({ error: 'Only the aiyoo team can see this.' }, user ? 403 : 401, cookies);
   const ref = String(params.ref || '').toUpperCase();
   if (!validRef(ref)) return json({ error: 'Not found.' }, 404, cookies);
   const c = await load(env, ref);
@@ -80,7 +80,7 @@ export async function onRequestPost(ctx) {
   const { request, env, params } = ctx;
   if (!sameOrigin(request)) return json({ error: 'Not allowed.' }, 403);
   const { user, cookies } = await currentUser(request, env);
-  if (!isTeam(user)) return json({ error: 'Only the aiyo team can do this.' }, user ? 403 : 401, cookies);
+  if (!isTeam(user)) return json({ error: 'Only the aiyoo team can do this.' }, user ? 403 : 401, cookies);
   const ref = String(params.ref || '').toUpperCase();
   if (!validRef(ref)) return json({ error: 'Not found.' }, 404, cookies);
   const b = await request.json().catch(() => ({}));
