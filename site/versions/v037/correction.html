@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrections - aiyoo!</title>
+<meta name="description" content="Ask aiyoo to correct a post, add your reply, or take something down.">
+<meta name="theme-color" content="#141012">
+<link rel="canonical" href="%SITE%/correction">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="aiyoo!">
+<meta property="og:title" content="Corrections - aiyoo!">
+<meta property="og:description" content="Ask aiyoo to correct a post, add your reply, or take something down.">
+<meta property="og:url" content="%SITE%/correction">
+<meta property="og:image" content="%SITE%/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="aiyoo! Public problems, made public.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/gemunu-libre-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/anek-latin-trim.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=032">
+<script>
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim', 'loading');
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr is-solid" data-hdr>
+  <a class="logo" href="index.html" aria-label="aiyoo! — home"><span class="logo-word">aiyoo<span class="logo-bang">!</span></span></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="index.html#story">The story</a>
+    <a href="index.html#why">Why nothing changes</a>
+    <a href="index.html#how">How it works</a>
+    <a href="guides.html">Guides</a>
+    <a href="download.html">Download</a>
+  </nav>
+  <div class="hdr-right">
+    <a class="hdr-app" href="/app/">Open the app<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="sheet" id="sheet" hidden>
+  <nav aria-label="Sections">
+    <a href="index.html#story">The story</a>
+    <a href="index.html#why">Why nothing changes</a>
+    <a href="index.html#how">How it works</a>
+    <a href="guides.html">Guides</a>
+    <a href="download.html">Download</a>
+    <a class="btn btn-amber sheet-app" href="/app/">Open the app</a>
+  </nav>
+</div>
+
+<main id="main" class="gpage legal corr">
+  <header class="gd-head">
+    <p class="g-office">Corrections, replies and takedowns</p>
+    <h1>Something wrong?</h1>
+    <p class="legal-lead">If a post on aiyoo is wrong or unfair, puts someone at risk, or shows something private, tell us here. A person on our team reads every request.</p>
+  </header>
+  <div class="legal-body">
+    <section class="gd-box legal-sum" aria-labelledby="c-how">
+      <h2 id="c-how">What happens next</h2>
+      <ul>
+        <li><b>Safety or private details:</b> tick “Urgent” and we aim to take it down within 24 hours while we look into it.</li>
+        <li><b>Everything else:</b> we aim to reply within 3 working days.</li>
+        <li>If we got something wrong, we correct the post and say that it was corrected. If you speak for the office named, we can add your reply to the post.</li>
+        <li>We keep a record of every request and what we decided.</li>
+      </ul>
+    </section>
+
+    <form class="cform corr-form" data-corr novalidate>
+      <div class="f-block">
+        <span class="f-label" id="c-want-l">What would you like?</span>
+        <div class="corr-opts" role="radiogroup" aria-labelledby="c-want-l">
+          <label><input type="radio" name="want" value="correct" checked> Correct a mistake</label>
+          <label><input type="radio" name="want" value="reply"> Add a reply</label>
+          <label><input type="radio" name="want" value="remove"> Take it down</label>
+        </div>
+      </div>
+      <div class="f-block">
+        <label class="f-label" for="c-post">Which post or guide? <span class="f-opt">a link or the reference</span></label>
+        <input id="c-post" name="post" type="text" autocomplete="off" maxlength="300" placeholder="For example: https://www.instagram.com/p/… or 7C41F0A2">
+      </div>
+      <div class="f-block">
+        <label class="f-label" for="c-what">What’s wrong?</label>
+        <textarea id="c-what" name="what" rows="5" maxlength="3000" placeholder="Tell us what is wrong and what it should say. If you have proof, say what it is and we’ll ask for it."></textarea>
+      </div>
+      <div class="f-block">
+        <label class="f-label" for="c-who">Who are you?</label>
+        <select id="c-who" name="who">
+          <option value="affected">I’m affected by the post</option>
+          <option value="sender">I sent the complaint</option>
+          <option value="office">I speak for the office named</option>
+          <option value="other">Someone else</option>
+        </select>
+      </div>
+      <div class="f-block">
+        <label class="f-label" for="c-contact">Phone or email <span class="f-opt">so we can reply; never posted</span></label>
+        <input id="c-contact" name="contact" type="text" autocomplete="email" maxlength="120">
+      </div>
+      <label class="f-check"><input type="checkbox" data-c-urgent> <span><b>Urgent:</b> the post puts someone at risk or shows private details.</span></label>
+      <label class="f-check"><input type="checkbox" data-c-true> <span>This is true, as far as I know.</span></label>
+      <div class="f-bot" data-c-bot role="group" aria-label="Quick check that you're not a bot"></div>
+      <p class="f-error" data-c-error role="alert" hidden></p>
+      <button class="btn btn-amber" type="submit" data-c-send>Send request</button>
+      <p class="f-legal">You can also email <a href="mailto:buildsbywess+aiyoo@gmail.com">buildsbywess+aiyoo@gmail.com</a>. See how we handle your details on the <a href="privacy.html">privacy page</a>.</p>
+    </form>
+    <div class="corr-done" data-c-done tabindex="-1" hidden>
+      <div class="slip-stamp" aria-hidden="true"><span>RECEIVED</span><small>BY THE AIYOO TEAM</small></div>
+      <p class="slip-ref">Your reference is <b data-c-ref></b></p>
+      <p>A person on our team will read it. If you ticked “Urgent”, we aim to act within 24 hours; otherwise we aim to reply within 3 working days.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="foot foot-slim">
+  <div class="foot-row">
+    <p>aiyoo is independent. It isn’t a government service and doesn’t replace an official complaint. We review reports before publication, do not automatically forward them, and protect reporter details as described in our privacy policy.</p>
+    <div class="foot-small"><p>Sinhala and Tamil versions of this site are coming. © 2026 aiyoo.</p><nav class="foot-links" aria-label="About aiyoo"><a href="/app/">Open the app</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="correction.html">Corrections</a><a href="mailto:buildsbywess+aiyoo@gmail.com">Contact us</a><a href="https://www.instagram.com/aiyoo.lk/" rel="me noopener" target="_blank">Instagram</a><a href="https://www.tiktok.com/@aiyoo.lk" rel="me noopener" target="_blank">TikTok</a><a href="https://www.facebook.com/profile.php?id=61596390873628" rel="me noopener" target="_blank">Facebook</a></nav></div>
+  </div>
+</footer>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="app.js?v=032" defer></script>
+<script src="consent.js?v=025" defer></script>
+<script src="fab.js?v=032" defer></script>
+<script src="correction.js?v=030" defer></script>
+</body>
+</html>

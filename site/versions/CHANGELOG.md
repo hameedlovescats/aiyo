@@ -320,3 +320,10 @@ Meta Pixel 1160409472991011 switched on in consent.js (loads only after Accept, 
 - New address https://aiyoo-lk.pages.dev; the old address sends every page to the same page on the new one.
 - New contact buildsbywess+aiyoo@gmail.com everywhere; no personal name anywhere on the site, in the app or in the sign-in emails.
 - Download page fixes (equal cards, address on one line, no empty band on phones) and a "show a code to scan" button on the app's install screen for computers.
+
+## v037 - 2026-11-16  "The legal pages, up to date"
+Privacy and terms checked against Sri Lanka's data law (PDPA 2022 as amended in 2025; its rules for organisations start
+1 January 2027) and the Online Safety Act 2024. Privacy: who is responsible, the legal reason for each kind of data,
+sensitive details and children, each company and its country, consent and objection, answer times, the Data Protection
+Authority's contact, what happens if data leaks. Terms: accounts 16+, one-person offices, a new section on requests from
+courts and authorities. Questions still for a lawyer: _build/legal-v037.md.
